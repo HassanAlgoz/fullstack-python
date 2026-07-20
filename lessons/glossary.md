@@ -1,0 +1,229 @@
+# مسرد المصطلحات
+
+مرجع ثنائي اللغة للمصطلحات التي تظهر في الدروس. عند أول ظهور لكل مصطلح في الدرس، يُذكر معادله الإنجليزي بين قوسين.
+
+---
+
+## أدوار التطوير والمعمارية
+
+| English | Arabic |
+| :--- | ---: |
+| **Software Engineer**: Someone who builds software systems with an engineering mindset | **مهندس برمجيات**: من يبني أنظمة برمجية بمنهج هندسي |
+| **Full-stack Developer**: Covers service, UI, deployment, and maintenance | **المبرمج الشامل**: يغطي الخدمة والواجهة والإطلاق والصيانة |
+| **Front-end Developer**: Focuses on the user interface | **مطور الأمامية**: يركز على واجهة المستخدم |
+| **Back-end Developer**: Focuses on servers and data | **مطور الخلفية**: يركز على الخوادم والبيانات |
+| **DevOps Engineer**: Automates deployment, operations, and infrastructure | **مهندس عمليات التطوير**: يؤتمت الإطلاق والصيانة والبنية |
+| **Frontend**: What the user sees and interacts with | **الوجه الأمامي**: ما يراه المستخدم ويتفاعل معه |
+| **Backend**: Server, data, and service layer | **الوجه الخلفي**: طبقة الخوادم والبيانات والخدمات |
+| **Presentation Logic**: Manages appearance and backend communication | **منطق العرض**: إدارة المظهر والاتصال بالخلفية |
+| **Service**: Software that runs business logic | **الخدمة**: برمجية تنفّذ منطق العمل |
+| **Business Logic**: Application rules and behavior | **منطق العمل**: قواعد وسلوك التطبيق |
+| **API (Application Programming Interface)**: Programmatic interface between systems | **الواجهة البرمجية للتطبيقات**: واجهة برمجية بين الأنظمة |
+| **API Integration**: Connecting multiple services | **تكامل الواجهات البرمجية**: ربط خدمات متعددة |
+| **Shell**: Interprets user commands | **الصدفة**: تستقبل أوامر المستخدم وتفسرها |
+| **Kernel**: Executes core OS work | **النواة**: تنفّذ العمل الفعلي في نظام التشغيل |
+
+---
+
+## تخطيط البيانات والعلاقات
+
+| English | Arabic |
+| :--- | ---: |
+| **Data Schema**: Template that gives data its structure | **مخطط البيانات**: القالب الذي تأخذ البيانات شكله |
+| **Record**: A single row in a table | **سجل**: صف واحد في جدول |
+| **Attribute**: A column describing a property | **صفة**: عمود يصف خاصية |
+| **Relation**: A set of attributes assigned to records | **علاقة**: مجموعة صفات تُنسَب لسجلات |
+| **Value**: Cell content for an attribute in a record | **قيمة**: محتوى خلية لصفة في سجل |
+| **Cell**: Intersection of a row and column | **الخلية**: تقاطع صف وعمود |
+| **Intrinsic Attribute**: Defined directly, not derived | **صفة أصلية**: تُحدَّد مباشرة، لا تُشتق |
+| **Derived Attribute**: Computed from one or more attributes | **صفة مشتقة**: تُحسب من صفة أو أكثر |
+| **Simple Attribute**: Single non-composite value | **صفة بسيطة**: قيمة واحدة غير مركّبة |
+| **Composite Attribute**: Contains nested structure | **صفة مركّبة**: تتضمن بنية فرعية |
+| **Multi-value Attribute**: Attribute with multiple values | **تعددية قيمة الصفة**: صفة لها أكثر من قيمة |
+| **Cardinality**: Relationship type between entities | **درجة التعددية**: نوع العلاقة بين كيانين |
+| **One-to-one (1:1)**: One entity maps to one entity | **الاختصاص**: علاقة واحد إلى واحد |
+| **One-to-many (1:M)**: One entity maps to many | **التعدد من طرف واحد**: علاقة واحد إلى كثير |
+| **Many-to-many (M:M)**: Many entities map to many | **التعدد من الطرفين**: علاقة كثير إلى كثير |
+| **Identifier (ID)**: Value that distinguishes a record | **المعرّف**: قيمة تميّز سجلًا |
+| **Uniqueness**: No duplicate values | **الفرادة**: عدم تكرار القيمة |
+| **Primary Key**: Attribute that uniquely identifies each record | **المفتاح الأساسي**: صفة تميّز كل سجل |
+| **Foreign Key**: Reference to a primary key in another relation | **المفتاح الأجنبي**: إشارة لمفتاح أساسي في علاقة أخرى |
+| **Relational Database**: Database linking tables with keys | **قاعدة البيانات العلائقية**: قاعدة تربط الجداول بمفاتيح |
+| **Functional Definition**: Design driven by usage and operations | **التعريف الوظيفي**: تصميم مبني على الاستخدام والعمليات |
+| **Fact Finding**: Exploring events the system produces | **سبر الوقائع**: استكشاف الأحداث التي يولّدها النظام |
+| **Selection**: Query that filters records | **الاختيار**: استعلام يفلتر سجلات |
+| **Aggregation / Summary**: Query that computes quantities | **التلخيص**: استعلام يحسب كميات |
+| **Category**: Categorical dimension for grouping | **الصنف**: بعد نوعي للتجميع |
+| **Time**: Time dimension for grouping | **الزمان**: بعد زمني للتجميع |
+| **Place / Location**: Location dimension for grouping | **المكان**: بعد مكاني للتجميع |
+
+---
+
+## SQL وقواعد البيانات
+
+| English | Arabic |
+| :--- | ---: |
+| **SQL (Structured Query Language)**: Language for managing relational data | **لغة الاستعلام المنضبطة**: لغة SQL لإدارة البيانات |
+| **RDBMS (Relational DBMS)**: Systems like PostgreSQL | **نظم إدارة قواعد البيانات العلائقية**: برمجيات مثل PostgreSQL |
+| **Declarative Language**: Describes outcome, not execution steps | **لغة وصفية**: تصف النتيجة لا خطوات التنفيذ |
+| **Procedural Language**: Describes sequential execution steps | **لغة إجرائية**: تصف خطوات التنفيذ بالتتابع |
+| **DDL (Data Definition Language)**: CREATE/ALTER/DROP commands | **لغة تعريف البيانات**: أوامر CREATE/ALTER/DROP |
+| **DML (Data Manipulation Language)**: INSERT/SELECT/UPDATE/DELETE commands | **لغة معالجة البيانات**: أوامر INSERT/SELECT/UPDATE/DELETE |
+| **DCL (Data Control Language)**: Permission commands | **لغة التحكم في البيانات**: أوامر الصلاحيات |
+| **TCL (Transaction Control Language)**: BEGIN/COMMIT/ROLLBACK commands | **لغة التحكم في المعاملات**: أوامر BEGIN/COMMIT/ROLLBACK |
+| **CRUD (Create, Read, Update, Delete)**: The four basic data operations | **إنشاء / قراءة / تحديث / حذف**: العمليات الأربع على البيانات |
+| **Full Scan**: Reading a table row by row | **المسح الكامل**: قراءة الجدول صفًا صفًا |
+| **Index**: Structure that speeds up lookup | **الفهرس**: هيكل يسرّع البحث |
+| **UUID (Universally Unique Identifier)**: Globally unique identifier | **المعرّف الفريد العالمي**: معرّف عالمي فريد |
+| **Constraints**: Rules that enforce data validity | **القيود**: قواعد تضبط صحة البيانات |
+| **Transaction**: Group of operations that succeed or fail together | **المعاملة**: مجموعة عمليات تنجح أو تفشل معًا |
+| **Isolation**: Concurrent transactions do not interfere | **العزل**: عدم تأثير المعاملات المتزامنة على بعضها |
+| **Sub-query**: Query nested inside another query | **الاستعلام المضمّن**: استعلام داخل استعلام |
+| **CTE (Common Table Expression)**: Temporary named result set starting with WITH | **تعبير الجدول المشترك**: جدول مؤقت يبدأ بـ WITH |
+| **Aggregation Functions**: COUNT, SUM, AVG, etc. | **دوال التجميع**: COUNT, SUM, AVG, … |
+| **Filtering before aggregation**: WHERE clause | **الترشيح قبل التجميع**: شرط WHERE |
+| **Filtering after aggregation**: HAVING clause | **الترشيح بعد التجميع**: شرط HAVING |
+| **Database**: Software that stores and retrieves data | **قاعدة البيانات**: برمجية تخزّن وتسترجع البيانات |
+
+---
+
+## البيئة، دوكر، والاتصال
+
+| English | Arabic |
+| :--- | ---: |
+| **Idle State**: Program stored on disk | **حالة ركود**: البرمجية محفوظة على القرص |
+| **Running State**: Program executing in memory | **حالة جريان**: البرمجية قيد التنفيذ في الذاكرة |
+| **Process**: A running program instance | **إجراء**: نسخة برمجية قيد التشغيل |
+| **Environment**: Runtime context for a program | **بيئة**: الظرف الذي تعمل فيه البرمجية |
+| **Hardware**: CPU, memory, storage | **العتاد**: المعالج والذاكرة والتخزين |
+| **Virtualization**: Splitting hardware into virtual machines | **الافتراضية**: تقسيم موارد جهاز إلى أجهزة افتراضية |
+| **Container**: Lightweight isolated runtime | **الحاوية**: بيئة تشغيل معزولة خفيفة |
+| **Virtual Machine (VM)**: Full OS-isolated environment | **الجهاز الافتراضي**: بيئة كاملة بنظام تشغيل مستقل |
+| **Image**: Template for a container or VM | **صورة**: قالب ينبثق منه حاوية أو جهاز |
+| **Docker**: Platform for building and running containers | **دوكر**: منصة لبناء وتشغيل الحاويات |
+| **Connection**: Channel between app and database | **الاتصال**: قناة بين التطبيق وقاعدة البيانات |
+| **Connection String**: Connection information string | **نص الاتصال**: سلسلة معلومات الاتصال |
+| **Cursor**: Object that executes queries and fetches results | **المؤشر**: كائن ينفّذ الاستعلامات ويجلب النتائج |
+| **Connection Pool**: Reusable pool of open connections | **مجمع الاتصالات**: مجموعة اتصالات جاهزة لإعادة الاستخدام |
+| **Driver**: Library that talks to a database system | **السائق**: مكتبة تتصل بنظام قاعدة بيانات |
+| **Dialect**: SQL variation per database system | **اللهجة**: اختلاف SQL بين أنظمة قواعد البيانات |
+| **Engine**: Manages connections and SQL translation | **المحرك**: يدير الاتصالات وترجمة SQL |
+| **Metadata**: Code-level schema description | **البيانات الوصفية**: وصف بنية الجداول في الكود |
+| **Framework**: Library that shapes how you develop | **الإطار**: مكتبة تفرض طريقة تنظيم التطوير |
+| **Reflection**: Reading schema from DB into code | **العكس**: قراءة المخطط من القاعدة إلى الكود |
+| **Migration**: Tracking schema changes over time | **الترحيل**: تتبّع تغييرات المخطط عبر الزمن |
+| **Change Scripts**: SQL files describing changes | **نصوص التغيير**: ملفات SQL للتعديل |
+| **Migration Scripts**: Up/down migration files | **نصوص الترحيل**: ملفات up/down للترحيل |
+| **Version Control System (VCS)**: Tracks file history over time | **نظام التحكم بالنسخ**: يتتبع تاريخ الملفات |
+| **SQL Injection**: Exploiting user input in queries | **حقن SQL**: استغلال إدخال المستخدم في الاستعلام |
+
+---
+
+## الويب: الخادم والعميل
+
+| English | Arabic |
+| :--- | ---: |
+| **Server**: Serves content and handles requests | **الخادم**: يقدّم المحتوى ويعالج الطلبات |
+| **Client**: Consumes content and sends requests | **العميل**: يستهلك المحتوى ويرسل الطلبات |
+| **Web Browser**: Client specialized for web pages | **متصفّح الشبكة**: عميل مخصّص لصفحات الويب |
+| **Resource**: Representation of data or an action | **المورد**: تمثيل لبيانات أو عملية |
+| **URL (Uniform Resource Locator)**: Address of a resource on the network | **محدّد المورد الموحّد**: عنوان المورد على الشبكة |
+| **Link**: Clickable address | **الرابط**: عنوان قابل للنقر |
+| **Domain**: Server location name | **النطاق**: اسم موضع الخادم |
+| **Path**: Address part after the domain | **المسار**: جزء العنوان بعد النطاق |
+| **Protocol**: Communication rules (e.g. HTTP/HTTPS) | **بروتوكول**: قواعد التواصل (مثل HTTP/HTTPS) |
+| **Hypermedia Controls**: Links, forms, and media that drive HTTP | **عناصر التحكم**: روابط واستمارات وصور تتفاعل مع HTTP |
+| **Web Server**: Receives HTTP and responds | **خادم الويب**: يستقبل HTTP ويرد عليه |
+| **Async / Asynchronous**: Non-blocking execution while waiting on I/O | **اللاتزامن**: تنفيذ غير مت blocking أثناء انتظار I/O |
+| **Handler**: Function run for a route | **المدبّر**: دالة تُنفَّذ عند طلب مسار |
+| **Static Site**: Prebuilt files served as-is | **الموقع الثابت**: ملفات جاهزة تُقدَّم كما هي |
+| **Proxy**: Layer between client and service | **الوسيط**: طبقة بين العميل والخدمة |
+| **Reverse Proxy**: Front-facing proxy distributing requests | **الوسيط العكسي**: يستقبل الطلبات ويوزّعها على خوادم |
+| **Load Balancer**: Distributes requests across servers | **موزّع الجهد**: يوزّع الطلبات على خوادم متعددة |
+| **Stateless Protocol**: Each request is independent | **ناقل عديم الحالة**: كل طلب مستقل عن السابق |
+| **Session**: Context linking one client's requests | **الجلسة**: سياق يربط طلبات عميل واحد |
+| **Cookies**: Data the browser stores and sends with requests | **ملفات تعريف الارتباط**: بيانات يحفظها المتصفّح ويرسلها مع الطلبات |
+| **Signature**: Ensures data integrity | **التوقيع**: يضمن سلامة البيانات |
+| **Query Parameters**: Parameters after ? in a URL | **محدّدات الاستعلام**: معاملات بعد ? في الرابط |
+| **Context**: Values injected into a template | **السياق**: قيم تُحقَن في القالب |
+| **Pagination**: Splitting results into pages | **التصفح / الترقيم**: تقسيم النتائج إلى صفحات |
+| **Redirect**: Sending the browser to another URL | **إعادة التوجيه**: إرسال المتصفّح لعنوان آخر |
+
+---
+
+## HTML و CSS و Jinja
+
+| English | Arabic |
+| :--- | ---: |
+| **HTML (HyperText Markup Language)**: Language for building web pages | **لغة ترميز النص التشعبي**: لغة بناء صفحات الويب |
+| **CSS (Cascading Style Sheets)**: Language for visual styling | **لغة أوراق الأنماط المتتالية**: لغة تنسيق المظهر |
+| **JavaScript**: Language for browser-side behavior | **جافاسكريبت**: لغة تخصيص السلوك في المتصفّح |
+| **Element**: HTML building block like `<p>` or `<a>` | **عنصر**: بناء HTML مثل `<p>` أو `<a>` |
+| **Attributes**: Settings on an element like `href` | **الخصائص**: إعدادات على العنصر مثل `href` |
+| **Attribute**: Same as HTML attribute | **السمة**: مرادف لـ «خاصية» في HTML |
+| **Content**: Text between opening and closing tags | **المحتوى**: ما بين وسمي الفتح والإغلاق |
+| **Anchor (`<a>`)**: Link element for navigation | **عنصر الرابط**: `<a>` للانتقال بين الصفحات |
+| **Paragraph (`<p>`)**: Paragraph element | **عنصر الفقرة**: `<p>` لفقرة نصية |
+| **Line Break (`<br>`)**: Line break element | **الكسر**: `<br>` لسطر جديد |
+| **Inline Frame (`<iframe>`)**: Embedded page frame | **الإطار المضمّن**: `<iframe>` لعرض صفحة داخل صفحة |
+| **Form**: Element for submitting user input | **الاستمارة**: `<form>` لإرسال مدخلات المستخدم |
+| **Input Elements**: Fields like `<input>` and `<select>` | **عناصر الإدخال**: حقول مثل `<input>` و `<select>` |
+| **Head**: Page metadata section | **الرأس**: `<head>` لمعلومات الصفحة |
+| **Body**: Visible page content | **الجسد**: `<body>` للمحتوى الظاهر |
+| **Root**: Top-level `<html>` element | **الجذر**: `<html>` العنصر الأعلى |
+| **Selectors**: Rules for targeting elements in CSS | **المحدّدات**: قواعد اختيار عناصر في CSS |
+| **Properties**: CSS settings like `color` | **الخصائص**: إعدادات CSS مثل `color` |
+| **Classes**: Style groups via `.class` | **الأصناف**: مجموعات تنسيق بـ `.class` |
+| **Template**: HTML skeleton with placeholders | **القالب**: هيكل HTML مع placeholders |
+| **Jinja**: Python templating engine | **جنجا**: محرّك القوالب في بايثون |
+| **Macro**: Reusable template fragment | **ماكرو**: قالب فرعي قابل لإعادة الاستخدام |
+
+---
+
+## الاختبار والبرمجة
+
+| English | Arabic |
+| :--- | ---: |
+| **Function / Procedure**: Named piece of code | **الإجراء / الدالة**: قطعة برمجية مسماة |
+| **Extract Function**: Moving repeated logic into a function | **استخراج الإجراء**: نقل منطق متكرر إلى دالة |
+| **Function Signature**: Name, parameters, and return type | **حد الدالة**: الاسم والمعاملات ونوع المخرج |
+| **Documentation (Docstring)**: Text explaining a function | **التوثيق**: نص يشرح الدالة |
+| **Doctest**: Running examples embedded in docs | **اختبار التوثيق**: تشغيل الأمثلة داخل التوثيق |
+| **Unit Testing**: Testing a function or unit in isolation | **اختبار الوحدة**: اختبار دالة أو وحدة بمعزل |
+| **Assert**: Check a condition in a test | **التوكيد**: التحقق من شرط في الاختبار |
+| **Context Manager**: `with` block for automatic resource handling | **مدير السياق**: `with` لإدارة الموارد تلقائيًا |
+| **Computation**: CPU work like arithmetic and comparison | **حساب**: عمليات CPU مثل الجمع والمقارنة |
+| **I/O (Input/Output)**: Network or disk read/write | **إدخال وإخراج**: قراءة/كتابة شبكة أو قرص |
+| **Synchronous (Sync)**: Wait for each step to finish | **التزامن**: انتظار خطوة تكتمل قبل التالية |
+| **Asynchronous (Async)**: Do other work while waiting | **اللاتزامن**: متابعة عمل آخر أثناء الانتظار |
+| **Utilities**: Shared helper functions | **المرافق**: دوال مساعدة مشتركة |
+
+---
+
+## اختصارات شائعة
+
+| English | Arabic |
+| :--- | ---: |
+| **API**: Application Programming Interface | **API**: واجهة برمجية |
+| **ASGI**: Asynchronous Server Gateway Interface | **ASGI**: واجهة بوابة خادم غير متزامنة |
+| **CPU**: Central Processing Unit | **CPU**: وحدة المعالجة المركزية |
+| **CRUD**: Create, Read, Update, Delete | **CRUD**: إنشاء، قراءة، تحديث، حذف |
+| **CSS**: Cascading Style Sheets | **CSS**: لغة التصفيف |
+| **DDL**: Data Definition Language | **DDL**: لغة تعريف البيانات |
+| **DML**: Data Manipulation Language | **DML**: لغة معالجة البيانات |
+| **GUI**: Graphical User Interface | **GUI**: واجهة مستخدم رسومية |
+| **HTML**: HyperText Markup Language | **HTML**: لغة المحتوى |
+| **HTTP**: HyperText Transfer Protocol | **HTTP**: بروتوكول نقل النص التشعبي |
+| **HTTPS**: HTTP Secure | **HTTPS**: HTTP مشفّر |
+| **I/O**: Input/Output | **I/O**: إدخال وإخراج |
+| **JSON**: JavaScript Object Notation | **JSON**: تنسيق تبادل بيانات |
+| **ORM**: Object-Relational Mapping | **ORM**: موفّق العلاقات والكائنات |
+| **OS**: Operating System | **OS**: نظام التشغيل |
+| **SQL**: Structured Query Language | **SQL**: لغة الاستعلام المنضبطة |
+| **TLS**: Transport Layer Security | **TLS**: أمان طبقة النقل |
+| **URI**: Uniform Resource Identifier | **URI**: معرّف موحد للموارد |
+| **URL**: Uniform Resource Locator | **URL**: محدّد موحد للمورد |
+| **UUID**: Universally Unique Identifier | **UUID**: معرّف فريد عالمي |
+| **VCS**: Version Control System | **VCS**: نظام التحكم بالنسخ |
+| **VM**: Virtual Machine | **VM**: جهاز افتراضي |
+| **YAML**: YAML Ain't Markup Language | **YAML**: لغة وصف للملفات |
