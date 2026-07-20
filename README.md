@@ -1,30 +1,56 @@
-# Fullstack Python Workshop Authoring Repo
+# مهندس البرمجيات
 
-This root repository is the authoring and packaging repository for the book material.
+هذه المادة إجابة لسؤال: "**كيف أنشئ تطبيقًا؟**"
 
-Students receive **two separate repositories**:
+وسأجيب من منظور مهندس برمجيات عمل كمهندس برمجيات ومطور شامل في عدة قطاعات، ورأى بعض الأنماط تتكرر، فتكونت لدي صورة بعد بحث طويل وتجرِبة وتفكير. ودفعًا للإملال وحِفظًا للأوقات والأعمار سأركز على الأهم فالمهم وأبتعد عن التنظير الممل، وأقدِّم خلاصةً أصيلة تهدي السالك في طريقه نحو الأتمته ليكون مهندس برمجيات.
 
-1. **This repository** — lesson prose under [`lessons/`](lessons)
-2. **The workshop codebase repository** — the code students evolve through the workshop (published separately)
+## فهرس الموضوعات
 
-The [`codebase/`](codebase) directory exists here for authoring only. It is gitignored in this root repository and is **not** shipped to students as a nested folder.
+1. تخطيط البيانات
+2. لغة البيانات
+3. تشغيل قاعدة البيانات
+4. وصل التطبيق بقاعدة البيانات
+5. إطار بايثون لقواعد البيانات
+6. متابعة تطورات المخطط
+7. الخادم والعميل
+8. لغة المحتوى
+9. لغة التصفيف
+10. خادم الويب
+11. صياغة قوالب الصفحات وصب البيانات فيها
+12. البحث
+13. وقفة مع ضبط صحة المنطق
+14. [x] الجلسة (Cookies and Sessions)
+15. [x] اللاتزامن (Async I/O)
+16. [ ] مثال تطبيق شامل (Fullstack-app demo)
+	1. [ ] لغة التخصيص (جافاسكريبت)
+	2. [ ] الطور الثاني من HTML وهو (HTMX)
+17. [x] تسجيل الدخول (Authentication)
+18. [x] اشتراط المصادقة في المسارات (Middleware)
+19. [x] تسجيل المستخدمين (تجزئة كلمة المرور وحفظها ومطابقتها)
+20. [ ] الإطلاق
+	1. [ ] مسائل في الحماية (Security)
+		1. بروتوكول أمان طبقة النقل (TLS)
+		2. حماية معلومات الجلسة
+		3. حماية تزوير الاستمارة: [هجمات CSRF](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF).
+	2. [ ] الضبط (Configuration)
+	3. [ ] النشر (Deployment)
 
-## Repository layout
+## متطلبات المادة
 
-- [`mybook/`](mybook): Quarto source material
-- [`lessons/`](lessons): Markdown lesson files converted from Quarto
-- [`codebase/`](codebase): authoring copy of the independent workshop repository (local only)
+للاستفادة من هذه المادة، يجب أن يكون لديك أساس متين في البرمجة بلغة بايثون.
 
-## For students
+راجع: المقدمة البايثونية للبرمجة باللغة العربية. وهو كتاب مجاني متوفِّر على الإنترنت يتطلب منك ثلاثة أشياء لاستيعاب مادته:
+1. معرفة باللغة العربية
+2. اهتمام بالمنطق
+3. عقلية رياضية
 
-Start with [`lessons/hands-on_instructions.md`](lessons/hands-on_instructions.md). It covers:
+## العمل العملي
 
-- cloning the workshop repository from [https://github.com/HassanAlgoz/codebase](https://github.com/HassanAlgoz/codebase)
-- cloning the lessons repository
-- prerequisites
-- moving between keyframe tags
-- comparing your work to reference snapshots
-- recovering when something goes wrong
+الدروس من «تشغيل قاعدة البيانات» فصاعدًا تتضمن عملًا برمجيًا. ابدأ بنزِّل مستودع الورشة من [https://github.com/HassanAlgoz/codebase](https://github.com/HassanAlgoz/codebase)، ثم راجع [تعليمات العمل العملي](hands-on_instructions.md) لفهم مستودعَي الدروس والورشة، وتثبيت الأدوات، والتنقل بين الوسوم، والتعافي إن أخطأت.
+
+## قاموس المصطلحات
+
+راجع [قاموس المصطلحات](glossary.md) للمصطلحات العربية ومعادلاتها الإنجليزية في جميع الدروس.
 
 ## Snapshot navigation table
 
@@ -43,11 +69,3 @@ Start with [`lessons/hands-on_instructions.md`](lessons/hands-on_instructions.md
 | `kf-10-pagination-refactor` | [`13_refactor.md`](lessons/13_refactor.md) end | `utils.py` plus tests |
 | `kf-11-session-settings` | [`14_session.md`](lessons/14_session.md) end | Cookie-backed settings pages |
 | `kf-12-async-db` | [`15_async.md`](lessons/15_async.md) end | Async SQLAlchemy path and async question route |
-
-Tags live in the **workshop codebase repository**, not in this lessons repository.
-
-## For authors
-
-The nested workshop repository under [`codebase/`](codebase) has its own `.git`, commit history, branches, and tags. Publish it as the student-facing workshop repository.
-
-When editing lesson workflow sections, point students to [`lessons/hands-on_instructions.md`](lessons/hands-on_instructions.md) instead of repeating setup instructions in every chapter.

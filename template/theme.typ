@@ -13,6 +13,80 @@
 #let link-color = rgb("#0B57D0")
 #let text-color = black.transparentize(20%)
 
+// Arabic lesson slides
+#let arabic-font = ("Noto Naskh Arabic", "Noto Sans Arabic")
+#let code-font = "DejaVu Sans Mono"
+#let arabic-body-size = 20pt
+
+#let deck-rtl = state("deck-rtl", false)
+
+#let arabic-slide-header(self) = align(
+  top,
+  grid(
+    rows: (auto, auto),
+    row-gutter: 3mm,
+    if self.store.progress-bar {
+      components.progress-bar(height: 2pt, self.colors.primary, self.colors.tertiary)
+    },
+    block(
+      width: 100%,
+      inset: (x: .5em),
+      components.left-and-right(
+        text(dir: rtl, lang: "ar", font: arabic-font, fill: self.colors.primary, weight: "bold", size: 1.2em, utils.call-or-display(self, self.store.header)),
+        text(dir: rtl, lang: "ar", font: arabic-font, fill: self.colors.primary.lighten(65%), utils.call-or-display(self, self.store.header-right)),
+      ),
+    ),
+  ),
+)
+
+#let default-slide-header(self) = align(
+  top,
+  grid(
+    rows: (auto, auto),
+    row-gutter: 3mm,
+    if self.store.progress-bar {
+      components.progress-bar(height: 2pt, self.colors.primary, self.colors.tertiary)
+    },
+    block(
+      width: 100%,
+      inset: (x: .5em),
+      components.left-and-right(
+        text(fill: self.colors.primary, weight: "bold", size: 1.2em, utils.call-or-display(self, self.store.header)),
+        text(fill: self.colors.primary.lighten(65%), utils.call-or-display(self, self.store.header-right)),
+      ),
+    ),
+  ),
+)
+
+#let arabic-text-styles(body) = {
+  set text(lang: "ar", dir: rtl, font: arabic-font, size: arabic-body-size)
+  set par(justify: true, leading: 0.65em)
+  show raw: set text(dir: ltr, lang: "en", font: code-font, size: 0.72em)
+  show raw.where(block: true): set block(
+    fill: luma(96%),
+    inset: 8pt,
+    radius: 4pt,
+    width: 100%,
+  )
+  body
+}
+
+#let slide-image(path) = align(center)[
+  #image(path, width: 55%)
+]
+
+#let slide-table(body) = {
+  set text(0.78em)
+  body
+}
+
+#let two-col(left, right) = grid(
+  columns: (1.1fr, 1fr),
+  column-gutter: 1em,
+  align(top)[#left],
+  align(top)[#right],
+)
+
 #let todo(content: text(style: "oblique")[TODO]) = box(stroke: 2pt + red, content)
 #let smc(content) = text(font: "Linux Libertine", smallcaps[#content])
 
@@ -120,27 +194,17 @@
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
-  let header(self) = {
-    set align(top)
-    grid(
-      rows: (auto, auto),
-      row-gutter: 3mm,
-      if self.store.progress-bar {
-        components.progress-bar(height: 2pt, self.colors.primary, self.colors.tertiary)
-      },
-      block(
-        inset: (x: .5em),
-        components.left-and-right(
-          text(fill: self.colors.primary, weight: "bold", size: 1.2em, utils.call-or-display(self, self.store.header)),
-          text(fill: self.colors.primary.lighten(65%), utils.call-or-display(self, self.store.header-right)),
-        ),
-      ),
-    )
+  let header(self) = context {
+    if deck-rtl.at(here()) {
+      arabic-slide-header(self)
+    } else {
+      default-slide-header(self)
+    }
   }
-  let footer(self) = {
-    set align(center + bottom)
-    set text(size: .4em)
+  let footer(self) = align(
+    bottom,
     {
+      set text(size: .4em)
       let cell(..args, it) = components.cell(
         ..args,
         inset: 1mm,
@@ -154,8 +218,8 @@
         cell(fill: self.colors.secondary, utils.call-or-display(self, self.store.footer-b)),
         cell(fill: self.colors.tertiary, utils.call-or-display(self, self.store.footer-c)),
       )
-    }
-  }
+    },
+  )
   let self = utils.merge-dicts(
     self,
     config-page(
@@ -163,7 +227,11 @@
       footer: footer,
     ),
   )
-  touying-slide(self: self, config: config, repeat: repeat, setting: setting, composer: composer, ..bodies)
+  let new-setting = body => {
+    show: setting
+    body
+  }
+  touying-slide(self: self, config: config, repeat: repeat, setting: new-setting, composer: composer, ..bodies)
 })
 
 
@@ -256,9 +324,15 @@
 ///
 /// - `body` is the body of the section. It will be pass by touying automatically.
 #let new-section-slide(level: 1, numbered: true, body) = touying-slide-wrapper(self => {
-  let slide-body = {
-    set align(horizon)
-    show: pad.with(left: 15%, right: 15%)
+  let slide-body = context {
+    if deck-rtl.at(here()) {
+      set align(right + horizon)
+      show: pad.with(left: 15%, right: 15%)
+      show outline.entry: set align(right)
+    } else {
+      set align(left + horizon)
+      show: pad.with(left: 15%, right: 15%)
+    }
 
     custom-outline(
       title: none,
@@ -378,6 +452,7 @@
 #let university-theme(
   aspect-ratio: "16-9",
   progress-bar: true,
+  rtl: false,
   header: utils.display-current-heading(level: 2),
   header-right: self => utils.display-current-heading(level: 1) + h(.3em) + self.info.logo,
   footer-columns: (25%, 1fr, 25%),
@@ -397,6 +472,7 @@
   ..args,
   body,
 ) = {
+  deck-rtl.update(rtl)
   show: touying-slides.with(
     config-page(
       paper: "presentation-" + aspect-ratio,
@@ -412,6 +488,9 @@
       init: (self: none, body) => {
         set text(fill: self.colors.neutral-darkest, size: 22pt)
         show heading: set text(fill: self.colors.primary)
+        if rtl {
+          show heading: set align(right)
+        }
         show link: set text(fill: link-color)
         show link: underline
 
@@ -429,6 +508,7 @@
     // save the variables for later use
     config-store(
       progress-bar: progress-bar,
+      rtl: rtl,
       header: header,
       header-right: header-right,
       footer-columns: footer-columns,
