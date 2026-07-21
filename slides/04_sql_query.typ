@@ -1,5 +1,10 @@
 #import "/template/slides-preamble.typ": lesson-deck
 
+#let sql-example-grid(body) = {
+  set text(dir: ltr, lang: "en")
+  body
+}
+
 #show: lesson-deck.with(
   title: [أوامر الاستعلام],
   subtitle: [ورشة بايثون الشاملة],
@@ -25,11 +30,29 @@
 
 تأمل المثال التالي:
 
-```sql
-SELECT name FROM Customers
-WHERE Country = 'Germany'
-  AND (Age < 40 OR Age > 60);
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT name FROM Customers
+    WHERE Country = 'Germany'
+      AND (Age < 40 OR Age > 60);
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 1,
+      align: (col, row) => (auto,).at(col),
+      inset: 6pt,
+      [name],
+      [Karl Weber],
+      [Hans Müller],
+    )
+  ],
+  )
+]
 
 تُقرأ الجملة بهذا الترتيب:
 + من جدول الزبائن (*`FROM Customers`*).
@@ -40,14 +63,34 @@ WHERE Country = 'Germany'
 
 وليست كل الكلمات دائمًا مطلوبة. تأمل المثال التالي:
 
-```sql
-SELECT * FROM Products
-ORDER BY Price DESC
-LIMIT 5;
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT * FROM Products
+    ORDER BY Price DESC
+    LIMIT 5;
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 3,
+      align: (col, row) => (auto,auto,auto,).at(col),
+      inset: 6pt,
+      [id], [name], [price],
+      [1], [Laptop], [1200],
+      [2], [Monitor], [450],
+      [3], [Keyboard], [75],
+      [4], [Headset], [60],
+      [5], [Mouse], [25],
+    )
+  ],
+  )
+]
 
 وتُقرأ بهذا الترتيب:
-
 + من جدول المنتجات (*`FROM Products`*)
 + استخرج جميع الصفات (*`SELECT *`*)
 + ثم رتب النتائج بالسعر تنازليًّا (*`ORDER BY Price DESC`*) وعكسه (*`ASC`*)
@@ -55,11 +98,32 @@ LIMIT 5;
 
 #pagebreak()
 
-```sql
-SELECT * FROM Products
-ORDER BY Price DESC
-LIMIT 5;
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT * FROM Products
+    ORDER BY Price DESC
+    LIMIT 5;
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 3,
+      align: (col, row) => (auto,auto,auto,).at(col),
+      inset: 6pt,
+      [id], [name], [price],
+      [1], [Laptop], [1200],
+      [2], [Monitor], [450],
+      [3], [Keyboard], [75],
+      [4], [Headset], [60],
+      [5], [Mouse], [25],
+    )
+  ],
+  )
+]
 
 فالترتيب الفعلي للجملة إذًا:
 
@@ -79,17 +143,53 @@ LIMIT 5;
 مثال نفي العضوية بكلمتي *`NOT`* و *`IN`* ثم وضع القيم المتعددة بين القوسين،
 على النحو التالي:
 
-```sql
-SELECT * FROM Customers
-WHERE Country NOT IN ('Germany', 'France', 'UK');
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT * FROM Customers
+    WHERE Country NOT IN ('Germany', 'France', 'UK');
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 4,
+      align: (col, row) => (auto,auto,auto,auto,).at(col),
+      inset: 6pt,
+      [id], [name], [Country], [Age],
+      [3], [Ahmed Ali], [Egypt], [30],
+      [4], [Sara Khan], [Pakistan], [25],
+    )
+  ],
+  )
+]
 
 مثال الحصر (بين تاريخين) بعاملي *`BETWEEN`* و *`AND`* على النحو التالي:
 
-```sql
-SELECT * FROM Orders
-WHERE OrderDate BETWEEN '1996-07-01' AND '1996-08-01';
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT * FROM Orders
+    WHERE OrderDate BETWEEN '1996-07-01' AND '1996-08-01';
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 4,
+      align: (col, row) => (auto,auto,auto,auto,).at(col),
+      inset: 6pt,
+      [OrderID], [CustomerID], [OrderDate], [Total],
+      [10248], [90], [1996-07-04], [440.00],
+      [10249], [81], [1996-07-05], [1863.40],
+    )
+  ],
+  )
+]
 
 ولاحظ أن التاريخ لابد أن يكون (السنة ثم الشهر ثم اليوم) بينهما شرطة
 (*`-`*) واحدة. كما أن هذا يفترض أن تعريف الصفة كان بنوع الوقت *`timestamp`*
@@ -99,12 +199,30 @@ WHERE OrderDate BETWEEN '1996-07-01' AND '1996-08-01';
 
 يتم دمج الجداول لتكوين جدول واحد كأول خطوة قبل الترشيح على النحو التالي:
 
-```sql
-SELECT *
-FROM toy
-JOIN cat
-  ON toy.cat_id = cat.id;
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT *
+    FROM toy
+    JOIN cat
+      ON toy.cat_id = cat.id;
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 5,
+      align: (col, row) => (auto,auto,auto,auto,auto,).at(col),
+      inset: 6pt,
+      [toy.id], [toy.name], [cat\_id], [cat.id], [cat.name],
+      [1], [ball], [1], [1], [Whiskers],
+      [2], [mouse], [2], [2], [Mittens],
+    )
+  ],
+  )
+]
 
 - انظر المادة المكتوبة:
   #link("https://learnsql.com/blog/sql-join-cheat-sheet/joins-cheat-sheet-a4.pdf")[ورقة غش JOINs]
@@ -124,14 +242,32 @@ JOIN cat
 - المتوسط: *`AVG`*
 - الفريد: *`DISTINCT`*
 
+#pagebreak()
 مثال: احسب القيمة الدنيا والعليا والمتوسط لرواتب موظفي قسم البحث
 والتطوير.
 
-```sql
-SELECT MIN(salary), MAX(salary), AVG(salary)
-FROM Employees
-WHERE dep_id = 'R&D';
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT MIN(salary), MAX(salary), AVG(salary)
+    FROM Employees
+    WHERE dep_id = 'R&D';
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 3,
+      align: (col, row) => (auto,auto,auto,).at(col),
+      inset: 6pt,
+      [min], [max], [avg],
+      [5200], [9800], [7350.00],
+    )
+  ],
+  )
+]
 
 يُقرأ الاستعلام بالترتيب التالي:
 
@@ -150,11 +286,30 @@ WHERE dep_id = 'R&D';
 النتيجة هي صفوفٌ عددها بعدد الأقسام التي ينتمي إليها الموظفون، ولكل
 متوسطه الخاص به:
 
-```sql
-SELECT dep_id, AVG(salary)
-FROM Employees
-GROUP BY dep_id;
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT dep_id, AVG(salary)
+    FROM Employees
+    GROUP BY dep_id;
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 2,
+      align: (col, row) => (auto,auto,).at(col),
+      inset: 6pt,
+      [dep\_id], [avg],
+      [R\&D], [7350.00],
+      [Sales], [6100.00],
+      [HR], [4800.00],
+    )
+  ],
+  )
+]
 
 == الترشيح قبل أو بعد
 
@@ -165,25 +320,61 @@ GROUP BY dep_id;
 وهذا مثال استعلام عن متوسط نقاط الطلبة الناجحين (فوق 60 درجة) بحسب
 الدولة (يرشح من ذلك الدول التي يتجاوز متوسطها 90):
 
-```sql
-SELECT Country, AVG(score) AS s
-FROM Students
-WHERE score >= 60
-GROUP BY Country
-HAVING s > 90
-ORDER BY s DESC;
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT Country, AVG(score) AS s
+    FROM Students
+    WHERE score >= 60
+    GROUP BY Country
+    HAVING s > 90
+    ORDER BY s DESC;
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 2,
+      align: (col, row) => (auto,auto,).at(col),
+      inset: 6pt,
+      [Country], [s],
+      [Finland], [94.5],
+      [Japan], [92.0],
+    )
+  ],
+  )
+]
 
 #pagebreak()
 
-```sql
-SELECT Country, AVG(score) AS s
-FROM Students
-WHERE score >= 60
-GROUP BY Country
-HAVING s > 90
-ORDER BY s DESC;
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT Country, AVG(score) AS s
+    FROM Students
+    WHERE score >= 60
+    GROUP BY Country
+    HAVING s > 90
+    ORDER BY s DESC;
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 2,
+      align: (col, row) => (auto,auto,).at(col),
+      inset: 6pt,
+      [Country], [s],
+      [Finland], [94.5],
+      [Japan], [92.0],
+    )
+  ],
+  )
+]
 
 ويتم قراءة هذا الاستعلام بهذا الترتيب:
 + من الطلبة (*`FROM Students`*)
@@ -197,12 +388,30 @@ ORDER BY s DESC;
 
 استعلام: أريد أسماء الأقسام التي لديها موظفون رواتبهم تتجاوز تسعة آلاف.
 
-```sql
-SELECT name FROM Departments
-WHERE id IN (
-  SELECT dep_id FROM Employees
-  WHERE salary > 9000);
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT name FROM Departments
+    WHERE id IN (
+      SELECT dep_id FROM Employees
+      WHERE salary > 9000);
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 1,
+      align: (col, row) => (auto,).at(col),
+      inset: 6pt,
+      [name],
+      [Research],
+      [Engineering],
+    )
+  ],
+  )
+]
 
 نقرأ الجملة التالية بهذا الترتيب:
 
@@ -226,16 +435,34 @@ WHERE id IN (
 
 ويُمكن الاستعانة *بتعبير الجدول المشترك (Common Table Expression)* المبتدئ بكلمة *`WITH`*، لبيان الترتيب الفعلي للجملة المركَّبة. وذلك على النحو التالي:
 
-```sql
-WITH HighSalaryEmployees AS (
-  SELECT dep_id FROM Employees
-  WHERE salary > 9000
-)
-SELECT name FROM Departments
-WHERE id IN (
-  SELECT dep_id FROM HighSalaryEmployees
-);
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    WITH HighSalaryEmployees AS (
+      SELECT dep_id FROM Employees
+      WHERE salary > 9000
+    )
+    SELECT name FROM Departments
+    WHERE id IN (
+      SELECT dep_id FROM HighSalaryEmployees
+    );
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 1,
+      align: (col, row) => (auto,).at(col),
+      inset: 6pt,
+      [name],
+      [Research],
+      [Engineering],
+    )
+  ],
+  )
+]
 
 == الاختيار المركَّب المضمن لاستعلام أفقي
 
@@ -251,10 +478,28 @@ WHERE salary > AVG(salary);
 هذا خطأ لأن جملة التجميع (*`AVG(salary)`*) لا تأتي إلا في سياق (*`SELECT`*).
 ولذلك يجب وضعها في استعلام ضمني على النحو التالي:
 
-```sql
-SELECT * FROM Employees
-WHERE salary > (SELECT AVG(salary) FROM Employees);
-```
+#sql-example-grid[
+  #grid(
+  columns: (1fr, 0.9fr),
+  column-gutter: 1em,
+  align(top)[
+    ```sql
+    SELECT * FROM Employees
+    WHERE salary > (SELECT AVG(salary) FROM Employees);
+    ```
+  ],
+  align(top)[
+    #table(
+      columns: 4,
+      align: (col, row) => (auto,auto,auto,auto,).at(col),
+      inset: 6pt,
+      [id], [name], [salary], [dep\_id],
+      [3], [Fatima], [9800], [R\&D],
+      [7], [Omar], [8200], [Sales],
+    )
+  ],
+  )
+]
 
 == خلاصة ترتيب الأوامر
 
