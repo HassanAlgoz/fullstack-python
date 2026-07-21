@@ -58,10 +58,9 @@
   ),
 )
 
-#let arabic-text-styles(body) = {
-  set text(lang: "ar", dir: rtl, font: arabic-font, size: arabic-body-size)
-  set par(justify: true, leading: 0.65em)
-  show raw: set text(dir: ltr, lang: "en", font: code-font, size: 0.72em)
+#let show-code-styles(body) = {
+  show raw.where(block: false): set text(dir: ltr, lang: "en", font: code-font, size: 1em)
+  show raw.where(block: true): set text(dir: ltr, lang: "en", font: code-font, size: 0.92em)
   show raw.where(block: true): set block(
     fill: luma(96%),
     inset: 8pt,
@@ -69,6 +68,12 @@
     width: 100%,
   )
   body
+}
+
+#let arabic-text-styles(body) = {
+  set text(lang: "ar", dir: rtl, font: arabic-font, size: arabic-body-size)
+  set par(justify: true, leading: 0.65em)
+  show-code-styles(body)
 }
 
 #let slide-image(path) = align(center)[
@@ -79,13 +84,6 @@
   set text(0.78em)
   body
 }
-
-#let two-col(left, right) = grid(
-  columns: (1.1fr, 1fr),
-  column-gutter: 1em,
-  align(top)[#left],
-  align(top)[#right],
-)
 
 #let todo(content: text(style: "oblique")[TODO]) = box(stroke: 2pt + red, content)
 #let smc(content) = text(font: "Linux Libertine", smallcaps[#content])
@@ -493,8 +491,7 @@
         }
         show link: set text(fill: link-color)
         show link: underline
-
-        body
+        show-code-styles(body)
       },
       alert: utils.alert-with-primary-color,
     ),

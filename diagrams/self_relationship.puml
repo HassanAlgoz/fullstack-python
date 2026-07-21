@@ -1,0 +1,22 @@
+@startuml self_relationship
+title Self-Referential Relationships
+
+' Person entity with a self-referencing relationship (friendship)
+entity "Person" as Person {
+    * id
+    * name
+}
+
+' Friendship: A person can refer to another person
+Person ||--o{ Person : "is friend with\n(1:M)"
+
+' Course entity with prerequisites (self-reference)
+entity "Course" as Course {
+    * id
+    * title
+}
+
+' A course can have many prerequisites, each prerequisite is another course
+Course ||--o{ Course : "has prerequisite\n(1:M)"
+
+@enduml

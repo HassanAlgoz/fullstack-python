@@ -1,0 +1,20 @@
+@startuml
+' --- CONCEPTUAL DESIGN ---
+skinparam linetype ortho
+skinparam packageStyle rectangle
+hide circle
+hide empty members
+
+title Conceptual Database Model (Business Domain)
+
+entity "Customer" as customer
+entity "Order" as order
+entity "Product" as product
+entity "Payment" as payment
+
+' Business Relationships
+customer ||--o{ order : "places"
+order ||--|{ product : "contains"
+order ||--|| payment : "settled by"
+
+@enduml

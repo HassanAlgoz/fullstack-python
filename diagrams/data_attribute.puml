@@ -1,0 +1,12 @@
+@startwbs "Data Attribute"
+* Data Attribute
+** A
+*** Intrinsic
+*** Derived
+** B
+*** Simple
+*** Composite
+** C
+*** Single-valued
+*** Multi-valued
+@endwbs

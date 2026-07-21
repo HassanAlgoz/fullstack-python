@@ -1,5 +1,4 @@
 #import "/template/slides-preamble.typ": lesson-deck
-#import "/template/theme.typ": two-col
 
 #show: lesson-deck.with(
   title: [تخطيط البيانات],

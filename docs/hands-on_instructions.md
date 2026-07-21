@@ -50,18 +50,18 @@ cd fullstack-python
 
 | وسم البداية | الدرس | وسم النهاية |
 | --- | --- | --- |
-| `kf-00-empty-workshop` | [`03_database_up.md`](03_database_up.md) | `kf-01-db-container` |
-| `kf-01-db-container` | [`04_app_connect_to_db.md`](04_app_connect_to_db.md) | `kf-02-psycopg-connect` |
-| `kf-02-psycopg-connect` | [`05_sql_alchemy.md`](05_sql_alchemy.md) | `kf-03-sqlalchemy-core` |
-| `kf-03-sqlalchemy-core` | [`06_migrations.md`](06_migrations.md) | `kf-04-dbmate-migrations` |
-| `kf-04-dbmate-migrations` | [`08_html.md`](08_html.md) | `kf-05-static-html` |
-| `kf-05-static-html` | [`09_css.md`](09_css.md) | `kf-06-css-basics` |
-| `kf-06-css-basics` | [`10_web_server.md`](10_web_server.md) | `kf-07-starlette-server` |
-| `kf-07-starlette-server` | [`11_data_plus_template_equals_html.md`](11_data_plus_template_equals_html.md) | `kf-08-jinja-templates` |
-| `kf-08-jinja-templates` | [`12_search.md`](12_search.md) | `kf-09-search-page` |
-| `kf-09-search-page` | [`13_refactor.md`](13_refactor.md) | `kf-10-pagination-refactor` |
-| `kf-10-pagination-refactor` | [`14_session.md`](14_session.md) | `kf-11-session-settings` |
-| `kf-11-session-settings` | [`15_async.md`](15_async.md) | `kf-12-async-db` |
+| `kf-00-empty-workshop` | [`06_database_up.md`](06_database_up.md) | `kf-01-db-container` |
+| `kf-01-db-container` | [`07_app_connect_to_db.md`](07_app_connect_to_db.md) | `kf-02-psycopg-connect` |
+| `kf-02-psycopg-connect` | [`08_sql_alchemy.md`](08_sql_alchemy.md) | `kf-03-sqlalchemy-core` |
+| `kf-03-sqlalchemy-core` | [`09_migrations.md`](09_migrations.md) | `kf-04-dbmate-migrations` |
+| `kf-04-dbmate-migrations` | [`11_html.md`](11_html.md) | `kf-05-static-html` |
+| `kf-05-static-html` | [`12_css.md`](12_css.md) | `kf-06-css-basics` |
+| `kf-06-css-basics` | [`13_web_server.md`](13_web_server.md) | `kf-07-starlette-server` |
+| `kf-07-starlette-server` | [`14_data_plus_template_equals_html.md`](14_data_plus_template_equals_html.md) | `kf-08-jinja-templates` |
+| `kf-08-jinja-templates` | [`15_search.md`](15_search.md) | `kf-09-search-page` |
+| `kf-09-search-page` | [`16_refactor.md`](16_refactor.md) | `kf-10-pagination-refactor` |
+| `kf-10-pagination-refactor` | [`17_session.md`](17_session.md) | `kf-11-session-settings` |
+| `kf-11-session-settings` | [`18_async.md`](18_async.md) | `kf-12-async-db` |
 
 
 ### 3. ثبِّت اعتماديات بايثون
@@ -92,7 +92,7 @@ uv sync --dev
 5. تحقق من الإتمام بالاختبار المذكور في الدرس.
 6. قارِن عملك بوسم النهاية.
 
-مثال لدرس «تشغيل قاعدة البيانات» ([`03_database_up.md`](03_database_up.md)) — من **مستودع الورشة**:
+مثال لدرس «تشغيل قاعدة البيانات» ([`06_database_up.md`](06_database_up.md)) — من **مستودع الورشة**:
 
 ```sh
 git fetch --tags

@@ -1,0 +1,42 @@
+@startuml "Cardinality Relationships"
+title Cardinality Relationships
+
+' One-to-one (1:1) example: Country and Capital
+entity "Country" as Country {
+    * id
+    * name
+}
+entity "Capital" as Capital {
+    * id
+    * name
+}
+Country ||--|| Capital : "has\n(1:1)"
+
+' One-to-many (1:M) example: Customer and Invoice
+entity "Customer" as Customer {
+    * id
+    * name
+}
+entity "Invoice" as Invoice {
+    * id
+    * amount
+}
+Customer ||--o{ Invoice : "has\n(1:M)"
+
+' Many-to-many (M:N) example: Student and Course (with enrollment join)
+entity "Student" as Student {
+    * id
+    * name
+}
+entity "Course" as Course {
+    * id
+    * title
+}
+entity "Enrollment" as Enrollment {
+    * id
+    * student_id
+    * course_id
+}
+Student ||--o{ Enrollment : ""
+Course   ||--o{ Enrollment : ""
+@enduml

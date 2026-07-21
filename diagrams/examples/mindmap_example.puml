@@ -1,0 +1,37 @@
+' https://plantuml.com/mindmap-diagram
+@startmindmap
+<style>
+mindmapDiagram {
+    node {
+        BackgroundColor lightGreen
+    }
+    :depth(2) {
+      BackGroundColor white
+    }
+}
+</style>
+
+caption figure 1
+title My super title
+
+right to left direction
+* 1
+** 2
+*** 4
+*** 5
+** 3
+*** 6
+*** 7
+
+header
+My super header
+endheader
+
+center footer My super footer
+
+legend right
+  Short
+  legend
+endlegend
+
+@endmindmap

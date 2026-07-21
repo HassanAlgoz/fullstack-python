@@ -12,3 +12,5 @@ wheels/
 # Independent nested workshop repository
 /codebase/
 /my-video/
+TODO.md
+/slides/**/*.pdf

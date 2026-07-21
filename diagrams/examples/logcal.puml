@@ -1,0 +1,47 @@
+@startuml
+' --- LOGICAL DESIGN ---
+skinparam linetype ortho
+hide circle
+
+title Logical Database Model (Data Structure & Types)
+
+entity "Customer" as customer {
+  * customer_id : Integer [PK]
+  --
+  * email : String
+  * full_name : String
+    phone_number : String
+}
+
+entity "Order" as order {
+  * order_id : Integer [PK]
+  --
+  * customer_id : Integer [FK]
+  * order_date : DateTime
+  * total_amount : Decimal
+    status : String
+}
+
+entity "OrderItem" as item {
+  * order_item_id : Integer [PK]
+  --
+  * order_id : Integer [FK]
+  * product_id : Integer [FK]
+  * quantity : Integer
+  * unit_price : Decimal
+}
+
+entity "Product" as product {
+  * product_id : Integer [PK]
+  --
+  * product_name : String
+  * unit_price : Decimal
+    category : String
+}
+
+' Relational Cardinality
+customer ||--o{ order : "places"
+order ||--|{ item : "consists of"
+product ||--o{ item : "included in"
+
+@enduml

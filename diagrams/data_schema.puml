@@ -1,0 +1,19 @@
+@startwbs "Data Schema"
+* Data Schema
+** Table 1
+** Table 2
+** Table 3
+*** Column 1
+*** Column 2
+*** Column 3
+@endwbs
+
+@startwbs "Data Schema Example"
+* Data Schema Example
+** customers
+** orders
+** products
+*** product_id
+*** product_name
+*** product_price
+@endwbs

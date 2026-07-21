@@ -1,0 +1,51 @@
+@startuml
+' --- PHYSICAL DESIGN ---
+skinparam linetype ortho
+hide circle
+
+title Physical Database Model (PostgreSQL Implementation)
+
+entity "customers" as customer {
+  * id : BIGINT GENERATED ALWAYS AS IDENTITY [PK]
+  --
+  * email : VARCHAR(255) <<UNIQUE>>
+  * full_name : VARCHAR(100)
+    phone : VARCHAR(20)
+  * created_at : TIMESTAMPTZ DEFAULT NOW()
+}
+
+entity "orders" as order {
+  * id : BIGINT GENERATED ALWAYS AS IDENTITY [PK]
+  --
+  * customer_id : BIGINT [FK -> customers.id]
+  * total_amount : NUMERIC(12, 2) CHECK(total_amount >= 0)
+  * status : VARCHAR(20) DEFAULT 'PENDING'
+  * created_at : TIMESTAMPTZ DEFAULT NOW()
+  --
+  index: idx_orders_customer (customer_id)
+}
+
+entity "order_items" as item {
+  * id : BIGINT GENERATED ALWAYS AS IDENTITY [PK]
+  --
+  * order_id : BIGINT [FK -> orders.id ON DELETE CASCADE]
+  * product_id : BIGINT [FK -> products.id]
+  * quantity : INT CHECK(quantity > 0)
+  * price_at_purchase : NUMERIC(10, 2)
+}
+
+entity "products" as product {
+  * id : BIGINT GENERATED ALWAYS AS IDENTITY [PK]
+  --
+  * sku : VARCHAR(50) <<UNIQUE>>
+  * title : VARCHAR(150)
+  * price : NUMERIC(10, 2)
+  * stock_qty : INT DEFAULT 0
+}
+
+' Physical Foreign Key Constraints
+customer ||--o{ order : "fk_orders_customers"
+order ||--|{ item : "fk_items_orders"
+product ||--o{ item : "fk_items_products"
+
+@enduml

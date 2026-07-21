@@ -41,15 +41,8 @@
           show heading: set align(right)
           show link: set text(fill: link-color)
           show link: underline
-          show raw: set text(dir: ltr, lang: "en", font: code-font, size: 0.72em)
-          show raw.where(block: true): set block(
-            fill: luma(96%),
-            inset: 8pt,
-            radius: 4pt,
-            width: 100%,
-          )
           show table: set text(0.78em)
-          body
+          show-code-styles(body)
         }
       },
       alert: utils.alert-with-primary-color,

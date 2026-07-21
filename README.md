@@ -56,16 +56,16 @@
 
 | Tag | Lesson(s) | What the student reaches |
 | --- | --- | --- |
-| `kf-00-empty-workshop` | [`03_database_up.md`](lessons/03_database_up.md) start | Empty workshop codebase |
-| `kf-01-db-container` | [`03_database_up.md`](lessons/03_database_up.md) end | Local PostgreSQL + Adminer container setup |
-| `kf-02-psycopg-connect` | [`04_app_connect_to_db.md`](lessons/04_app_connect_to_db.md) end | Python connects to PostgreSQL with `psycopg` |
-| `kf-03-sqlalchemy-core` | [`05_sql_alchemy.md`](lessons/05_sql_alchemy.md) end | SQLAlchemy engine, tables, and CRUD demo |
-| `kf-04-dbmate-migrations` | [`06_migrations.md`](lessons/06_migrations.md) end | Migration files under `db/migrations/` |
-| `kf-05-static-html` | [`08_html.md`](lessons/08_html.md) end | Static HTML workshop files |
-| `kf-06-css-basics` | [`09_css.md`](lessons/09_css.md) end | Shared CSS connected to the HTML pages |
-| `kf-07-starlette-server` | [`10_web_server.md`](lessons/10_web_server.md) end | First `Starlette` app served by `uvicorn` |
-| `kf-08-jinja-templates` | [`11_data_plus_template_equals_html.md`](lessons/11_data_plus_template_equals_html.md) end | Jinja templates rendering context |
-| `kf-09-search-page` | [`12_search.md`](lessons/12_search.md) end | Search and pagination flow |
-| `kf-10-pagination-refactor` | [`13_refactor.md`](lessons/13_refactor.md) end | `utils.py` plus tests |
-| `kf-11-session-settings` | [`14_session.md`](lessons/14_session.md) end | Cookie-backed settings pages |
-| `kf-12-async-db` | [`15_async.md`](lessons/15_async.md) end | Async SQLAlchemy path and async question route |
+| `kf-00-empty-workshop` | [`06_database_up.md`](lessons/06_database_up.md) start | Empty workshop codebase |
+| `kf-01-db-container` | [`06_database_up.md`](lessons/06_database_up.md) end | Local PostgreSQL + Adminer container setup |
+| `kf-02-psycopg-connect` | [`07_app_connect_to_db.md`](lessons/07_app_connect_to_db.md) end | Python connects to PostgreSQL with `psycopg` |
+| `kf-03-sqlalchemy-core` | [`08_sql_alchemy.md`](lessons/08_sql_alchemy.md) end | SQLAlchemy engine, tables, and CRUD demo |
+| `kf-04-dbmate-migrations` | [`09_migrations.md`](lessons/09_migrations.md) end | Migration files under `db/migrations/` |
+| `kf-05-static-html` | [`11_html.md`](lessons/11_html.md) end | Static HTML workshop files |
+| `kf-06-css-basics` | [`12_css.md`](lessons/12_css.md) end | Shared CSS connected to the HTML pages |
+| `kf-07-starlette-server` | [`13_web_server.md`](lessons/13_web_server.md) end | First `Starlette` app served by `uvicorn` |
+| `kf-08-jinja-templates` | [`14_data_plus_template_equals_html.md`](lessons/14_data_plus_template_equals_html.md) end | Jinja templates rendering context |
+| `kf-09-search-page` | [`15_search.md`](lessons/15_search.md) end | Search and pagination flow |
+| `kf-10-pagination-refactor` | [`16_refactor.md`](lessons/16_refactor.md) end | `utils.py` plus tests |
+| `kf-11-session-settings` | [`17_session.md`](lessons/17_session.md) end | Cookie-backed settings pages |
+| `kf-12-async-db` | [`18_async.md`](lessons/18_async.md) end | Async SQLAlchemy path and async question route |
