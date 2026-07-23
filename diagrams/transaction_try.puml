@@ -1,0 +1,27 @@
+@startuml transaction_try
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam ArrowColor #555555
+skinparam activity {
+  BackgroundColor AliceBlue
+  DiamondBackgroundColor #FFF8DC
+  BorderColor #666666
+}
+
+title try / except / else / finally
+
+start
+:conn = psycopg.connect();
+
+:try:\n...  # use the connection;
+
+if (exception?) then (yes)
+  :<back:MistyRose>except:\nconn.rollback();
+else (no)
+  :<back:HoneyDew>else:\nconn.commit();
+endif
+
+:<back:Lavender>finally:\nconn.close();
+stop
+
+@enduml

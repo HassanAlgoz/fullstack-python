@@ -7,36 +7,10 @@
   author: none,
 )
 
-
-= مسار العمل للطالب
-
-== نبذة
-
-راجع #link("hands-on_instructions.md")[تعليمات العمل العملي] للإعداد
-الأولي والتنقل بين الوسوم والتعافي من الأخطاء.
-
-- *ابدأ من:* `kf-02-psycopg-connect`
-- *الهدف:* إعداد محرك SQLAlchemy، وتعريف الجداول، وإجراءات CRUD
-  أساسية.
-- *نفّذ في:* `src/config.py` و `src/models.py`
-- *تحقق بـ:* تشغيل سكربت SQLAlchemy وإنشاء الجداول والاستعلام
-  عنها محليًّا.
-- *قارِن بـ:* `kf-03-sqlalchemy-core`
-
-#line(length: 100%, stroke: 0.5pt + luma(180))
-
----
-
-#quote(block: true)[
-يقال أن الخيمياء (Alchemy) تسعى لتحويل المعادن الرخيصة (مثل الرصاص) إلى
+يقال أن *الخيمياء (Alchemy)* تسعى لتحويل المعادن الرخيصة (مثل الرصاص) إلى
 معادن ثمينة (كالذهب).
-]
 
-حزمة #link("https://www.sqlalchemy.org/")[SQLAlchemy] هي أشهر إطار
-للتعامل مع قواعد البيانات في بايثون. وهي تحل مجموعة إشكالات استعرضناها
-في نهاية درس وصل التطبيق بقاعدة البيانات، حيث تبيَّن أن *السايق*
-"(Driver)" `psycopg` هو فقط واحدٌ من مجموعة أدوات نحتاج إليها للتعامل مع
-نظم قواعد البيانات بسهولة.
+أما حزمة #link("https://www.sqlalchemy.org/")[SQLAlchemy] فهي من أشهر أطر قواعد البيانات في بايثون. وهي تحل مجموعة إشكالات استعرضناها في نهاية درس وصل التطبيق بقاعدة البيانات، حيث تبيَّن أن *السايق* "(Driver)" `psycopg` هو فقط واحدٌ من مجموعة أدوات نحتاج إليها للتعامل مع نظم قواعد البيانات بسهولة.
 
 ---
 
@@ -60,7 +34,6 @@
 تدلنا على طريقة تثبيت الحزمة:
 
 ```sh
-
 uv add SQLAlchemy python-dotenv
 ```
 
@@ -76,7 +49,6 @@ uv add SQLAlchemy python-dotenv
 فأولاً يجب إنشاء ملف قيَم متغيرات البيئة، على النحو التالي:
 
 ```.env
-
 POSTGRES_USER=user
 POSTGRES_PASSWORD=secret
 POSTGRES_HOST=127.0.0.1
@@ -89,25 +61,26 @@ POSTGRES_DB=mydatabase
 `.env`، ونؤكد على ضرورة عدم وضع هذه القيَم مباشرة في النص البرمجي للتطبيق
 لأنها تتغير بحسب البئية التي يعمل فيها البرنامج:
 
-\`\`\`python
-
+```python
 import os
 
-from dotenv import load\_dotenv
+from dotenv import load_dotenv
 
-from sqlalchemy import URL from sqlalchemy import create\_engine
+from sqlalchemy import URL
+from sqlalchemy import create_engine
 
-load\_dotenv() \# defaults to loading .env from current directory
+load_dotenv()  # defaults to loading .env from current directory
 
----
-
-engine \= create\_engine( url\=URL.create( "postgresql+psycopg", \#
-Dialect + Driver username\=os.getenv("POSTGRES\_USER"),
-password\=os.getenv("POSTGRES\_PASSWORD"),
-host\=os.getenv("POSTGRES\_HOST"), database\=os.getenv("POSTGRES\_DB"),
-) )
-
-\`\`\`
+engine = create_engine(
+    url=URL.create(
+        "postgresql+psycopg",  # Dialect + Driver
+        username=os.getenv("POSTGRES_USER"),
+        password=os.getenv("POSTGRES_PASSWORD"),
+        host=os.getenv("POSTGRES_HOST"),
+        database=os.getenv("POSTGRES_DB"),
+    )
+)
+```
 
 ---
 
@@ -141,7 +114,6 @@ SQL التي سنكتبها في بايثون إلى بحسب نظام قاعد�
 ويتم استيراد مفردات التعريف على النحو التالي:
 
 ```python
-
 from sqlalchemy.schema import MetaData, Table, Column
 from sqlalchemy.types import Integer, String, Date
 
@@ -150,27 +122,26 @@ metadata = MetaData()
 
 نعرف الجدول الأول: جدول المستخدمين:
 
-\`\`\`python
-
----
-
-users\_table \= Table( "users", metadata, Column("id", Integer,
-primary\_key\=True), Column("name", String(100)), Column("birth\_date",
-Date) )
-
-````
+```python
+users_table = Table(
+    "users",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("name", String(100)),
+    Column("birth_date", Date)
+)
+```
 
 ثم سيتم تحويل هذا التعريف لاحقًا إلى هذا النص بلغة SQL:
 
 ```sql
-
 CREATE TABLE users (
    id   INTEGER NOT NULL,
    name VARCHAR(100),
    birth_date DATE,
    PRIMARY KEY (id)
 );
-````
+```
 
 ---
 
@@ -185,7 +156,6 @@ CREATE TABLE users (
 (`ForeignKey`) في تعريف جدول العناوين بهذا الشكل:
 
 ```python
-
 from sqlalchemy.schema import ForeignKey
 
 user_emails_table = Table(
@@ -202,7 +172,6 @@ user_emails_table = Table(
 وإذا نظرنا إلى ترجمتها في SQL فيما بعد فستكون بهذا الشكل:
 
 ```sql
-
 CREATE TABLE user_emails (
    id      INTEGER NOT NULL,
    user_id INTEGER NOT NULL,
@@ -219,7 +188,6 @@ CREATE TABLE user_emails (
 يتطلَّب المحرِّك:
 
 ```python
-
 metadata.create_all(engine)
 ```
 
@@ -251,14 +219,12 @@ metadata.create_all(engine)
 أولاً لاحظ أن العبارات تأتي من حزمة واحدة وهكذا تستورد:
 
 ```python
-
 from sqlalchemy.sql.expression import insert, select, update, delete
 ```
 
 ثم يمكن إنشاء الجُمَل في بايثون على النحو التالي:
 
 ```python
-
 stmt = (
    insert(users_table)
    .values(
@@ -274,7 +240,6 @@ stmt = (
 وهذه الجملة ستحوَّل إلى شيئين: الأمر بلغة SQL والمعطيات بجانبها:
 
 ```sql
-
 INSERT INTO users (name, birth_date)
 VALUES (:name, :birth_date) RETURNING users.id;
 
@@ -287,7 +252,6 @@ VALUES (:name, :birth_date) RETURNING users.id;
 والآن نريد أن نرسل هذه الجملة كأوامِر لنظام قاعدة البيانات:
 
 ```python
-
 with engine.connect() as conn:
    result_cursor = conn.execute(stmt)
    conn.commit()
@@ -308,46 +272,55 @@ with engine.connect() as conn:
 
 الآن سنجمع هذه الخطوات ونضعها في دالة بايثون:
 
-\`\`\`python
-
----
-
-def add\_user(name: str, birth\_date: datetime.date): stmt \= (
-insert(users\_table) .values( name\=name, birth\_date\=birth\_date )
-.returning(users\_table.c.id) ) with engine.connect() as conn: result \=
-conn.execute(stmt) conn.commit() row \= result.fetchone() user\_id \=
-row\[0\] return user\_id
-
-\`\`\`
+```python
+def add_user(name: str, birth_date: datetime.date):
+    stmt = (
+        insert(users_table)
+        .values(
+            name=name,
+            birth_date=birth_date
+        )
+        .returning(users_table.c.id)
+    )
+    with engine.connect() as conn:
+        result = conn.execute(stmt)
+        conn.commit()
+        row = result.fetchone()
+        user_id = row[0]
+        return user_id
+```
 
 ثم يكون استدعاؤها بهذا الشكل:
 
-\`\`\`python
-
----
-
-user\_id \= add\_user( name\="Adam Banana",
-birth\_date\=datetime.date(1990, 1, 1) ) print(user\_id)
-
-\`\`\`
+```python
+user_id = add_user(
+    name="Adam Banana",
+    birth_date=datetime.date(1990, 1, 1)
+)
+print(user_id)
+```
 
 == إضافة مجموعة بيانات
 
 نريد أن نعيِّن مجموعة عنواين البريد الإلكتروني للمستخدم. وذلك يعني حذف كل
 القديم وإضافة القائمة الجديدة. تأمل المثال التالي وسنشرحه:
 
-\`\`\`python
-
----
-
-def set\_user\_emails(user\_id: int, emails: list\[str\]): with
-engine.connect() as conn: conn.execute( delete(user\_emails\_table)
-.where(user\_emails\_table.c.user\_id \=\= user\_id) ) result\_cursor \=
-conn.execute( insert(user\_emails\_table).values(\[ { "email": email,
-"user\_id": user\_id } for email in emails \]) ) conn.commit() return
-result\_cursor.rowcount
-
-\`\`\`
+```python
+def set_user_emails(user_id: int, emails: list[str]):
+    with engine.connect() as conn:
+        conn.execute(
+            delete(user_emails_table)
+            .where(user_emails_table.c.user_id == user_id)
+        )
+        result_cursor = conn.execute(
+            insert(user_emails_table).values([
+                { "email": email, "user_id": user_id }
+                for email in emails
+            ])
+        )
+        conn.commit()
+        return result_cursor.rowcount
+```
 
 ---
 
@@ -373,7 +346,6 @@ result\_cursor.rowcount
 على معرِّف المستخدم `user_id` من النص البرمجي السابق:
 
 ```python
-
 emails = [
    "xyz@example.com",
    "abc@example.com",
@@ -389,7 +361,6 @@ set_user_emails(user_id, emails)
 صحة الإملاء):
 
 ```python
-
 def get_user_emails(user_id: int):
    with engine.connect() as conn:
       result_cursor = conn.execute(
@@ -411,7 +382,6 @@ def get_user_emails(user_id: int):
 ثم *نستدعيها* كأي دالة في بايثون على هذا النحو:
 
 ```python
-
 emails = get_user_emails(user_id)
 print(emails)
 ```
@@ -422,31 +392,30 @@ print(emails)
 الاختصار، فيتم استيرادها على النحو التالي:
 
 ```python
-
 from sqlalchemy.sql.functions import count, sum, min, max, mode
 ```
 
 واستعمالها نحو هذا المثال، حيث نريد معرفة عدد العناوين لكل من المستخدمين
 على حدة:
 
-\`\`\`python
-
----
-
-def count\_emails\_per\_user(): with engine.connect() as conn:
-result\_cursor \= conn.execute( select( user\_emails\_table.c.user\_id,
-count(user\_emails\_table.c.email) )
-.group\_by(user\_emails\_table.c.user\_id) ) return
-result\_cursor.fetchall()
-
-````
+```python
+def count_emails_per_user():
+    with engine.connect() as conn:
+        result_cursor = conn.execute(
+            select(
+                user_emails_table.c.user_id,
+                count(user_emails_table.c.email)
+            )
+            .group_by(user_emails_table.c.user_id)
+        )
+        return result_cursor.fetchall()
+```
 
 ثم استدعاؤها هكذا:
 
 ```python
-
 print(count_emails_per_user())
-````
+```
 
 = النزول إلى كتابة نص SQL خام
 
@@ -459,22 +428,26 @@ print(count_emails_per_user())
 
 الطريقة الأولى: استبدال كُلِّي باستعمال `text` ثم ربط المتغيرات بقيمها:
 
-\`\`\`python
-
+```python
 from sqlalchemy import select, text
 
-sql\_text \= text( "SELECT name, salary" "FROM employees" "WHERE
-department \= :var\_name" "AND salary \> :var\_salary" )
+sql_text = text(
+    "SELECT name, salary"
+    "FROM employees"
+    "WHERE department = :var_name"
+    "AND salary > :var_salary"
+)
 
-parameters \= { "var\_name": "Sales", "var\_salary": 50000 }
+parameters = {
+    "var_name": "Sales",
+    "var_salary": 50000
+}
 
----
-
-with engine.connect() as conn: result \= conn.execute(sql\_text,
-parameters) for row in result: print(f”Name: {row.name}, Salary:
-{row.salary}“)
-
-\`\`\`
+with engine.connect() as conn:
+    result = conn.execute(sql_text, parameters)
+    for row in result:
+        print(f"Name: {row.name}, Salary: {row.salary}")
+```
 
 قد تتساءل لماذا لا نكتب قيمة المتغيرات مباشرة؟ والجواب عن ذلك يكمن في أن
 تمرير المعطيات الآتية من نظام خارجي قد يعرضنا *لاخراق حقن SQL*
@@ -494,7 +467,6 @@ parameters) for row in result: print(f”Name: {row.name}, Salary:
 التالي:
 
 ```python
-
 from sqlalchemy import select, literal_column
 
 stmt = (
@@ -510,7 +482,6 @@ print(stmt)
 لتظهر نتيجة الجملة عند الطباعة:
 
 ```sql
-
 SELECT
    employees.name,
    salary * 1.15 AS new_salary
@@ -545,23 +516,28 @@ ORDER BY new_salary DESC
 
 نبدأ أولاً بتعريف الجداول:
 
-\`\`\`python
+```python
+from sqlalchemy.schema import MetaData, Table, Column, ForeignKey
+from sqlalchemy.types import DateTime, Integer, String
 
-from sqlalchemy.schema import MetaData, Table, Column, ForeignKey from
-sqlalchemy.types import DateTime, Integer, String
+metadata = MetaData()
 
-metadata \= MetaData()
+products_table = Table(
+    "products",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("name", String),
+    Column("price", Integer),
+)
 
-products\_table \= Table( "products", metadata, Column("id", Integer,
-primary\_key\=True), Column("name", String), Column("price", Integer), )
-
----
-
-orders\_table \= Table( "orders", metadata, Column("id", Integer,
-primary\_key\=True), Column("order\_datetime", DateTime),
-Column("customer\_id", Integer, ForeignKey("customers.id")), )
-
-\`\`\`
+orders_table = Table(
+    "orders",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("order_datetime", DateTime),
+    Column("customer_id", Integer, ForeignKey("customers.id")),
+)
+```
 
 == المثال الأول: الشروط
 
@@ -569,16 +545,14 @@ Column("customer\_id", Integer, ForeignKey("customers.id")), )
 وإما فوق 60:
 
 ```sql
-
 SELECT name FROM Customers
 WHERE Country = 'Germany'
-  AND (Age < 40 OR Age > 60);
+  AND (Age < 40 OR Age > 60);
 ```
 
 وما يقابلها في بايثون:
 
 ```python
-
 from sqlalchemy import select, or_
 
 stmt = (
@@ -602,7 +576,6 @@ print(stmt)
 تكرار `where` مكافئ لها.
 
 ```sql
-
 SELECT customers.name
 FROM customers
 WHERE customers.country = :country_1
@@ -612,14 +585,12 @@ WHERE customers.country = :country_1
 == المثال الثاني: الترتيب والحد
 
 ```sql
-
 SELECT * FROM Products
 ORDER BY Price DESC
 LIMIT 5;
 ```
 
 ```python
-
 stmt = (
    select(products_table)
    .order_by(products_table.c.price.desc())
@@ -631,7 +602,6 @@ print(stmt)
 نتيجة الطباعة:
 
 ```sql
-
 SELECT products.id, products.name, products.price
 FROM products
 ORDER BY products.price DESC
@@ -643,13 +613,11 @@ LIMIT :param_1
 الاستعلام: أريد الزبائن الذين ليسوا من دولة كذا وكذا وكذا:
 
 ```sql
-
 SELECT * FROM customers
 WHERE country NOT IN ('Germany', 'France', 'UK');
 ```
 
 ```python
-
 block_list = ['Germany', 'France', 'UK']
 stmt = (
    select(customers_table)
@@ -663,7 +631,6 @@ stmt = (
 في النصف الأول من السنة:
 
 ```sql
-
 SELECT orders.id, products.name, products.price
 FROM orders JOIN products
   ON orders.id = products.id
@@ -671,24 +638,23 @@ WHERE orders.order_datetime BETWEEN '1996-01-01' AND '1996-06-01';
   ;
 ```
 
-\`\`\`python
-
----
-
-stmt \= ( select( orders\_table.c.id, products\_table.c.name,
-products\_table.c.price ) .join(products\_table, orders\_table.c.id \=\=
-products\_table.c.id)
-.where(orders\_table.c.order\_datetime.between('1996-01-01',
-'1996-06-01')) )
-
-\`\`\`
+```python
+stmt = (
+    select(
+        orders_table.c.id,
+        products_table.c.name,
+        products_table.c.price
+    )
+    .join(products_table, orders_table.c.id == products_table.c.id)
+    .where(orders_table.c.order_datetime.between('1996-01-01', '1996-06-01'))
+)
+```
 
 == المثال الخامس: الترشيح قبل وبعد التجميع
 
 وهذا المثال يحتاج إلى جدوَل الطلبة، فننشئه على هذا النحو:
 
 ```python
-
 students_table = Table(
     "students",
     metadata,
@@ -702,42 +668,38 @@ students_table = Table(
 جملة الاستعلام: متوسط نقاط الطلبة الناجحين (فوق 60 درجة) بحسب الدولة
 (يرشح من ذلك الدول التي يتجاوز متوسطها 90):
 
-\`\`\`sql
-
----
-
-SELECT country, (SUM(score) / COUNT(id)) AS avg FROM students WHERE
-score \>\= 60 GROUP BY country HAVING avg\_score\_per\_country \> 90
-ORDER BY avg\_score\_per\_country DESC;
-
-\`\`\`
+```sql
+SELECT country, (SUM(score) / COUNT(id)) AS avg
+FROM students
+WHERE score >= 60
+GROUP BY country
+HAVING avg_score_per_country > 90
+ORDER BY avg_score_per_country DESC;
+```
 
 وهذا مقابله في بايثون:
 
-\`\`\`python
+```python
+total_score = func.sum(students_table.c.score).label('total_score')
 
-total\_score \= func.sum(students\_table.c.score).label('total\_score')
+count_score = func.count(students_table.c.score).label('count_score')
 
-count\_score \=
-func.count(students\_table.c.score).label('count\_score')
+avg_score_per_country = (total_score / count_score).label('avg')
 
-avg\_score\_per\_country \= (total\_score / count\_score).label('avg')
-
----
-
-stmt \= ( select(students\_table.c.country, avg\_score\_per\_country)
-.where(students\_table.c.score \>\= 60)
-.group\_by(students\_table.c.country) .having(avg\_score\_per\_country
-\> 90) .order\_by(avg\_score\_per\_country.desc()) )
-
-\`\`\`
+stmt = (
+    select(students_table.c.country, avg_score_per_country)
+    .where(students_table.c.score >= 60)
+    .group_by(students_table.c.country)
+    .having(avg_score_per_country > 90)
+    .order_by(avg_score_per_country.desc())
+)
+```
 
 == المثال السادس: جملة الاختيار المركبة
 
 تعريف الجداول في بايثون:
 
 ```python
-
 departments_table = Table(
     "departments",
     metadata,
@@ -757,19 +719,16 @@ employees_table = Table(
 جملة الاستعلام: أريد أسماء الأقسام التي لديها موظفين رواتبهم تتجاوز
 التسعة آلاف.
 
-\`\`\`sql
-
----
-
-SELECT name FROM Departments WHERE id IN ( SELECT dep\_id FROM Employees
-WHERE salary \> 9000);
-
-````
+```sql
+SELECT name FROM Departments
+WHERE id IN (
+    SELECT dep_id FROM Employees
+    WHERE salary > 9000);
+```
 
 وفي بايثون:
 
 ```python
-
 stmt = (
     select(departments_table.c.name)
     .where(departments_table.c.id.in_(
@@ -777,4 +736,4 @@ stmt = (
         .where(employees_table.c.salary > 9000)
     ))
 )
-````
+```

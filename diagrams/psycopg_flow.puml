@@ -1,0 +1,37 @@
+@startuml psycopg_flow
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ArrowColor #555555
+skinparam activityBackgroundColor #AliceBlue
+skinparam activityBorderColor #333333
+
+title psycopg interaction flow
+
+start
+:psycopg.connect(conninfo);
+note right
+  Connection
+end note
+:conn.cursor();
+note right
+  Cursor = قناة الأوامر والنتائج
+end note
+
+fork
+  :cur.execute / executemany;
+  :SQL → server (write / DDL);
+fork again
+  :cur.execute(SELECT …);
+  :fetchone / fetchmany / fetchall\nor for row in cur;
+end fork
+
+:with-block ends;
+if (OK?) then (yes)
+  :commit;
+else (error)
+  :rollback;
+endif
+:close connection;
+stop
+
+@enduml

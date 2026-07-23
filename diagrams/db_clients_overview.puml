@@ -1,0 +1,46 @@
+@startuml db_clients_overview
+skinparam shadowing false
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam ArrowColor #555555
+skinparam RectangleBorderColor #333333
+
+title Client → Server: ways to talk to PostgreSQL
+
+rectangle clients #AliceBlue [
+  <b>Clients</b> (البرامج المتصلة)
+  ----
+  The connecting program
+  is called the <b>client</b>
+]
+
+package "1. GUI (part 1)" as c1 #HoneyDew {
+  rectangle "Database Client\n(in editor)" as dbc
+  rectangle "Adminer\n(+ browser)" as adminer
+}
+
+package "2. CLI (part 2)" as c2 #LemonChiffon {
+  rectangle "psql" as psql
+}
+
+package "3. Python app (part 2)" as c3 #Lavender {
+  rectangle "psycopg\n(DB-API 2.0)" as psy
+}
+
+database "PostgreSQL\n(server)" as pg #WhiteSmoke
+
+clients -[hidden]down-> c1
+clients -[hidden]down-> c2
+clients -[hidden]down-> c3
+
+dbc -down-> pg : SQL via editor UI
+adminer -down-> pg : SQL via web UI
+psql -down-> pg : SQL + meta-commands
+psy -down-> pg : SQL from code
+
+note right of pg
+  Server = يستقبل الاتصالات
+  ويُنفِّذ الأوامر ويُرجع النتائج
+end note
+
+@enduml

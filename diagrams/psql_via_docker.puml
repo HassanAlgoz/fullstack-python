@@ -1,0 +1,22 @@
+@startuml psql_via_docker
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ArrowColor #555555
+
+title From host terminal into psql (client)
+
+actor You as you
+participant "Host shell" as host
+participant "db container" as ctr
+participant "psql\n(client)" as psql
+database "PostgreSQL\n(server)" as pg
+
+you -> host : docker exec -it … sh
+host -> ctr : open shell inside container
+you -> ctr : psql -h 127.0.0.1 -U … db
+ctr -> psql : start client
+psql -> pg : connect + send SQL
+pg --> psql : rows / status
+psql --> you : print results in terminal
+
+@enduml

@@ -1,0 +1,66 @@
+@startuml what_is_cli
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ArrowColor #555555
+skinparam RectangleBorderColor #333333
+
+title GUI · CLI · API
+
+rectangle gui #HoneyDew [
+  <b>GUI</b>
+  Graphical User Interface
+  ----
+  واجهة رسومية
+  ----
+  تنقر أزرارًا وقوائم
+  بالفأرة / اللمس
+  ----
+  مثال: Adminer ،
+  Database Client
+]
+
+rectangle cli #LemonChiffon [
+  <b>CLI</b>
+  Command-Line Interface
+  ----
+  واجهة سطر الأوامر
+  ----
+  تكتب أوامرًا نصّية
+  في الطرفية (terminal)
+  ----
+  مثال: psql ، docker ، uv
+]
+
+rectangle api #Lavender [
+  <b>API</b>
+  Application Programming
+  Interface
+  ----
+  واجهة البرمجة
+  ----
+  برنامج يستدعي دوالًا /
+  يرسل ويستقبل بيانات
+  ----
+  مثال: psycopg
+  في تطبيق بايثون
+]
+
+gui -[hidden]right-> cli
+cli -[hidden]right-> api
+
+note bottom of gui
+  النماذج والجداول والأزرار
+  هي الواجهة
+end note
+
+note bottom of cli
+  لا صور ولا أزرار —
+  النص هو الواجهة
+end note
+
+note bottom of api
+  لا مستخدم في الحلقة —
+  الكود هو الواجهة
+end note
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml psycopg_dbapi
+
+' Define the interface
+interface "DB-API 2.0\n(PEP 249)" as DBAPI {
+  + connect(...)
+  + close()
+  + commit()
+  + rollback()
+  + cursor()
+  + execute(...)
+  + fetchone()
+  + fetchall()
+}
+
+' Implementing drivers / adapters
+class psycopg
+class sqlite3
+class duckdb
+class "clickhouse-driver" as clickhouse
+class "cassandra-driver" as cassandra
+
+DBAPI <|.. psycopg : implements
+DBAPI <|.. sqlite3 : implements
+DBAPI <|.. duckdb : implements
+DBAPI <|.. clickhouse : implements
+DBAPI <|.. cassandra : implements
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml adminer_client
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ArrowColor #555555
+skinparam RectangleBorderColor #333333
+
+title How Adminer connects (web client)
+
+actor You as you
+participant "Browser" as br
+participant "Adminer\ncontainer\n:8080" as adm
+database "PostgreSQL\n(db)\n:5432" as pg
+
+you -> br : open localhost:8080
+br -> adm : HTTP (login form)
+note right of adm
+  Adminer = PHP web app
+  يعمل كـ <b>client</b>
+  نحو قاعدة البيانات
+end note
+you -> br : fill host / user / password / db
+br -> adm : submit credentials
+adm -> pg : SQL over network
+pg --> adm : results
+adm --> br : HTML tables & forms
+br --> you : see / edit data
+
+@enduml

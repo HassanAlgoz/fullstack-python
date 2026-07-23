@@ -1,0 +1,46 @@
+@startuml db_clients_use_cases
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam RectangleBorderColor #333333
+skinparam ArrowColor #555555
+
+title When to use which client?
+
+rectangle gui #HoneyDew [
+  <b>GUI — part 1</b>
+  ----
+  **Database Client**
+  • SQL inside VS Code / Cursor
+  • no extra Compose service
+  ----
+  **Adminer**
+  • browser UI via Compose
+  • editor-independent
+]
+
+rectangle psql #LemonChiffon [
+  <b>psql (CLI) — part 2</b>
+  ----
+  • SSH / container only
+  • scripts & CI
+  • meta-commands (\d, \l, …)
+  • no browser / GUI available
+]
+
+rectangle psy #Lavender [
+  <b>psycopg — part 2</b>
+  ----
+  • app business logic
+  • automated read / write
+  • APIs & services
+  • not for manual exploration
+]
+
+gui -[hidden]right-> psql
+psql -[hidden]right-> psy
+
+note bottom
+  Same server — different jobs
+end note
+
+@enduml

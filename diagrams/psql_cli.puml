@@ -1,0 +1,22 @@
+@startuml psql_cli
+skinparam shadowing false
+skinparam defaultFontSize 12
+skinparam ArrowColor #555555
+skinparam SequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+
+title psql: CLI client ↔ PostgreSQL
+
+actor You as you
+participant "Terminal\nالطرفية" as term
+participant "psql\n(CLI client)" as psql
+database "PostgreSQL\n(server)" as pg
+
+you -> term : تكتب أمرًا\nمثل SELECT * FROM users
+term -> psql : يمرّر النص
+psql -> pg : يُنفَّذ على الخادم
+pg --> psql : صفوف / حالة
+psql --> term : يطبع الرد
+term --> you : ترى النتيجة
+
+@enduml
