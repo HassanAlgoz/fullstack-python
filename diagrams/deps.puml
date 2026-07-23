@@ -1,0 +1,22 @@
+@startmindmap deps
+* Application Dependencies
+** Software
+*** OS type\n(Linux, Windows, …)
+*** OS version &\napp compatibility
+*** Language runtimes\n(Python, Node.js, …)
+*** Third-party libraries\n& version conflicts
+*** Environment variables
+*** Configuration files
+*** Permissions\n(app & files)
+*** Install dependencies
+*** App resource limits
+left side
+** Hardware
+*** RAM memory\n(size & capacity)
+*** CPUs\n(type & core count)
+*** Disk / SSD\n(capacity & speed)
+*** Networking\n(speed & stability)
+*** Special processors\n(GPU, TPU)
+*** Power & cooling
+*** Load distribution
+@endmindmap

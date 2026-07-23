@@ -1,0 +1,26 @@
+@startuml docker_compose_pull_start
+skinparam defaultFontSize 12
+
+title docker compose up — pull and start flow
+
+actor Developer as dev
+participant "Docker Compose" as compose
+participant "Docker Engine" as engine
+database "Docker Hub\n(registry)" as hub
+participant "Container\n(postgres)" as ctr
+
+dev -> compose : docker compose up
+compose -> engine : read compose.yaml\n+ .env
+engine -> engine : image postgres:17.6\npresent locally?
+
+alt image missing
+  engine -> hub : docker pull postgres:17.6
+  hub --> engine : image layers
+end
+
+engine -> ctr : create & start container
+ctr --> engine : listening on :5432
+engine --> compose : service db running
+compose --> dev : port 5432 exposed\non localhost
+
+@enduml

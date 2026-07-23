@@ -60,6 +60,13 @@
 
 #let show-code-styles(body) = {
   show raw.where(block: false): set text(dir: ltr, lang: "en", font: code-font, size: 1em)
+  show raw.where(block: false): it => box(
+    fill: luma(93%),
+    inset: (x: 0.3em, y: 0pt),
+    outset: (y: 0.25em),
+    radius: 2pt,
+    it,
+  )
   show raw.where(block: true): set text(dir: ltr, lang: "en", font: code-font, size: 0.92em)
   show raw.where(block: true): set block(
     fill: luma(96%),

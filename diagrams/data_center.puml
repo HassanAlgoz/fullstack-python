@@ -1,0 +1,29 @@
+@startmindmap data_center
+
+<style>
+mindmapDiagram {
+    node {
+        BackgroundColor lightGreen
+    }
+    :depth(0) {
+      BackGroundColor white
+    }
+    :depth(1) {
+      BackGroundColor white
+    }
+}
+</style>
+
+* Data Center
+** Server 1
+*** App 1
+** Server 2
+*** App 2
+** Server 3
+*** App 3
+** Server 4
+*** App 4
+** Server 5
+*** App 5
+
+@endmindmap

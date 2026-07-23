@@ -1,0 +1,25 @@
+@startuml stack
+
+skinparam rectangle {
+  BackgroundColor<<process>> #f2f2f2
+  BackgroundColor<<os>> #b0c4de
+  BackgroundColor<<infra>> #d1e7dd
+  BorderColor black
+  FontSize 18
+}
+
+rectangle "Process"            <<process>>    as process
+rectangle "Operating System" <<os>>    as os
+
+rectangle "Compute"   <<infra>> as compute
+rectangle "RAM"       <<infra>> as ram
+rectangle "Storage"   <<infra>> as storage
+rectangle "Network"   <<infra>> as network
+
+process -down-> os
+os -down-> compute
+os -down-> ram
+os -down-> storage
+os -down-> network
+
+@enduml

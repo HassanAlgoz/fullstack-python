@@ -1,0 +1,48 @@
+@startuml code_to_process
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam ArrowColor #555555
+skinparam RectangleBorderColor #333333
+
+title From Source Code to Running Process
+
+rectangle build #AliceBlue [
+  <b>Build time</b>
+  ----
+  Source Code
+  (.py, .c, …)
+  ----
+  ↓  compile
+  ----
+  Compiler / Build
+  ----
+  ↓  produces
+  ----
+  Executable
+  (.exe, binary)
+]
+
+rectangle run #LemonChiffon [
+  <b>Run time</b>
+  ----
+  Disk
+  (idle state)
+  ----
+  ↓  run / execute
+  ----
+  OS loads into memory
+  ----
+  ↓  becomes
+  ----
+  <b>Process</b>
+  (running state)
+]
+
+build -right-> run : stored
+
+note bottom of run
+  Process = program in memory
+  with CPU time, RAM, I/O
+end note
+
+@enduml

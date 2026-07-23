@@ -1,0 +1,42 @@
+
+@startuml data_center_virtualization
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam cloud {
+  BackgroundColor white
+  BorderColor black
+}
+skinparam component {
+  BackgroundColor lightGreen
+  BorderColor black
+}
+
+cloud "Cloud" {
+  cloud "Cluster 1" {
+    [App 1] as c1a1
+    [App 2] as c1a2
+    [App 3] as c1a3
+    [App 4] as c1a4
+  }
+  cloud "Cluster 2" {
+    [App 1] as c2a1
+    [App 2] as c2a2
+    [App 3] as c2a3
+    [App 4] as c2a4
+  }
+  cloud "Cluster 3" {
+    [App 1] as c3a1
+    [App 2] as c3a2
+    [App 3] as c3a3
+    [App 4] as c3a4
+  }
+  cloud "Cluster 4" {
+    [App 1] as c4a1
+    [App 2] as c4a2
+    [App 3] as c4a3
+    [App 4] as c4a4
+  }
+}
+
+@enduml

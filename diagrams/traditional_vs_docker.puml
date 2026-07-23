@@ -1,0 +1,33 @@
+@startuml traditional_vs_docker
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam RectangleBorderColor #444444
+skinparam PackageBorderColor #666666
+
+title Traditional Install vs Docker
+
+package "Traditional" as trad {
+  rectangle "Download installer\nor visit app store" as t1
+  rectangle "Install binaries + libs\non host machine" as t2
+  rectangle "Edit config files\non host" as t3
+  rectangle "Run program\n(process on host)" as t4
+
+  t1 -down-> t2
+  t2 -down-> t3
+  t3 -down-> t4
+}
+
+package "Docker" as dock {
+  rectangle "docker pull\nfrom Docker Hub" as d1
+  rectangle "Image stored\nlocally" as d2
+  rectangle "Configure via\n.env + compose.yaml" as d3
+  rectangle "docker compose up\n(container = process)" as d4
+
+  d1 -down-> d2
+  d2 -down-> d3
+  d3 -down-> d4
+}
+
+trad -[hidden]right-> dock
+
+@enduml

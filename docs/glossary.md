@@ -87,16 +87,53 @@
 
 | English | Arabic |
 | :--- | ---: |
+| **Storage System**: Software or service that stores and retrieves data | **نظام تخزين**: برمجية أو خدمة تخزّن وتسترجع البيانات |
+| **Infrastructure Team**: Team that provisions servers, databases, and runtime | **فريق البنية التحتية**: فريق يجهّز الخوادم وقواعد البيانات وبيئة التشغيل |
+| **Port**: Number a service listens on for network connections | **منفذ**: رقم تستمع عليه الخدمة لطلبات الشبكة |
+| **Local Development**: Running software on your own machine | **التطوير المحلي**: تشغيل البرمجيات على جهازك |
+| **Deployment**: Publishing and running an application in a target environment | **النشر**: إطلاق التطبيق وتشغيله في بيئة الهدف |
+| **Managed Cloud**: Cloud platform that runs infrastructure for you | **سحابة مُدارة**: منصة سحابية تُشغِّل البنية التحتية نيابةً عنك |
+| **On-premise**: Environment you operate yourself, not a managed cloud | **غير مُدارة / محليًّا**: بيئة تشغِّلها بنفسك لا عبر سحابة مُدارة |
+| **Source Code**: Human-readable program text before compilation | **نص برمجي**: النص القابل للقراءة قبل التجميع |
+| **Compiled**: Translated from source into machine instructions | **مجمَّع / Compiled**: مُترجم من المصدر إلى تعليمات آلية |
+| **Binary Instructions**: Machine code the CPU executes | **تعليمات ثنائية**: أوامر آلية ينفّذها المعالج |
+| **Executable**: File that can be run directly by the OS | **ملف قابل للتشغيل**: ملف يُشغَّل مباشرةً بواسطة نظام التشغيل |
 | **Idle State**: Program stored on disk | **حالة ركود**: البرمجية محفوظة على القرص |
 | **Running State**: Program executing in memory | **حالة جريان**: البرمجية قيد التنفيذ في الذاكرة |
 | **Process**: A running program instance | **إجراء**: نسخة برمجية قيد التشغيل |
+| **Package**: Bundle of binaries, libraries, and configuration | **حزمة**: مجموعة ثنائيات ومكتبات وإعدادات معًا |
+| **Installer**: Program that installs software onto the host | **مثبّت**: برنامج يثبّت البرمجيات على الجهاز |
+| **Manual Installer**: Traditional host-level software installation | **مثبّت يدوي**: التثبيت التقليدي مباشرةً على الجهاز المضيف |
+| **App Store**: Marketplace for downloading applications | **متجر**: سوق لتنزيل التطبيقات |
 | **Environment**: Runtime context for a program | **بيئة**: الظرف الذي تعمل فيه البرمجية |
+| **CPU Architecture**: Processor family such as x86, x64, or ARM | **معماريّة المعالج**: عائلة المعالج مثل x86 أو x64 أو ARM |
+| **Configuration Files**: Files that hold runtime settings | **ملفات التهيئة**: ملفات تحفظ إعدادات التشغيل |
+| **Network**: I/O path for communication with other systems | **الشبكة**: مسار I/O للتواصل مع أنظمة أخرى |
+| **Storage**: I/O path for persisting data to disk | **المخزن**: مسار I/O لحفظ البيانات على القرص |
 | **Hardware**: CPU, memory, storage | **العتاد**: المعالج والذاكرة والتخزين |
+| **Host**: Machine that runs containers or VMs | **المضيف / الجهاز المضيف**: الجهاز الذي تُشغَّل عليه الحاويات أو VMs |
 | **Virtualization**: Splitting hardware into virtual machines | **الافتراضية**: تقسيم موارد جهاز إلى أجهزة افتراضية |
+| **Mainframes**: Large centralized computers | **حواسيب كبيرة**: حواسيب مركزية ضخمة (Mainframes) |
+| **Cloud Computing**: On-demand computing over the internet | **الحوسبة السحابية**: حوسبة حسب الطلب عبر الإنترنت |
+| **Data Center**: Facility that hosts servers and storage | **مراكز البيانات**: منشآت تستضيف الخوادم والتخزين |
+| **On Demand**: Resources requested when needed | **حسب الحاجة**: موارد تُطلب عند الحاجة |
+| **IaaS (Infrastructure as a Service)**: Rent VMs; you manage OS and up | **IaaS / بنية كخدمة**: تأجير VMs؛ أنت تدير نظام التشغيل فما فوق |
+| **PaaS (Platform as a Service)**: Platform runs runtime and database for you | **PaaS / منصة كخدمة**: المنصة تُشغِّل وقت التشغيل وقاعدة البيانات |
+| **Hypervisor**: Software that runs virtual machines | **Hypervisor**: برمجية تُشغِّل الأجهزة الافتراضية |
 | **Container**: Lightweight isolated runtime | **الحاوية**: بيئة تشغيل معزولة خفيفة |
 | **Virtual Machine (VM)**: Full OS-isolated environment | **الجهاز الافتراضي**: بيئة كاملة بنظام تشغيل مستقل |
+| **Full OS**: Complete operating system inside a VM image | **نظام تشغيل كامل**: نظام تشغيل كامل داخل صورة VM |
 | **Image**: Template for a container or VM | **صورة**: قالب ينبثق منه حاوية أو جهاز |
 | **Docker**: Platform for building and running containers | **دوكر**: منصة لبناء وتشغيل الحاويات |
+| **Container Runtime**: Engine that starts and manages containers | **مُشغِّل حاويات**: محرّك يُشغِّل ويدير الحاويات |
+| **Docker Compose**: Tool to describe and run multi-container apps | **Docker Compose**: أداة لوصف وتشغيل تطبيقات متعددة الحاويات |
+| **Docker Hub**: Public registry of container images | **Docker Hub / مستودع الصور**: سجل عام لصور الحاويات |
+| **Environment Variables**: Key-value settings read at startup | **متغيرات البيئة**: إعدادات مفتاح–قيمة تُقرأ عند بدء التشغيل |
+| **Key-Value**: Pair such as `NAME=value` | **مفتاح = قيمة**: زوج مثل `NAME=value` |
+| **Ops (Operations)**: Team or role that runs infrastructure | **المشغِّل**: دور أو فريق يُشغِّل البنية التحتية |
+| **Dev (Developer)**: Team or role that builds application code | **المطوِّر**: دور أو فريق يبني كود التطبيق |
+| **Runnable Package**: Self-contained bundle ready to run | **حزمة قابلة للتشغيل**: حزمة متكاملة جاهزة للتشغيل |
+| **Database**: Software that stores and retrieves data | **قاعدة البيانات**: برمجية تخزّن وتسترجع البيانات |
 | **Connection**: Channel between app and database | **الاتصال**: قناة بين التطبيق وقاعدة البيانات |
 | **Connection String**: Connection information string | **نص الاتصال**: سلسلة معلومات الاتصال |
 | **Cursor**: Object that executes queries and fetches results | **المؤشر**: كائن ينفّذ الاستعلامات ويجلب النتائج |
@@ -212,6 +249,8 @@
 | **HTTP**: HyperText Transfer Protocol | **HTTP**: بروتوكول نقل النص التشعبي |
 | **HTTPS**: HTTP Secure | **HTTPS**: HTTP مشفّر |
 | **I/O**: Input/Output | **I/O**: إدخال وإخراج |
+| **IaaS**: Infrastructure as a Service | **IaaS**: بنية كخدمة |
+| **PaaS**: Platform as a Service | **PaaS**: منصة كخدمة |
 | **JSON**: JavaScript Object Notation | **JSON**: تنسيق تبادل بيانات |
 | **ORM**: Object-Relational Mapping | **ORM**: موفّق العلاقات والكائنات |
 | **OS**: Operating System | **OS**: نظام التشغيل |
