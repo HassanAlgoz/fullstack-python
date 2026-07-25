@@ -34,7 +34,7 @@
 
 فإذا ما وضعت هذا النص في ملف وسميته -مثلاً- `demo-a-tag.html` ثم فتحته بواسطة المتصفِّح، فإنك سترى مثل هذا النص، وفيه رابط إذا ضغطت عليه يتم توجيهك إلى العنوان الذي حددنها:
 
-![](assets/009_a_tag_demo.png)
+![](../assets/009_a_tag_demo.png)
 
 ومن العناصر ما هو تنسيقي مثل **عنصر الفقرة** `<p>` من (Paragraph)، فتكون المسافة بين الفقرتين أكبر من المسافة بين سطور نفس الفقرة الواحدة.
 
@@ -44,7 +44,7 @@
 
 وبهذا نتخيَّل الشبكة ملفات مربوطة ببعضها عن طريق العناوين الموحدة:
 
-![](assets/010_web_of_hyperlinks.png)
+![](../assets/010_web_of_hyperlinks.png)
 
 ومن العناصر ما له علامة واحدة لأنه لا يتضمَّن شيئًا داخله، مثل علامة **الكسر** `<br>` من (Break) الذي يدل على نهاية السطر في نحو المثال التالي:
 
@@ -69,7 +69,7 @@
 
 جرب: انسخ هذا النص في ملف `demo-img-tag.html` -مثلاً- ثم افتح الملف بالمتصفح وسترى الصورة تظهر حيث وضعتها. وجرب أن تنسخ رابط صورة أخرى (Copy image address) من الشبكة وتضعه مكان هذا الرابط لترى النتيجة:
 
-![](assets/011_copy_image_address.png)
+![](../assets/011_copy_image_address.png)
 
 #### عناصر وسيطة أخرى
 
@@ -93,7 +93,7 @@
 
 وطريقة الوصول إلى مثل هذا النص في اليوتيوب مثلاً: الضغط على زر المشاركة ثم تجد الخيار **Embed** في الجهة اليسرى من هذه الصورة:
 
-![](assets/012_share_embed.png)
+![](../assets/012_share_embed.png)
 
 ### عناصر الإدخال
 
@@ -126,7 +126,7 @@
 
 جرب أن تنسخ هذا النص وتضع -مثلا- في ملف `demo-form-tag.html` ثم تفتحه بالمتصفح لترى النتيجة:
 
-![](assets/013_login.png)
+![](../assets/013_login.png)
 
 ### ملخص عناصر الإدخال
 
@@ -136,27 +136,27 @@
 
 #### إدخال النص
 
-![](assets/014_input_text.png)
+![](../assets/014_input_text.png)
 
 #### إدخال الأرقام
 
-![](assets/015_input_number.png)
+![](../assets/015_input_number.png)
 
 #### إدخال التواريخ
 
-![](assets/016_input_datetime.png)
+![](../assets/016_input_datetime.png)
 
 #### إدخال اختيارات
 
-![](assets/017_input_select.png)
+![](../assets/017_input_select.png)
 
 #### إدخال ملفات
 
-![](assets/018_input_file.png)
+![](../assets/018_input_file.png)
 
 #### إدخال مخفي عن المستخدم
 
-![](assets/019_input_hidden.png)
+![](../assets/019_input_hidden.png)
 
 راجع أنواع الإدخال في [صفحة عنصر الإدخال](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input).
 

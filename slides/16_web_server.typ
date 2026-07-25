@@ -7,7 +7,6 @@
   author: none,
 )
 
-
 = مسار العمل للطالب
 
 == نبذة
@@ -15,20 +14,22 @@
 راجع #link("hands-on_instructions.md")[تعليمات العمل العملي] للإعداد
 الأولي والتنقل بين الوسوم والتعافي من الأخطاء.
 
-- *ابدأ من:* `kf-06-css-basics`
-- *الهدف:* إنشاء أول تطبيق `Starlette` وتقديم الملفات المحلية عبر
+- #strong[ابدأ من:] `kf-06-css-basics`
+- #strong[الهدف:] إنشاء أول تطبيق `Starlette` وتقديم الملفات المحلية عبر
   `uvicorn`.
-- *نفّذ في:* `main.py` مع تقديم الملفات الثابتة من `static/`.
-- *تحقق بـ:* `uv run uvicorn main:app --reload` وفتح
+- #strong[نفّذ في:] `main.py` مع تقديم الملفات الثابتة من `static/`.
+- #strong[تحقق بـ:] `uv run uvicorn main:app --reload` وفتح
   `localhost:8000`.
-- *قارِن بـ:* `kf-07-starlette-server`
+- #strong[قارِن بـ:] `kf-07-starlette-server`
 
-#line(length: 100%, stroke: 0.5pt + luma(180))
+= تمهيد
+
+== نبذة
 
 السؤال: كيف نوصِّل العميل بالخادم؟
 
-تسمى *العناصر* التي تشبع الصفحة بالمحتوى الخارجي، أو تتفاعل مع
-المستخدم بالضغط أو الإدخال ونحوه، *عناصر التحكم* (Hypermedia
+تسمى #strong[العناصر] التي تشبع الصفحة بالمحتوى الخارجي، أو تتفاعل مع
+المستخدم بالضغط أو الإدخال ونحوه، #strong[عناصر التحكم] (Hypermedia
 Controls)، فهي تعمل وِفق بروتوكول HTTP للتواصل مع الخادم، عن طريق
 العناوين المحددة (URL) في كل منها. ونلخص نتيجة تفاعل المستخدم معها في
 هذا الجدول:
@@ -37,7 +38,7 @@ Controls)، فهي تعمل وِفق بروتوكول HTTP للتواصل مع �
   columns: 3,
   align: (col, row) => (auto,auto,auto,).at(col),
   inset: 6pt,
-  [*العنصر*], [*تفاعل المستخدم*], [*النتيجة*],
+  [#strong[العنصر]], [#strong[تفاعل المستخدم]], [#strong[النتيجة]],
   [`<img>`],
   [فتح الصفحة.],
   [طلب ثم جواب ثم عرض.],
@@ -50,36 +51,30 @@ Controls)، فهي تعمل وِفق بروتوكول HTTP للتواصل مع �
 )
 ]
 
----
+#align(center)[#image("/assets/020_web_hypermedia_controls.png", width: 55%)]
 
-#align(center)[#image("../lessons/assets/020_web_hypermedia_controls.png", width: 55%)]
-
----
-
-سنتوجه الآن للجهة الأخرى من التواصل: *خادم الويب* (Web Server).
-ونرى كيف يتصل بالعميل؛ تحديدًا *المتصفِّح* (Browser)، وفق آليات
+سنتوجه الآن للجهة الأخرى من التواصل: #strong[خادم الويب] (Web Server).
+ونرى كيف يتصل بالعميل؛ تحديدًا #strong[المتصفِّح] (Browser)، وفق آليات
 بروتوكول HTTP.
 
 = خادم الويب
 
 == نبذة
 
-إن `uvicorn` *برمجيَّة خادم ويب لا متزامن لبايثون* (ASGI Web Server
+إن `uvicorn` #strong[برمجيَّة خادم ويب لا متزامن لبايثون] (ASGI Web Server
 for Python)؛ تتلقى رسائل HTTP وتحوِّلُها إلى العالم البياثوني، ثم تأخذ
 نتيجة المعالجة بعد إخراج بايثون لها، لتصيغها كجواب على طريقة HTTP ثم
 ترسلها إلى العميل الذي أنشأ الطلب منذ البداية.
 
-أما *اللاتزامن* (Async)؛ فيأتي بيانه في وقته -إن شاء الله-.
-
----
+أما #strong[اللاتزامن] (Async)؛ فيأتي بيانه في وقته -إن شاء الله-.
 
 ونحتاج إطارًا مثل #link("https://starlette.dev/")[`starlette`]؛ يعطينا
 لغة وقوالب معالجة مخصصة في بايثون. إذْ أن `uvicorn` مجرَّد وسيط (Proxy) بين
-*الخدمة* (Service) وبين *العميل* (Client) / المتصفِّح.
+#strong[الخدمة] (Service) وبين #strong[العميل] (Client) / المتصفِّح.
+
+#pagebreak()
 
 ويمكن أن نقارن هذين بما سبق في نظم قواعد البيانات:
-
----
 
 خادم `uvicorn` هو المقابل لخادم قاعدة البيانات، مثل:
 #link("http://postgresql.org/docs")[PostgreSQL] و SQLite و MySQL؛ فكذلك
@@ -87,15 +82,11 @@ for Python)؛ تتلقى رسائل HTTP وتحوِّلُها إلى العال�
 #link("https://github.com/django/daphne/")[daphne] و
 #link("https://hypercorn.readthedocs.io/en/latest/")[hypercorn].
 
----
-
 وحزمة `starlette` هي بمثابة
 #link("https://www.psycopg.org/psycopg3/docs/")[`psycopg`]؛ هي مكتبة
 تسوق طريقة الاتصال بقاعدة البيانات فقط. ثم رأينا أن
 #link("https://www.sqlalchemy.org/")[SQLAlchemy] إطار أكثر تجريدًا منه؛
 لكنا تستعمله (أو غيره).
-
----
 
 أما إطار #link("https://fastapi.tiangolo.com/")[FastAPI] فهو مبنيٌّ على
 `starlette` لتخصيصه للتعامل مع بيانات JSON تحديدًا. وهو معروفٌ أكثر من
@@ -103,7 +94,7 @@ for Python)؛ تتلقى رسائل HTTP وتحوِّلُها إلى العال�
 SQLAlchemy هي علاقة تجريد، أما العلاقة بين FastAPI و `starlette` فهي
 علاقة تخصيص.
 
----
+#pagebreak()
 
 فائدة: وكما أن لدينا DB-API في بايثون لوصف شكل موحَّد لتظهره الطرائق
 المختلفة التي تتعامل مع قواعد البيانات المختلفة. فكذلك لدينا ASGI لوصف
@@ -120,14 +111,12 @@ SQLAlchemy هي علاقة تجريد، أما العلاقة بين FastAPI و 
 - الخادم الوسيط: `uvicorn`
 
 ```sh
-
 uv add starlette uvicorn
 ```
 
 لاحظ أن كلا المكتبتين تحتاجان لخمس تبعيات فقط وهو عدد قليل:
 
 ```
-
 Installed 5 packages in 9ms
  + anyio==4.12.0
  + h11==0.16.0
@@ -138,37 +127,31 @@ Installed 5 packages in 9ms
 
 نكتب النص في بايثون في ملف `main.py` مثلاً:
 
-\`\`\`python
+```python
+from starlette.applications import Starlette
+from starlette.responses import HTMLResponse
+from starlette.routing import Route
 
-from starlette.applications import Starlette from starlette.responses
-import HTMLResponse from starlette.routing import Route
+async def homepage(request):
+    return HTMLResponse('<p>Hello, <b>World!</b></p>')
 
----
+routes = [
+    Route('/', homepage),
+]
 
-async def homepage(request): return HTMLResponse(’
-Hello, World!
-’)
-
-routes \= \[ Route('/', homepage),\]
-
-app \= Starlette(debug\=True, routes\=routes)
-
-\`\`\`
+app = Starlette(debug=True, routes=routes)
+```
 
 لاحظ بعد الاستيرادات، أننا عرفنا دالة تأخذ معطىً وهو `request` وترجع
 بمخرج من النوع: `HTMLResponse` مستوردٍ من وحدة `starlette.responses`،
 يتضمَّنُ نصَّ HTML فيه فقرة فيها كلمتان، الثانية بالخط السميك (لوجود العنصر
 `<b>`).
 
----
-
 من سمات الإطار أنه هو الذي يستدعي الدوال التي نكتبها، وذلك يحتاج منا إلى
 ربطها أولاً؛ وذلك باستعمال المتغير القائمة: `routes` وتعريف المسارات
-بالمعيَّن `Route` حيث تم تمرير المسار (`/`) وما يقابله *المدبِّر*
-"(Handler)" وهي الدالة: `homepage`. ولعلك لاحظت أن تعريف الدالة كان بزيادة
+بالمعيَّن `Route` حيث تم تمرير المسار (`/`) وما يقابله #strong[المدبِّر]
+(Handler) وهي الدالة: `homepage`. ولعلك لاحظت أن تعريف الدالة كان بزيادة
 كلمة `async` وسيأتي بيانه عند الكلام عن اللاتزامن.
-
----
 
 أخيرًا يتمُّ جمع كل ذلك في معيَّن يمثِّلُ البرمجيَّة ككل؛ وهي `app` حيث تم تعيينها
 من كائن `Starlette` بإعطائها المسارات `routes` وجعلها تعمل بالطبيعة التي
@@ -178,14 +161,11 @@ app \= Starlette(debug\=True, routes\=routes)
 طلبات HTTP الآتية إليه:
 
 ```sh
-
 uvicorn path.to.file.main:app --reload
 ```
 
----
-
 لاحظ أن `path.to.file.main` هو مسار للوصول إلى الملف `main.py`؛ وهو
-يستعمل *النقاط* (`.`) لا الشرطة المائلة (`/`) كما هو معروف في
+يستعمل #strong[النقاط] (`.`) لا الشرطة المائلة (`/`) كما هو معروف في
 نظام المجلدات.
 
 أما `main:app` فلا بد أن توافق `app` اسم المتغيِّر الذي يحمل هو معيَّن من
@@ -194,8 +174,6 @@ uvicorn path.to.file.main:app --reload
 ثم العلامة `--reload` ليراقب أي تعديل جديد يتم حفظه للتطبيق، فيحدِّثَ نفسه
 بالنص البرمجي البايثوني الجديد مباشرةً من غير أن نوقفه بأنفسنا (`Ctrl+c`)
 ثم نشغله مرة ثانية. وهذا يسرع العمل كثيرًا أثناء التطوير.
-
----
 
 جرب الآن زيارة الصفحة `localhost:8000` لترى النتيجة: صفحة موقع فيها الذي
 كتبناه في HTML.
@@ -208,7 +186,6 @@ uvicorn path.to.file.main:app --reload
 بقراءته وعرضه حين يتم زيارة المسار:
 
 ```python
-
 from starlette.applications import Starlette
 from starlette.responses import HTMLResponse
 from starlette.routing import Route
@@ -225,14 +202,11 @@ routes = [
 app = Starlette(debug=True, routes=routes)
 ```
 
----
-
 يمكن أتمتة هذه الآلية باستعمال `StaticFiles` الموجودة في إحدى وحدات
 الحزمة، بعد استيرادها، واستيراد وحدة أعم من الكائن `Route` وهو الكائن
 `Mount`:
 
 ```python
-
 from starlette.staticfiles import StaticFiles
 from starlette.routing import Mount
 ```
@@ -240,27 +214,27 @@ from starlette.routing import Mount
 ثم يتم ربطها على هذا النحو، ليتم ترجمة المسار المبتدأ بـ(`/xyz`) كما
 حددنا إلى قراءة الملف من المجلَّد ابتداءً من مسار الملفات `static` نزولاً:
 
-\`\`\`python
+```python
+from starlette.applications import Starlette
+from starlette.responses import HTMLResponse
+from starlette.routing import Route, Mount    # NEW
+from starlette.staticfiles import StaticFiles # NEW
 
----
+async def homepage(request):
+    with open("static/index.html", "r") as f:
+        html = f.read()
+    return HTMLResponse(html)
 
-from starlette.applications import Starlette from starlette.responses
-import HTMLResponse from starlette.routing import Route, Mount \# NEW
-from starlette.staticfiles import StaticFiles \# NEW
+routes = [
+    Route("/", homepage),
+    Mount("/xyz", StaticFiles(directory="static")), # NEW
+]
 
-async def homepage(request): with open("static/index.html", "r") as f:
-html \= f.read() return HTMLResponse(html)
-
-routes \= \[ Route("/", homepage), Mount("/xyz",
-StaticFiles(directory\="static")), \# NEW\]
-
----
-
-app \= Starlette(debug\=True, routes\=routes)
-
+app = Starlette(debug=True, routes=routes)
 ```
 
-جرب أن تضيف ملفات أخرى سواءٌ كانت HTML أو صور أو أي شيء آخر. ويفضَّل ألا يكون في اسم الملف مسافات، بل يكون على نحو:
+جرب أن تضيف ملفات أخرى سواءٌ كانت HTML أو صور أو أي شيء آخر. ويفضَّل ألا
+يكون في اسم الملف مسافات، بل يكون على نحو:
 
 - مثل: `report.pdf`
 - أو مثل: `file_name.png`
@@ -268,13 +242,10 @@ app \= Starlette(debug\=True, routes\=routes)
 - أو مثل: `my-page.html`
 
 ثم قم بزيارة المسار ووضع اسم الملف بعد `xyz`، نحو:
+
 ```
-
 localhost:8000/xyz/my-page.html
-
-\`\`\`
-
----
+```
 
 وسيقوم الخادم بإرسال الملف ليصل للمتصفِّح ويتم عرضه فيه، وليس كل الصيغ
 يستطيع المتصفح فتحها لكن كثيرٌ مما نتعامل معه يوميًّا يمكنه فتحه.

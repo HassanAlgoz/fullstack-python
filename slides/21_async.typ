@@ -7,7 +7,6 @@
   author: none,
 )
 
-
 = مسار العمل للطالب
 
 == نبذة
@@ -15,32 +14,30 @@
 راجع #link("hands-on_instructions.md")[تعليمات العمل العملي] للإعداد
 الأولي والتنقل بين الوسوم والتعافي من الأخطاء.
 
-- *ابدأ من:* `kf-11-session-settings`
-- *الهدف:* إضافة الوصول غير المتزامن لقاعدة البيانات عبر
+- #strong[ابدأ من:] `kf-11-session-settings`
+- #strong[الهدف:] إضافة الوصول غير المتزامن لقاعدة البيانات عبر
   SQLAlchemy async و `asyncpg`.
-- *ملاحظة:* أبقِ المحرك والاستعلامات غير المتزامنة إلى جانب الكود
+- #strong[ملاحظة:] أبقِ المحرك والاستعلامات غير المتزامنة إلى جانب الكود
   المتزامن للمقارنة.
-- *تحقق بـ:* تحميل الصفحة الرئيسية عبر مسار async ينتظر (`await`)
+- #strong[تحقق بـ:] تحميل الصفحة الرئيسية عبر مسار async ينتظر (`await`)
   بيانات من قاعدة البيانات.
-- *قارِن بـ:* `kf-12-async-db`
+- #strong[قارِن بـ:] `kf-12-async-db`
 
----
+= تمهيد
 
-#line(length: 100%, stroke: 0.5pt + luma(180))
+== نبذة
 
 المشكلة: إطار `starlette` مبني ليكون لا تزامنيًّا (`async`). وهذه الكلمة
 تظهر كثيرًا في النصوص المرجعية؛ لذا وجب علينا بيان معنى اللاتزامنية.
 
 تنقسم العمليات إلى نوعين:
 
-عمليات *حساب* (Computation): وهي عمليات تنفذها وحدة المعالجة
+عمليات #strong[حساب] (Computation): وهي عمليات تنفذها وحدة المعالجة
 المركزية (CPU). وذلك مثل الجمع والطرح، وفصل النصوص ودمجها، الشرط
 والتكرار، والعد والمقارنة، ونحو ذلك.
 
-وعمليات *إدخال وإخراج* (I/O): وهي عمليات تنفذها الأجهزة المرتبطة
+وعمليات #strong[إدخال وإخراج] (I/O): وهي عمليات تنفذها الأجهزة المرتبطة
 به؛ بناءً على طلبه. وذلك مثل:
-
----
 
 + قراءة الملفات (من جهاز تخزين)
 + أو إرسال في طلب بيانات عبر الشبكة (عبر منفذ الشبكة عبر أسلاك وموجهات
@@ -59,19 +56,18 @@
 لخادم قاعدة البيانات؛ تُرسِلُ له طلبًا أو أمرًا وتنتظر الجواب منه، حتى تستطيع
 هي أن تكمل معالجتها وتجيب عميلها هي، وهو المستخدم.
 
-آلية *اللاتزامن* (`async`)؛ تمكن المعالج من حفظ السطر الذي توقف
+آلية #strong[اللاتزامن] (`async`)؛ تمكن المعالج من حفظ السطر الذي توقف
 فيه بكلمة `await` بسبب إنشاء طلب لخادم آخر؛ ليخدم هو عملاء آخرين إلى حين
 وصول الجواب إليه. فهو يتفقَّدُ حالة الطلب كل فترة لكن لا يشغله ذلك عن
 استغلال وقته في خدمة العملاء الآخرين.
 
----
+#pagebreak()
 
-#align(center)[#image("../lessons/assets/031_sync_vs_async.jpg", width: 55%)]
-
----
-
-صورة: توضح الفرق في وقت الانتظار بين العمل وفق آلية تزامنية (Sync. I/O)،
-وآلية لا تزامنية (Async. I/O).
+#figure(
+  image("/assets/031_sync_vs_async.jpg", width: 55%),
+  caption: [توضح الفرق في وقت الانتظار بين العمل وفق آلية تزامنية (Sync. I/O)،
+    وآلية لا تزامنية (Async. I/O).]
+)
 
 = استعمال اللاتزامن مع قاعدة البيانات
 
@@ -83,7 +79,6 @@
 لكنه أسرع منه بأضعاف في آلية اللاتزامن:
 
 ```sh
-
 uv add SQLAlchemy asyncpg
 ```
 
@@ -92,34 +87,26 @@ uv add SQLAlchemy asyncpg
 لإنشاء محرِّك يدعم الآلية اللاتزامنية في الاتصال والإرسال، ولاحظ وجود
 `postgresql+asyncpg` في بداية نص الاتصال:
 
-\`\`\`python
+```python
+from sqlalchemy.ext.asyncio import create_async_engine
 
----
-
-from sqlalchemy.ext.asyncio import create\_async\_engine
-
-engine \=
-create\_async\_engine("postgresql+asyncpg://user:secret\@127.0.0.1:5432/mydatabase",
-echo\=True)
-
-\`\`\`
+engine = create_async_engine("postgresql+asyncpg://user:secret@127.0.0.1:5432/mydatabase", echo=True)
+```
 
 ثم نستعمله في دالة، ويجب أن توسَم بكونها لا تزامنية هي أيضًا بالكلمة
 `async` على النحو التالي:
 
-\`\`\`python
+```python
+from sqlalchemy import select
+from src.models import questions_table
 
-from sqlalchemy import select from src.models import questions\_table
-
----
-
-async def list\_questions(): async with engine.begin() as conn: query \=
-select(questions\_table) result \= await conn.execute(query) rows \=
-result.fetchall() return rows
-
-\`\`\`
-
----
+async def list_questions():
+	async with engine.begin() as conn:
+		query = select(questions_table)
+		result = await conn.execute(query)
+        rows = result.fetchall()
+        return rows
+```
 
 وهذه الدوال لها طبيعة مختلفة عند الاستدعاء الأوَّل في بايثون، وذلك أن آلية
 اللاتزامن تتضمَّن تحكُّمًا أكثر في طريقة التنفيذ بمكتبة
@@ -135,20 +122,23 @@ result.fetchall() return rows
 الدوال المتربطة بالمسارات، ثم وضع `await` عند استدعاء الدوال اللامتزامنة
 (وهي معرَّفة بـ `async def`)؛ على النحو التالي:
 
-\`\`\`python
+```python
+from starlette.responses import HTMLResponse, RedirectResponse
+from starlette.templating import Jinja2Templates
+from starlette.requests import Request
 
-from starlette.responses import HTMLResponse, RedirectResponse from
-starlette.templating import Jinja2Templates from starlette.requests
-import Request
+async def home(request: Request):
+    questions = await list_questions()
+    return templates.TemplateResponse("home.html",
+		context={
+	        "request": request,
+			"questions": questions,
+		}
+    )
 
----
+routes = [
+	Route("/", endpoint=home, methods=["GET"]),
+]
 
-async def home(request: Request): questions \= await list\_questions()
-return templates.TemplateResponse("home.html", context\={ "request":
-request, "questions": questions, } )
-
-routes \= \[ Route("/", endpoint\=home, methods\=\["GET"\]),\]
-
-app \= Starlette(debug\=True, routes\=routes)
-
-\`\`\`
+app = Starlette(debug=True, routes=routes)
+```
