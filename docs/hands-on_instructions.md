@@ -52,16 +52,16 @@ cd fullstack-python
 | --- | --- | --- |
 | `kf-00-empty-workshop` | [`06_database_up.md`](06_database_up.md) | `kf-01-db-container` |
 | `kf-01-db-container` | [`07_app_connect_to_db.md`](07_app_connect_to_db.md) | `kf-02-psycopg-connect` |
-| `kf-02-psycopg-connect` | [`08_sql_alchemy.md`](08_sql_alchemy.md) | `kf-03-sqlalchemy-core` |
-| `kf-03-sqlalchemy-core` | [`09_migrations.md`](09_migrations.md) | `kf-04-dbmate-migrations` |
-| `kf-04-dbmate-migrations` | [`11_html.md`](11_html.md) | `kf-05-static-html` |
-| `kf-05-static-html` | [`12_css.md`](12_css.md) | `kf-06-css-basics` |
-| `kf-06-css-basics` | [`13_web_server.md`](13_web_server.md) | `kf-07-starlette-server` |
-| `kf-07-starlette-server` | [`14_data_plus_template_equals_html.md`](14_data_plus_template_equals_html.md) | `kf-08-jinja-templates` |
-| `kf-08-jinja-templates` | [`15_search.md`](15_search.md) | `kf-09-search-page` |
-| `kf-09-search-page` | [`16_refactor.md`](16_refactor.md) | `kf-10-pagination-refactor` |
-| `kf-10-pagination-refactor` | [`17_session.md`](17_session.md) | `kf-11-session-settings` |
-| `kf-11-session-settings` | [`18_async.md`](18_async.md) | `kf-12-async-db` |
+| `kf-02-psycopg-connect` | [`09`–`11_sql_alchemy.md`](../slides/09_sql_alchemy.md) | `kf-03-sqlalchemy-core` |
+| `kf-03-sqlalchemy-core` | [`12_migrations.md`](../slides/12_migrations.md) | `kf-04-dbmate-migrations` |
+| `kf-04-dbmate-migrations` | [`14_html.md`](14_html.md) | `kf-05-static-html` |
+| `kf-05-static-html` | [`15_css.md`](15_css.md) | `kf-06-css-basics` |
+| `kf-06-css-basics` | [`16_web_server.md`](16_web_server.md) | `kf-07-starlette-server` |
+| `kf-07-starlette-server` | [`17_data_plus_template_equals_html.md`](17_data_plus_template_equals_html.md) | `kf-08-jinja-templates` |
+| `kf-08-jinja-templates` | [`18_search.md`](18_search.md) | `kf-09-search-page` |
+| `kf-09-search-page` | [`19_refactor.md`](19_refactor.md) | `kf-10-pagination-refactor` |
+| `kf-10-pagination-refactor` | [`20_session.md`](20_session.md) | `kf-11-session-settings` |
+| `kf-11-session-settings` | [`21_async.md`](21_async.md) | `kf-12-async-db` |
 
 
 ### 3. ثبِّت اعتماديات بايثون

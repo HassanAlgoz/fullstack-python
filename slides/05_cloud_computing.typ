@@ -26,7 +26,7 @@
   سيتم حجز مساحة في الذاكرة وموارد للمعالجة ونحو ذلك.
 
 #figure(
-  image("../lessons/assets/005_compile_exe_run_process.png", width: 85%),
+  image("/assets/005_compile_exe_run_process.png", width: 85%),
   caption: [
     عملية تحويل البرمجية من هيئة ثابتة (ركود) إلى هيئة جارية (عملية في الذاكرة) على النظام.
   ]

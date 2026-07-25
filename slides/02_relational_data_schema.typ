@@ -18,7 +18,7 @@
 Calc)؛ فإن مخطط البيانات هو إنشاء الجداول حيث يكون لكل جدول أعمدة محددة بأسماء معينة، ثُمَّ يتم إدخال البيانات فيها  على شكل صفوف.
 
 #align(center)[
-  #image("../lessons/assets/001_libreoffice-calc.png", height: 60%)
+  #image("/assets/001_libreoffice-calc.png", height: 60%)
 ]
 
 === شكل ومثال لمخطط البيانات
