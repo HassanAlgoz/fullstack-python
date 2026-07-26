@@ -1,0 +1,8 @@
+@startwbs
+* https://www.example.com
+** /about
+** /login
+** /services
+*** /web
+*** /seo
+@endwbs
