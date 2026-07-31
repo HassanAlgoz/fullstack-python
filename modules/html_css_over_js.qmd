@@ -1,6 +1,9 @@
-Outline:
-
-- What is HTMX?
+---
+title: "الواجهات البرمجية في المتصفح"
+lang: ar
+dir: rtl
+format: html
+---
 
 ## مثال الاستغناء بوصف HTML عن الإجراء
 

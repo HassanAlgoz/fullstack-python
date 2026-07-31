@@ -8,6 +8,7 @@ project:
     - modules/intro/**/*.qmd
     - modules/database/**/*.qmd
     - modules/frontend/**/*.qmd
+    - modules/javascript/**/*.qmd
     - modules/web_server/**/*.qmd
 
   preview:

@@ -184,3 +184,59 @@ sequenceDiagram
 - ويحكم ذلك قوانين HTTP التي تنظم نقل ذلك بين المتصفح والخادم.
 
 لكن القصة لا تنتهي هنا ..
+
+---
+
+
+```d2
+#| label: fig-hypermedia-controls
+#| fig-cap: "عناصر التحكم في المتصفح ترسل طلبات HTTP إلى خادم الويب."
+#| fig-align: center
+#| opt-layout: elk
+
+direction: right
+
+Browser: Web Browser {
+  style.stroke-dash: 5
+  style.border-radius: 10
+
+  a: '<a href="...">' {
+    style.fill: "#f8bbd0"
+    style.border-radius: 8
+    style.bold: true
+  }
+
+  img: '<img src="...">' {
+    style.fill: "#f8bbd0"
+    style.border-radius: 8
+    style.bold: true
+  }
+}
+
+Server: Web Server {
+  style.fill: "#90caf9"
+  style.border-radius: 10
+  style.bold: true
+  width: 180
+  height: 280
+}
+
+Browser.a -> Server: GET {
+  style.stroke: "#2e7d32"
+  style.bold: true
+  style.font-color: "#2e7d32"
+}
+
+Browser.img -> Server: GET {
+  style.stroke: "#2e7d32"
+  style.bold: true
+  style.font-color: "#2e7d32"
+}
+```
+
+ونلخص نتيجة تفاعل المستخدم معها في هذا الجدول:
+
+| **العنصر** | **تفاعل المستخدم** | **النتيجة**            |
+| ---------- | ------------------ | ---------------------- |
+| `<a>`      | الضغط على الرابط.  | طلب ثم جواب ثم انتقال. |
+| `<img>`    | فتح الصفحة.        | طلب ثم جواب ثم عرض.    |

@@ -136,15 +136,13 @@ li {
 </ul>
 ```
 
-## أطر العمل ضمن CSS
+## أطر العمل
 
 وإليك أشهر ثلاث أطر عمل في لغة التصفيف (CSS) -وذلك [طبقًا لـOSS Insight](https://ossinsight.io/collections/css-framework/)-:
 
-1. [بوت ستراب (Bootstrap)](https://github.com/twbs/bootstrap): Build fast, responsive sites with Bootstrap
-2. [تيل وند (Tailwind CSS)](https://github.com/tailwindlabs/tailwindcss): A utility-first CSS framework for rapid UI development
-3. [بولما (Bulma)](https://github.com/jgthms/bulma): Modern CSS framework based on Flexbox
-
----
+1. [بوت ستراب (Bootstrap)](https://getbootstrap.com/): Build fast, responsive sites with Bootstrap
+2. [تيل وند (Tailwind CSS)](https://tailwindcss.com/): A utility-first CSS framework for rapid UI development
+3. [بولما (Bulma)](https://bulma.io/): Modern CSS framework based on Flexbox
 
 ## مراجع
 

@@ -8,10 +8,19 @@ Embed [D2](https://d2lang.com/) **inline** in `.qmd` lessons as a `` ```d2 `` co
 modules/<area>/
   *.qmd     # lessons; D2 lives inline here
   assets/   # screenshots and other non-generated images only
+docs/       # authoring reference (glossary, terminology preferences)
 diagrams/   # orphan / sample .d2 only (not the lesson workflow)
 ```
 
 Put a screenshot or other static asset under a module unless it is used by two or more modules. Shared material stays at the repo-root `assets/` (and orphan samples under root `diagrams/`).
+
+## Terminology (`docs/`)
+
+When editing lesson content under `modules/` and the user asks for help writing (Arabic prose, translations, or term choice):
+
+1. Consult `docs/glossary.md` for established EN↔AR terms before inventing a new translation.
+2. Consult `docs/say_dont_say.md` for preferred wording (قل / لا تقل).
+3. If you introduce a term that is not yet in those files, add it to `docs/` in the same change (glossary entry, and a say/don't-say row when there is a common wrong form).
 
 ## D2 in Quarto
 
@@ -66,3 +75,24 @@ Use `format: revealjs` for slide decks and `format: html` for long-form lessons.
 1. Write the diagram inline in `modules/<area>/<lesson>.qmd` inside `` ```d2 `` … `` ``` ``.
 2. Preview or render: `quarto preview .` or `quarto render modules/<area>/<lesson>.qmd`.
 3. Confirm the slide/page shows the generated figure (not a raw code block).
+
+## Slides Auto Animate
+Revealjs can automatically animate elements across slides. All you need to do is add the auto-animate attribute to two adjacent slides and Auto-Animate will animate all matching elements between the two.
+
+Here’s a simple example to give you a better idea of how it can be used. Note that the slides don’t have titles in this example (rather just the auto-animate attribute) however they could also include a title.
+
+```qmd
+## {auto-animate=true}
+
+::: {style="margin-top: 100px;"}
+Animating content
+:::
+
+## {auto-animate=true}
+
+::: {style="margin-top: 200px; font-size: 3em; color: red;"}
+Animating content
+:::
+```
+
+See: https://quarto.org/docs/presentations/revealjs/advanced.html#auto-animate

@@ -5,4 +5,5 @@ dir: rtl
 format: html
 ---
 
-Write an article for an online blog using HTML and style it with CSS.
+1. اكتب مقالة باستعمال HTML
+2. ثم نسقها باستعمال CSS

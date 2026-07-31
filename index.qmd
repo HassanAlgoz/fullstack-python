@@ -6,17 +6,38 @@ dir: rtl
 
 # المحاور
 
-## و1. المقدمة
+## المقدمة
 
 1. [المقدمة](modules/intro/01_intro.qmd)
 
-## و2. مخطط البيانات ولغة الاستعلام SQL
+## واجهة المستخدم
+
+1. [واجهة المستخدم](modules/frontend/02_websites.qmd)
+2. [لغة المحتوى (HTML)](modules/frontend/03_html.qmd)
+3. [لغة التصفيف (CSS)](modules/frontend/04_css.qmd)
+   1. [تمرين: مقالة HTML مع CSS](modules/frontend/exercise.qmd)
+4. [اللغة الإجرائية (JavaScript)](modules/frontend/05_js.qmd)
+5. [الأحداث في جافاسكريبت](modules/frontend/06_js_events.qmd)
+6. [نموذج الأمان في جافاسكريبت](modules/frontend/08_js_io.qmd)
+7. [الواجهة البرمجية في المتصفح (Web APIs)](modules/frontend/09_js_libs.qmd)
+
+## خادم الويب
+
+1. [خادم الويب](modules/web_server/01_web_server.qmd)
+2. [عناصر الإدخال](modules/web_server/02_html_inputs.qmd)
+3. [صياغة قوالب الصفحات](modules/web_server/03_templates.qmd)
+4. [البحث](modules/web_server/04_search.qmd)
+5. [وقفة مع ضبط صحة المنطق](modules/web_server/05_test_and_refactor.qmd)
+6. [الجلسة (Cookies and Sessions)](modules/web_server/06_session.qmd)
+7. [اللاتزامن (Async I/O)](modules/web_server/07_async.qmd)
+
+## مخطط البيانات ولغة الاستعلام SQL
 
 1. [مخطط البيانات العلائقية](modules/database/02_relational_data_schema.qmd)
 2. [لغة SQL: DDL, DML, TCL](modules/database/03_sql_ddl_dml_tcl.qmd)
 3. [الاستعلام في لغة SQL](modules/database/04_sql_query.qmd)
 
-## و3. تشغيل قاعدة البيانات
+## تشغيل قاعدة البيانات
 
 1. [الحوسبة السحابية](modules/database/05_cloud_computing.qmd)
 2. [الواجهة الرسومية (GUI)](modules/database/06_db_connect_GUI.qmd)
@@ -27,27 +48,6 @@ dir: rtl
 7. [SQLAlchemy: أوامر الاستعلام](modules/database/11_sql_alchemy.qmd)
 8. [متابعة تطورات المخطط](modules/database/12_migrations.qmd)
 9. [إنشاء مخطط البيانات ليعكس الواقع](modules/database/13_schema_design.qmd)
-
-## و4. الواجهة الأمامية
-
-1. [الواجهة الأمامية](modules/frontend/02_websites.qmd)
-2. [لغة المحتوى (HTML)](modules/frontend/03_html.qmd)
-3. [لغة التصفيف (CSS)](modules/frontend/04_css.qmd)
-4. [اللغة الإجرائية (JavaScript)](modules/frontend/05_js.qmd)
-5. [الأحداث في جافاسكريبت](modules/frontend/06_js_events.qmd)
-6. [نموذج الأمان في جافاسكريبت](modules/frontend/07_js_io.qmd)
-7. [الواجهات البرمجية في المتصفح](modules/frontend/08_js_libs.qmd)
-8. [تمرين: مقالة HTML مع CSS](modules/frontend/exercise.qmd)
-
-## و5. خادم الويب
-
-1. [خادم الويب](modules/web_server/01_web_server.qmd)
-2. [عناصر الإدخال](modules/web_server/02_html_inputs.qmd)
-3. [صياغة قوالب الصفحات](modules/web_server/03_templates.qmd)
-4. [البحث](modules/web_server/04_search.qmd)
-5. [وقفة مع ضبط صحة المنطق](modules/web_server/05_test_and_refactor.qmd)
-6. [الجلسة (Cookies and Sessions)](modules/web_server/06_session.qmd)
-7. [اللاتزامن (Async I/O)](modules/web_server/07_async.qmd)
 
 ## تنزيل الشرائح كملف PDF
 
