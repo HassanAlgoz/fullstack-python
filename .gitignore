@@ -18,3 +18,4 @@ TODO.md
 **/*.quarto_ipynb
 _site/
 /.luarc.json
+*_files/
