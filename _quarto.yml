@@ -1,0 +1,46 @@
+project:
+  type: website
+  # Comment out modules you're not iterating on to speed up preview/render.
+  render:
+    - index.qmd
+    - docs/**/*.qmd
+    # Modules
+    - modules/intro/**/*.qmd
+    - modules/database/**/*.qmd
+    - modules/frontend/**/*.qmd
+    - modules/web_server/**/*.qmd
+
+  preview:
+    port: 4200
+  resources:
+    - slide-chrome.js
+
+website:
+  title: "المطور الشامل"
+
+
+dir: rtl
+lang: ar
+
+format:
+  html:
+    theme:
+      - cosmo
+      - cusom.scss
+    toc: true
+  revealjs:
+    theme:
+      - default
+      - cusom.scss
+    rtl: true
+    width: 1600
+    height: 900
+    slide-number: false
+    chalkboard: true
+    controls: true
+    hash-type: number
+    history: false
+    date-format: "YYYY-MM-DD"
+    include-after-body:
+      - text: |
+          <script src="/slide-chrome.js"></script>

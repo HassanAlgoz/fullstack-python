@@ -1,0 +1,488 @@
+---
+title: "اللغة الإجرائية (JavaScript)"
+lang: ar
+dir: rtl
+format: html
+---
+
+# اللغة الإجرائية (JavaScript)
+
+ثلاث لغات تكوِّن صفحات الشبكة
+
+1. لغة (HTML): تصف المحتوى في سياقه.
+2. لغة (CSS): تصف طريقة العرض.
+3. أما لغة (JavaScript): سرد خوارزميات مؤطَّرة بما يسمح به المتصفح للتفاعل مع المستخدم فوق ما هو متاح أصلاً في HTML أو CSS.
+
+## مقارنة بين جافاسكريبت وبايثون من حيث اللغة
+
+وتأمل الأمثلة الآتية لترى كيف تشبه جافاسكريبت بايثون من حيث الكتابة:
+
+لطباعة نتيجة لسطر الأوامر في بايثون:
+
+```python
+print("Hello, World!")
+```
+
+أما في جافاسكريبت، فيسمى `console` ويمكن إظهاره بالضغط على F12 في المتصفحة، لتظهر نافذة جديدة تسمى `console`، وهي تحتوي على سطر الأوامر:
+
+```javascript
+console.log("Hello, World!");
+```
+
+وفي تعريف المتغيرات، في بايثون:
+
+```python
+name = "أحمد"
+age = 30
+```
+
+أما في جافاسكريبت، فيجب وضع إما `let` (لما قد يتغير) أو `const` (للثابت الذي لن يتغير) قبل المتغير الجديد.
+وقد تكون الفاصلة المنقوطة واجبة في بعض المواضع (`;`) للإشارة إلى نهاية الجملة البرمجية:
+
+```javascript
+const name = "أحمد";
+let age = 30;
+```
+
+والدوال في بايثون تعرف بكلمة `def`،
+ويُعرَف بداية التعريف بالنقطتين الرأسيتين `:`
+ويتم تحديد القطعة الداخلة فيها بالمسافة من بداية السطر
+
+```python
+def say_hello(name):
+    print(f"Welcome {name}!")
+```
+
+أما في جافاسكريبت فالكلمة هي `function`
+ويجب تعيين البداية والنهاية بالأقواس المعقوفة `{}`
+وهل التي تحدد القطعة الداخلة فيها،
+أما المسافة البادئة فلتحسين القراءة وليست بإلزامية كما هو الأمر في بايثون
+
+```javascript
+function sayHello(name) {
+    console.log(`Welcome ${name}!`);
+}
+```
+
+ولاحظ أن العُرف في تسمية المعرَّفات يختلف في جافاسكريبت،
+حيث تفصل الكلمات في بايثون بالشرطة السفلية (`_`) في: `say_hello`،
+بينما درج الناس في جافاسكريبت على ما كانت عليه جافا نحو: `sayHello` بتكبير الحرف الأول من كل كلمة جديدة.
+
+<!--
+للاستزادة: انظر [ملحق ما بين جافاسكريبت وبايثون](appendix_js_and_py.qmd).
+-->
+
+وقد شرحت جافاسكريبت على قديمًا على وجه الاستقلال في سلسلة على اليوتيوب: [دورة جافاسكريبت](https://www.youtube.com/playlist?list=PLrvHCesHYw39bmjPiVIiMla8LxTl1RRAm).
+لمن أراد التوسع فيها.
+
+## إدراج لغة جافاسكريبت في الصفحة
+
+والآن نعلم أن نص لغة جافاسكريبت يوضع في عنصر [`<script>`](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/What_is_JavaScript#dynamic_versus_static_code) في الصفحة
+**في آخر عنصر الجسد** (`<body>`) .. ولا يلحقه أي عنصر آخر:
+
+```html
+<html>
+    <head></head>
+<body>
+    <p>Hello, World!</p>
+    <script>
+        alert("أهلا بك في الصفحة");
+    </script>
+</body>
+</html>
+```
+
+أو قد تكون في ملف منفصل ويشار إليها بعنوانه:
+
+```html
+<html>
+    <head></head>
+<body>
+    <p>Hello, World!</p>
+    <script src="my-script.js"></script>
+</body>
+</html>
+```
+
+## إمكانات جافاسكريبت بالنسبة للمتصفح
+
+1. إضافة عناصر أو حذفها أو التعديل على سماتها أو ما تتضمنه
+2. تسجيل استجابة لحدث من عنصر
+
+## أولاً: التعديل على الصفحة
+
+فوَجب أولاً معرفة كيفية تحديد العنصر:
+
+1. **بالمعرِّف** (`id`) الذي لا يكون إلا لعنصر واحد فقط في الصفحة
+2. **بالفئة** (`class`) التي تستعمل غالبًا لتطبيق مجموعة من التزيينات على عناصر مختلفة
+3. **بالاسم** (`name`) التي تستعمل لتمييز عناصر (حقول) النموذج / الاستمارة عند تسليمها
+
+```html
+<p id="myParagraph">Hello, World!</p>
+<p class="small red">Hello, World!</p>
+<input type="text" name="username" class="red small">
+```
+
+```html
+<script>
+    const a = document.getElementById('myParagraph');
+    const b = document.getElementsByClassName('red small');
+    const c = document.getElementsByName('username');
+</script>
+```
+
+ويمكن استعمال [محدد CSS](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors) كذلك.
+**وهي أمكن طريقة لتحديد العناصر**، فلا تحتاج إلى ما سبق:
+
+1. باستعمال الطريقة [`querySelector(css_selector)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) لتحديد أول عنصر مطابق للمحدد
+2. باستعمال الطريقة [`querySelectorAll(css_selector)`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelectorAll) لتحديد جميع العناصر المطابقة للمحدد
+
+```html
+<script>
+    const d = document.querySelector('#myParagraph');
+    const e = document.querySelectorAll('.red.small');
+</script>
+```
+
+ويكون التعديل في التمثيل الشجري لصفحة الـ(HTML) وهو ما يُعرَف بـ([Document Object Model - DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)).
+ومثال ذلك:
+
+
+```html
+<html>
+    <head>
+        <title>مثال التعديل من جهة جافاسكريبت</title>
+        <style>
+            .red {
+                color: #f02486;
+            }
+            .small {
+                font-size: 12px;
+            }
+            .large {
+                font-size: 26px;
+            }
+        </style>
+    </head>
+<body>
+    <p id="myParagraph" class="small">Hello, World!</p>
+    <script>
+        const element = document.querySelector('#myParagraph');
+        element.textContent = 'السلام عليكم ورحمة الله وبركاته';
+        element.classList.remove('small');
+        element.classList.add('large');
+        element.classList.toggle('red');
+    </script>
+</body>
+</html>
+```
+
+أو في تمثيل نصوص المظهر؛ أي: (CSS) ويُعَرف هذا التمثيل بـ([CSS Object Model - CSSOM](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Object_Model)).
+وهذا يعني التعديل على خاصية `.style` للعنصر،
+وذلك على النحو التالي:
+
+
+```html
+<html>
+    <head>
+        <title>مثال التعديل من جهة جافاسكريبت</title>
+    </head>
+<body>
+    <p id="myParagraph" class="small">Hello, World!</p>
+    <script>
+        const element = document.querySelector('#myParagraph');
+        element.style.color = '#2435f0';
+        element.style.fontSize = '32px';
+        element.style.fontWeight = 'bold'; // Example of another style property
+    </script>
+</body>
+</html>
+```
+
+وبهذا تبين لنا أن جافاسكريبت يمكنها التعديل على عناصر الصفحة (DOM) وعناصر التنسيق (CSSOM).
+ثم تظهر نتيجة ذلك في الصفحة التي يراها المستخدم.
+
+![تعديل جافاسكريبت على عناصر الصفحة وعناصر التنسيق](assets/js_dom_cssom.png){width=60%}
+
+## ثانيًا: تسجيل استجابة لحدث من عنصر
+
+وغالب استعمال جافاسكريبت بالنسبة للصفحة هو **لتسجيل استجابة لحدث محدد صادر من عنصر محدد بفعل المستخدم**؛ مثل الضغط على زر (مباشر)، أو ظهور عنصرٍ ما بفعل التحرك في الصفحة (غير مباشر)، أو بما يبتدئه المستخدم كرفع ملفّ ثم تصدر منه أحداث لإعلام المستخدم بالتقدُّم في عملية الرفع (معلَّق بأمر جاري)، أو بمؤقِّت أو فترة متكررة (معلَّق بزمن).
+
+ويتم الربط بين الإجراء والحدث بالإسناد **لمصدر الحدث** (`EventTarget`) بالطريقة [`addEventListener(event, handler)`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) على النحو التالي:
+
+```html
+<html>
+    <head>
+        <title>مثال تسجيل استجابة لحدث من عنصر</title>
+    </head>
+<body>
+    <p id="myParagraph">Hello, World!</p>
+    <script>
+        // طلب العنصر من شجرة العناصر في الصفحة
+        const target = document.querySelector('#myParagraph');
+
+        // تعريف إجراء
+        function handler() {
+            alert('You clicked the paragraph!');
+        }
+        
+        // تسجيل استجابة عنصر للضغط (click)
+        // والاستجابة هي الإجراء المعرف باسم handler
+        target.addEventListener('click', handler);
+    </script>
+</body>
+```
+
+ويمكن إزالة هذا الارتباط باستعمال الطريقة [`removeEventListener(event, handler)`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
+في حال لم نعد نريد حصول الاستجابة فيما بعد:
+
+```html
+<script>
+    target.removeEventListener('click', handler);
+</script>
+```
+
+وقد ترى **فيما لا يأمَّل إزالته** أن تكتب القطعة البرمجية من غير متغيرات وسيطة،
+وذلك على النحو التالي:
+
+```html
+<script>
+    document.querySelector('#myParagraph').addEventListener('click', function() {
+        alert('You clicked the paragraph!');
+    });
+</script>
+```
+
+## مصدر الحدث
+
+والأصل في الحدث أن يكون بفعل المستخدم، لكننا نقصد **بمصدر الحدث** ([`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget)) السبب الثاني.
+وهو إما أن يكون:
+
+1. عنصر (`Element`) كما تقدَّم بيانه
+2. صفحة (`Document`)
+3. نافذة (`Window`) (ويشمل ذلك المتصفِّح نفسه؛ كحدث [التوقيت](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout)).
+
+مثال ذلك:
+
+1. الضغط على زر ([`click`](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event)) يصدر من عنصر `<button>`
+2. تحريك الفأرة فوق عنصر ([`mouseover`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseover_event)) يصدر من أي عنصر؛ مثلاً: `<div>`
+3. الانتهاء من تحميل الصفحة ([`load`](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event)) يصدر من الصفحة نفسها
+4. تغيير حجم نافذة المتصفِّح ([`resize`](https://developer.mozilla.org/en-US/docs/Web/API/Window/resize_event)) يصدر من النافذة
+5. الحدث المؤقَّت ([`setTimeout()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout)) والحدث المؤقَّت المتكرر ([`setInterval()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval)) أيضًا مما يُلحَق بما يصدر عن النافذة؛ إذ كل ما ليس له متعلَّق من الصفحة أو عنصرٍ فيها فإنه مما يُلحَق بالنافذة (`Window`)
+
+وإليك القطعة التالية،
+وفي ثناياها تعليقات تساعد في فهمها (في `<script>`):
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+        #myButton {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease;
+        }
+        #myButton:hover {
+            background-color: #0056b3;
+        }
+        #myDiv {
+            width: 200px;
+            height: 100px;
+            background-color: lightcoral;
+            border: 2px solid darkred;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+        #myInput {
+            padding: 10px;
+            font-size: 1em;
+            margin-bottom: 20px;
+            width: 250px;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Event Demonstration</h1>
+
+    <button id="myButton">Click Me!</button>
+
+    <div id="myDiv">Hover Over Me!</div>
+
+    <input type="text" id="myInput" placeholder="Type something here...">
+
+    <p id="message"></p>
+
+    <script>
+        // 1. Click Event
+        // أولاً: طلب العنصر من الصفحة
+        const myButton = document.getElementById('myButton');
+        // ثانيًا: الاستماع للحدث (النقر) وبرمجة الاستجابة
+        myButton.addEventListener('click', function() {
+            // الاستجابة هي: تغيير المحتوى النصي لعنصر الرسالة
+            document.getElementById('message').textContent = 'You clicked the button!';
+        });
+
+        // 2. Mouseover and Mouseout Events (Hover)
+        // عند تحريك الفأرة فوق عنصر
+        const myDiv = document.getElementById('myDiv');
+        myDiv.addEventListener('mouseover', function() {
+            myDiv.style.backgroundColor = 'lightgreen';
+            myDiv.textContent = 'You are hovering!';
+        });
+        myDiv.addEventListener('mouseout', function() {
+            myDiv.style.backgroundColor = 'lightcoral';
+            myDiv.textContent = 'Hover Over Me!';
+        });
+
+        // 3. Keydown Event
+        // عند الضغط على مفتاح من لوحة المفاتيح
+        const myInput = document.getElementById('myInput');
+        myInput.addEventListener('keydown', function(event) {
+            document.getElementById('message').textContent = `Key pressed: "${event.key}" (Code: ${event.code})`;
+        });
+
+        // 4. Load Event (on the window object)
+        // عند الانتهاء من تحميل الصفحة
+        window.addEventListener('load', function() {
+            // Press F12 to open the console to see the message
+            console.log('The entire page (including all resources) has loaded!');
+        });
+
+        // 5. Resize Event (on the window object)
+        // عند تغيير حجم نافذة المتصفِّح
+        window.addEventListener('resize', function() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('message').textContent = `Window resized: ${width}x${height}`;
+        });
+    </script>
+</body>
+</html>
+```
+
+انسخ القطعة السابقة وضعها في ملف، مثلاً: `events.html` ثم شغلها بالمتصفح ولاحظ النتيجة.
+
+## نوع الحدث
+
+وحتى تتكون لديك صورة أكبر عن الأحداث
+فقد جمعت لك بعض الأحداث في فئات:
+
+| **فئة الحدث** | **الوصف** | **المصدر** | **أمثلة** |
+| --- | --- | --- | --- |
+| **الحافظة** | تستخدم للإبلاغ عند قص المحتوى أو نسخه أو لصقه. | Document, Element, Window | `cut`, `copy`, `paste` |
+| **لوحة المفاتيح** | عند الضغط أو بعده. | Document, Element | `keydown`, `keyup` |
+| **الفأرة** | عند الضغط أو التحريك. | Element | `click`, `dblclick`, `mousedown`, `mouseup`, `mousemove`, `mouseover`, `mouseout`, `mouseenter`, `mouseleave` |
+| **السحب والإفلات** | من خارج الصفحة أو من داخلها وفيها. مثلاً: سحب ملف من سطح المكتب، أو تحريك عنصر بحسبه للأعلى أو للأسفل. | Document, Element | `drag`, `dragend`, `dragenter`, `dragleave`, `dragover`, `dragstart`, `drop` |
+| **التقدم** | أحداث تتعلق بتقدم عملية جارية، مثل تحميل ملف. | XMLHttpRequest, FileReader | `loadstart`, `progress`, `abort`, `error`, `load`, `loadend`,
+| **الوسائط** | أحداث تتعلق بعناصر الوسائط . | HTMLMediaElement | `play`, `pause`, `ended`, `timeupdate`, `volumechange`, `waiting`, `playing`, `canplay`, `canplaythrough` |
+
+وإليك المرجع الكامل للأحداث: [Events | MDN](https://developer.mozilla.org/en-US/docs/Web/Events)
+
+## تناقل الحدث
+
+وهذان درسان في الأحداث، لابد من قراءتهما:
+
+- [مقدمة عن الأحداث | MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events)
+- [تناقل الحدث | MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling)
+
+## إطار المتصفح الذي يضمن أمان المستخدمين
+
+إذا علمنا أن قطعة `<script>` تحوي لغة برمجة فقد نتسائل عن المخاطر النتاجة عن زيارة أي صفحة على الشبكة.. هي يُمكن لهذه النصوص البرمجية المكتوبة بلغة جافاسكريبت أن تهجم على جهازك وتسرق منه ما فيه، أو أن تضع فيه فايروسات، أو أن تتحكم به للقيام بأمور لم نسمح نحن بها؟!
+
+في بايثون كنا نستطيع أن نقرأ ملفات الجهاز باستعمال `open()`.
+أما في جافاسكريبت فإن النص البرمجي لا يمكنه ذلك إلا بفعل المستخدم.
+فالصفحة لابد لها أن تُظهِر عنصر `<input>` وله السمة `type=file` ثم يجب أن يستعمل المستخدم هذا العنصر لوضع الملف فيه بنفسه. ولا تحصل القراءة حينئذٍ إلا لما تمَّ تحديده.
+
+```html
+<input type="file">
+<div class="output"></div>
+```
+
+```html
+<script>
+const fileInput = document.querySelector("input[type=file]");
+const output = document.querySelector(".output");
+
+fileInput.addEventListener("change", async () => {
+  const [file] = fileInput.files;
+
+  if (file) {
+    output.innerText = await file.text();
+  }
+});
+</script>
+```
+
+كما في هذا المثال: [File API | MDN](https://developer.mozilla.org/en-US/docs/Web/API/File_API#examples).
+
+وقس على ذلك:
+
+- قراءة بيانات الجهاز من غير إذن
+- إرسال بيانات من غير إذن
+- ...إلخ
+
+لكن قد تكون الصفحة غير آمنة لاعتبارات أخرى..
+وإذا أردت أن تتعلم المزيد عن الأمان فيما يتعلَّق بالشبكة فإليك هذه المقالة: [Security | MDN](https://developer.mozilla.org/en-US/docs/Web/Security)
+
+## ثالثًا ورابعًا وخامسًا ...إلخ
+
+لا يقتصر الأمر في جافاسكريبت على الأمرين السابقين:
+
+1. التعديل على عناصر الصفحة
+2. تسجيل استجابة لحدث من عنصر
+
+بل لها إمكانيات بما يخدم المبرمجين الذين ينشؤون التطبيقات على المتصفِّح بما يتوافق مع نموذج الأمان المؤطِّر لها،
+ومن ذلك:
+
+1. إرسال واستقبال البيانات
+2. تطبيقات الرسومات والتصاميم والتخطيطات
+3. برامج المحادثة بالصوت والصورة والرسائل
+
+لكن ذلك يخرج بنا عن القصد الأساسي للدرس.
+راجع [فهرس الواجهات البرمجية لتطبيقات الشبكة (Web APIs)](appendix_js_ecosystem.qmd) لمزيد من التفاصيل.
+
+## مصادر للتعلم
+
+**وما ذكرنا يكفي لما سيأتي شرحه**،
+لكن إذا أدرت دروسًا أكثر فإليك هذه الروابط:
+
+- [دروس Web.dev](https://web.dev/learn/javascript)
+- [دروس W3Schools](https://www.w3schools.com/js/default.asp)
+
+ولدي سلسلة مرئية قديمة في اليوتيوب عن جافاسكريبت:
+
+<center>
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/rGU5V4qEdYk?si=tQgGFjbzwNCW0baO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+</center>

@@ -1,4 +1,16 @@
-When asked to draw diagrams use PlantUML syntax and place them in diagrams/*.puml , then generate the output in the corresponding assets folder of the lesson, and then refer to them in the lesson.
+When asked to draw diagrams use PlantUML syntax and place them in the module’s `diagrams/` folder, then generate PNGs into that module’s `assets/` folder, and refer to them from the lesson with a same-module relative path.
+
+## Layout
+
+```
+modules/<area>/
+  *.qmd
+  assets/       # images used by this module’s lessons
+  diagrams/     # PlantUML sources for this module (optional)
+diagrams/       # shared/orphan samples only (examples/, singleton_*)
+```
+
+Put an asset or diagram under a module unless it is used by two or more modules. Shared material stays at the repo-root `assets/` / `diagrams/` (currently only orphan samples under `diagrams/`).
 
 ## PlantUML rendering cookbook
 
@@ -10,15 +22,15 @@ When asked to draw diagrams use PlantUML syntax and place them in diagrams/*.pum
   curl -L -o /tmp/plantuml.jar https://github.com/plantuml/plantuml/releases/latest/download/plantuml.jar
   ```
 
-### How to render diagrams into `assets/`
+### How to render diagrams into a module’s `assets/`
 
 Run from the **repo root**:
 
 ```bash
-java -jar /tmp/plantuml.jar -tpng -o ../assets diagrams/<name>.puml
+java -jar /tmp/plantuml.jar -tpng -o ../assets modules/<area>/diagrams/<name>.puml
 ```
 
-The `-o ../assets` is **relative to each input file's directory** (`diagrams/`), so it resolves to `assets/` at the repo root.
+The `-o ../assets` is **relative to each input file’s directory** (`modules/<area>/diagrams/`), so it resolves to `modules/<area>/assets/`.
 
 ### Naming gotcha
 
@@ -31,27 +43,20 @@ If the `@startuml` / `@startmindmap` directive includes a quoted title like `@st
 
 Use the bare identifier form and add a separate `title ...` line if you want a rendered title inside the image.
 
-### Referencing from Typst slides
+### Referencing from Quarto modules
 
-Images referenced with an absolute path like `/assets/foo.png` require Typst to be compiled with `--root` pointing to the repo root:
+From any file under `modules/<area>/`, reference that module’s assets with a same-folder-relative path:
 
-```bash
-typst compile --root /home/halgoz/code/authoring/fullstack-python-book slides/00_intro.typ out.pdf
+```markdown
+![Caption text here.](assets/my_diagram.png){fig-align="center"}
 ```
 
-Inside the `.typ` file use:
-
-```typst
-#figure(
-  image("/assets/my_diagram.png", height: 78%),
-  caption: [Caption text here.]
-)
-```
+Use `format: revealjs` for slide decks and `format: html` for long-form lessons. Set `lang: ar` and `dir: rtl` on Arabic module files.
 
 ### Quick full workflow summary
 
-1. Create `diagrams/foo.puml` (use `@startuml foo` or `@startmindmap foo`).
-2. Render: `java -jar /tmp/plantuml.jar -tpng -o ../assets diagrams/foo.puml`
-3. Verify: `ls assets/foo.png`
-4. Reference in slide: `image("/assets/foo.png", height: 78%)`
-5. Compile check: `typst compile --root <repo-root> slides/<deck>.typ /tmp/out.pdf`
+1. Create `modules/<area>/diagrams/foo.puml` (use `@startuml foo` or `@startmindmap foo`).
+2. Render: `java -jar /tmp/plantuml.jar -tpng -o ../assets modules/<area>/diagrams/foo.puml`
+3. Verify: `ls modules/<area>/assets/foo.png`
+4. Reference in module: `![...](assets/foo.png)`
+5. Render check: `quarto render modules/<area>/<deck>.qmd`

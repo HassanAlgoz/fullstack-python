@@ -1,0 +1,8 @@
+---
+title: "تمرين: مقالة HTML مع CSS"
+lang: ar
+dir: rtl
+format: html
+---
+
+Write an article for an online blog using HTML and style it with CSS.

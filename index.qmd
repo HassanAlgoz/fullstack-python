@@ -1,0 +1,81 @@
+---
+title: "المطور الشامل"
+format: html
+dir: rtl
+---
+
+# المحاور
+
+## و1. المقدمة
+
+1. [المقدمة](modules/intro/01_intro.qmd)
+
+## و2. مخطط البيانات ولغة الاستعلام SQL
+
+1. [مخطط البيانات العلائقية](modules/database/02_relational_data_schema.qmd)
+2. [لغة SQL: DDL, DML, TCL](modules/database/03_sql_ddl_dml_tcl.qmd)
+3. [الاستعلام في لغة SQL](modules/database/04_sql_query.qmd)
+
+## و3. تشغيل قاعدة البيانات
+
+1. [الحوسبة السحابية](modules/database/05_cloud_computing.qmd)
+2. [الواجهة الرسومية (GUI)](modules/database/06_db_connect_GUI.qmd)
+3. [واجهة سطر الأوامر (CLI)](modules/database/07_db_connect_CLI.qmd)
+4. [واجهة برمجة التطبيقات (DB-API)](modules/database/08_db_connect_DB-API.qmd)
+5. [SQLAlchemy: تعريف المخطط](modules/database/09_sql_alchemy.qmd)
+6. [SQLAlchemy: إدارة البيانات](modules/database/10_sql_alchemy.qmd)
+7. [SQLAlchemy: أوامر الاستعلام](modules/database/11_sql_alchemy.qmd)
+8. [متابعة تطورات المخطط](modules/database/12_migrations.qmd)
+9. [إنشاء مخطط البيانات ليعكس الواقع](modules/database/13_schema_design.qmd)
+
+## و4. الواجهة الأمامية
+
+1. [الواجهة الأمامية](modules/frontend/02_websites.qmd)
+2. [لغة المحتوى (HTML)](modules/frontend/03_html.qmd)
+3. [لغة التصفيف (CSS)](modules/frontend/04_css.qmd)
+4. [اللغة الإجرائية (JavaScript)](modules/frontend/05_js.qmd)
+5. [تمرين: مقالة HTML مع CSS](modules/frontend/exercise.qmd)
+
+## و5. خادم الويب
+
+1. [خادم الويب](modules/web_server/01_web_server.qmd)
+2. [عناصر الإدخال](modules/web_server/02_html_inputs.qmd)
+3. [صياغة قوالب الصفحات](modules/web_server/03_templates.qmd)
+4. [البحث](modules/web_server/04_search.qmd)
+5. [وقفة مع ضبط صحة المنطق](modules/web_server/05_test_and_refactor.qmd)
+6. [الجلسة (Cookies and Sessions)](modules/web_server/06_session.qmd)
+7. [اللاتزامن (Async I/O)](modules/web_server/07_async.qmd)
+
+## تنزيل الشرائح كملف PDF
+
+يمكن تصدير عروض Reveal إلى PDF عبر ورقة أنماط طباعة خاصة (تعمل في Google Chrome وChromium وFirefox).
+
+1. افتح أي عرض شرائح من المحاور أعلاه.
+2. انتقل إلى **وضع الطباعة (Print View)** بالضغط على `E` (أو من قائمة التنقل ← **Tools** ← **Print to PDF**).
+3. افتح مربع حوار الطباعة في المتصفح:
+   - **Windows / Linux:** `Ctrl+P`
+   - **macOS:** `Cmd+P`
+4. غيّر إعداد **Destination** إلى **Save as PDF**.
+5. غيّر **Layout** إلى **Landscape**.
+6. غيّر **Margins** إلى **None**.
+7. فعّل خيار **Background graphics**.
+8. اضغط **Save**.
+
+إذا دخلت وضع الطباعة في نفس النافذة، اضغط `E` مرة أخرى للخروج من وضع الطباعة (أو استخدم زر الرجوع في المتصفح للعودة إلى آخر شريحة كنت عليها).
+
+راجع [توثيق Quarto حول الطباعة إلى PDF](https://quarto.org/docs/presentations/revealjs/presenting.html#print-to-pdf) للمزيد من التفاصيل.
+
+## تقديم الشرائح
+
+راجع [توثيق Quarto حول تقديم الشرائح](https://quarto.org/docs/presentations/revealjs/presenting.html).
+
+| الإجراء | الاختصار |
+| -------------- | --------- |
+| الشريحة التالية | `→` أو `SPACE` أو `N` |
+| الشريحة السابقة | `←` أو `P` |
+| [عرض المقدم](https://quarto.org/docs/presentations/revealjs/presenting.html#speaker-view) | `S` |
+| [الفهرس](https://quarto.org/docs/presentations/revealjs/presenting.html#navigation-menu) | `M` |
+| [وضع النظرة العامة](https://quarto.org/docs/presentations/revealjs/presenting.html#overview-mode) | `O` |
+| [الانتقال إلى شريحة رقم \#](https://quarto.org/docs/presentations/revealjs/presenting.html#jump-to-slide) | `G` |
+| [تكبير الشريحة](https://quarto.org/docs/presentations/revealjs/presenting.html#slide-zoom) | `Ctrl + Click` |
+| [السبورة](https://quarto.org/docs/presentations/revealjs/presenting.html#chalkboard) | `C` لوحة الرسم، `B` السبورة |

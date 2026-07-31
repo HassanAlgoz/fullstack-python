@@ -1,1 +1,0 @@
-Write an article for an online blog using HTML and style it with CSS.
