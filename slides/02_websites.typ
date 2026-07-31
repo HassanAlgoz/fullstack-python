@@ -13,7 +13,7 @@
 
 تخزن المواقع في الشبكة بأرقام فريدة تسمى *عناوين IP* وهي تشبه أرقام الهاتف المسجَّلة بأسماء الأشخاص.
 
-ثم يقوم صاحب الموقع بتسجيل *اسم النطاق (Domain Name)* الذي يربط ذلك الرقم باسم سهل التذكر.
+ثم يقوم صاحب الموقع بتسجيل *اسم النطاق (Domain Name)* الذي يربط ذلك الرقم باسم يسهل تذكره.
 
 #figure(
   image("/assets/web/dns_url_ip_mapping.png", height: 65%),
@@ -27,6 +27,38 @@
 #figure(
   image("/assets/web/sitemap.png"),
   caption: [خارطة الموقع.]
+)
+
+== شريط التنقل
+
+
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  [
+    غالبًا ما تضع المواقع *شريط التنقل (Navigation Bar)* في الأعلى للتنقل بين صفحات ذلك الموقع.
+
+    #figure(
+      image("/assets/navbar.png", height: 22%),
+    )
+
+    #v(1em)
+
+    وقد يكون على الجانب الأيمن أو الأيسر. أو في الأسفل في أجهزة الجوال.
+
+    #v(1em)
+
+    #figure(
+      image("/assets/mobile_navbar.png", height: 10%),
+      caption: [شريط تنقل سفلي.]
+    )
+  ],
+  [
+    #figure(
+      image("/assets/sidebar.png"),
+    )
+  ]
 )
 
 == المورد (Resource)
@@ -84,3 +116,12 @@
 - *HTML*: المضامين.
 - *CSS*: المظهر.
 - *JavaScript*: التغير.
+
+عند تطوير مواقع أو تطبيقات يتم فتحها بالمتصفِّح؛ فإنه لا بد لنا من معرفة
+ثلاثة لغات:
+
++ *لغة HTML* (HyperText Markup Language) للمحتوى
++ *لغة CSS* (Cascading Style Sheets) للتصفيف
++ *لغة JavaScript* للتخصيص
+
+وسيأتي بيانها.
