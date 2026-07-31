@@ -11,7 +11,14 @@
 📚️ *الموسوعة (Encyclopedia / Knowledge Base)*: نظام لاسترجاع معرفة منظَّمة ومفهرسة؛ يتيح تصفح التصنيفات، والبحث في العناوين أو داخل المحتوى، والتصفية بالميتاداتا (مؤلف، قسم، عصر…)، ثم قراءة النص أو الصفحة. وقد يتيح إرسال ملاحظات أو التنبيه على خطأ؛ والأصل فيه أن القراءة والاستعلام هما الغالب، لا إنشاء المحتوى من الزائر.
 
 #figure(
-  image("/assets/web/IS_encyclopedia.png", height: 55%),
+  image("/assets/website_encyclopedia.png", height: 55%),
+  caption: [كاتب واحد ينشر المحتوى، وقرّاء كثيرون يسترجعونه.]
+)
+
+#pagebreak()
+
+#figure(
+  image("/assets/web/IS_encyclopedia.png", height: 90%),
   caption: [
     ثلاث موسوعات:
     #link("https://ketabonline.com/")[جامع الكتب الإسلامية]،
@@ -20,13 +27,19 @@
   ]
 )
 
-
 == المنصة الاجتماعية
 
 ✍️ *المنصة الاجتماعية (Social Media Platform)*: نظام يربط المستخدمين عبر ملفات شخصية وشبكة علاقات (متابعة أو صداقة)، ويُدار فيه محتوى يُنشئه المستخدمون: منشورات وصور وتعليقات وتفاعلات، مع تغذية زمنية، وإشعارات، وبحث عن أشخاص أو محتوى، وأحيانًا رسائل خاصة.
 
 #figure(
-  image("/assets/web/IS_social_media.png", height: 62%),
+  image("/assets/web/social_media.png", height: 55%),
+  caption: [كتّاب كثيرون وقرّاء كثيرون؛ المحتوى يُنشئه المستخدمون.]
+)
+
+#pagebreak()
+
+#figure(
+  image("/assets/web/IS_social_media.png", height: 90%),
   caption: [
     أربع منصات اجتماعية: فيسبوك، ولينكدإن، وانستقرام،
     و#link("https://qabilah.com/")[قبيلة].
@@ -53,8 +66,6 @@
   image("/assets/web/IS_scheduling_and_coordination.png", height: 62%),
   caption: [تطبيق تنسيق زيارة فنيين، وموقع حجز رحلة طيران.]
 )
-
-
 
 = التعريف بمجال هندسة البرمجيات
 
