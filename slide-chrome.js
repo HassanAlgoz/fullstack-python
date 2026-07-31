@@ -1,5 +1,5 @@
 (() => {
-  const COURSE = "Deep Learning with PyTorch";
+  const COURSE = "المطور الشامل";
   const INDEX = "/index.html";
 
   function isPrintPdf() {
@@ -37,7 +37,7 @@
       return (titleEl.content || titleEl.textContent || "").trim();
     }
     return (document.title || "")
-      .replace(/^Deep Learning with PyTorch\s*[—–|-]\s*/i, "")
+      .replace(/^المطور الشامل\s*[—–|-]\s*/i, "")
       .trim();
   }
 

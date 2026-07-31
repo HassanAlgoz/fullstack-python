@@ -5,8 +5,6 @@ dir: rtl
 format: html
 ---
 
-# لغة المحتوى
-
 ## لغة المحتوى: HTML
 
 **لغة HTML** (HyperText Markup Language): هي لغة بناء صفحات المواقع الإلكترونية؛ تصف عناصر الصفحة ومحتواها، وروابطها وتفاعلها، واسمها ومعلوماتٍ أخرى عنها.
@@ -174,7 +172,7 @@ https://docs.python.org/dev/library/
 الأول: **سمة وجودية**، مثل: `<img hidden>`
 
 الثاني: **سمة مرتبطة بقيمة**، مثل: `<input type="checkbox">` ..<br>
-ورأينا ذلك في `<html lang="ar">` وكذلك في `<body dir="rtl">`
+ونرى ذلك في `<html lang="ar">` وكذلك في `<body dir="rtl">`
 
 وانظر [مرجع الخصائص](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes) في شبكة موزيلا للمطورين (MDN)،
 للبحث لاحقًا في أي سمة تريد معرفة معناها.

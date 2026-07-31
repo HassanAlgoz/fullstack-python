@@ -1,0 +1,217 @@
+---
+title: "الأحداث في جافاسكريبت"
+lang: ar
+dir: rtl
+format: html
+---
+
+## ثانيًا: تسجيل استجابة لحدث من عنصر
+
+وغالب استعمال جافاسكريبت بالنسبة للصفحة هو **لتسجيل استجابة لحدث محدد صادر من عنصر محدد بفعل المستخدم**؛ مثل الضغط على زر (مباشر)، أو ظهور عنصرٍ ما بفعل التحرك في الصفحة (غير مباشر)، أو بما يبتدئه المستخدم كرفع ملفّ ثم تصدر منه أحداث لإعلام المستخدم بالتقدُّم في عملية الرفع (معلَّق بأمر جاري)، أو بمؤقِّت أو فترة متكررة (معلَّق بزمن).
+
+ويتم الربط بين الإجراء والحدث بالإسناد **لمصدر الحدث** (`EventTarget`) بالطريقة [`addEventListener(event, handler)`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener) على النحو التالي:
+
+```html
+<html>
+    <head>
+        <title>مثال تسجيل استجابة لحدث من عنصر</title>
+    </head>
+<body>
+    <p id="myParagraph">Hello, World!</p>
+    <script>
+        // طلب العنصر من شجرة العناصر في الصفحة
+        const target = document.querySelector('#myParagraph');
+
+        // تعريف إجراء
+        function handler() {
+            alert('You clicked the paragraph!');
+        }
+        
+        // تسجيل استجابة عنصر للضغط (click)
+        // والاستجابة هي الإجراء المعرف باسم handler
+        target.addEventListener('click', handler);
+    </script>
+</body>
+```
+
+ويمكن إزالة هذا الارتباط باستعمال الطريقة [`removeEventListener(event, handler)`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/removeEventListener)
+في حال لم نعد نريد حصول الاستجابة فيما بعد:
+
+```html
+<script>
+    target.removeEventListener('click', handler);
+</script>
+```
+
+وقد ترى **فيما لا يأمَّل إزالته** أن تكتب القطعة البرمجية من غير متغيرات وسيطة،
+وذلك على النحو التالي:
+
+```html
+<script>
+    document.querySelector('#myParagraph').addEventListener('click', function() {
+        alert('You clicked the paragraph!');
+    });
+</script>
+```
+
+## مصدر الحدث
+
+والأصل في الحدث أن يكون بفعل المستخدم، لكننا نقصد **بمصدر الحدث** ([`EventTarget`](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget)) السبب الثاني.
+وهو إما أن يكون:
+
+1. عنصر (`Element`) كما تقدَّم بيانه
+2. صفحة (`Document`)
+3. نافذة (`Window`) (ويشمل ذلك المتصفِّح نفسه؛ كحدث [التوقيت](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout)).
+
+مثال ذلك:
+
+1. الضغط على زر ([`click`](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event)) يصدر من عنصر `<button>`
+2. تحريك الفأرة فوق عنصر ([`mouseover`](https://developer.mozilla.org/en-US/docs/Web/API/Element/mouseover_event)) يصدر من أي عنصر؛ مثلاً: `<div>`
+3. الانتهاء من تحميل الصفحة ([`load`](https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event)) يصدر من الصفحة نفسها
+4. تغيير حجم نافذة المتصفِّح ([`resize`](https://developer.mozilla.org/en-US/docs/Web/API/Window/resize_event)) يصدر من النافذة
+5. الحدث المؤقَّت ([`setTimeout()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout)) والحدث المؤقَّت المتكرر ([`setInterval()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/setInterval)) أيضًا مما يُلحَق بما يصدر عن النافذة؛ إذ كل ما ليس له متعلَّق من الصفحة أو عنصرٍ فيها فإنه مما يُلحَق بالنافذة (`Window`)
+
+وإليك القطعة التالية،
+وفي ثناياها تعليقات تساعد في فهمها (في `<script>`):
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Example</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+            margin: 0;
+        }
+        #myButton {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background-color 0.3s ease;
+        }
+        #myButton:hover {
+            background-color: #0056b3;
+        }
+        #myDiv {
+            width: 200px;
+            height: 100px;
+            background-color: lightcoral;
+            border: 2px solid darkred;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: darkred;
+        }
+        #myInput {
+            padding: 10px;
+            font-size: 1em;
+            margin-bottom: 20px;
+            width: 250px;
+        }
+        #message {
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Event Demonstration</h1>
+
+    <button id="myButton">Click Me!</button>
+
+    <div id="myDiv">Hover Over Me!</div>
+
+    <input type="text" id="myInput" placeholder="Type something here...">
+
+    <p id="message"></p>
+
+    <script>
+        // 1. Click Event
+        // أولاً: طلب العنصر من الصفحة
+        const myButton = document.getElementById('myButton');
+        // ثانيًا: الاستماع للحدث (النقر) وبرمجة الاستجابة
+        myButton.addEventListener('click', function() {
+            // الاستجابة هي: تغيير المحتوى النصي لعنصر الرسالة
+            document.getElementById('message').textContent = 'You clicked the button!';
+        });
+
+        // 2. Mouseover and Mouseout Events (Hover)
+        // عند تحريك الفأرة فوق عنصر
+        const myDiv = document.getElementById('myDiv');
+        myDiv.addEventListener('mouseover', function() {
+            myDiv.style.backgroundColor = 'lightgreen';
+            myDiv.textContent = 'You are hovering!';
+        });
+        myDiv.addEventListener('mouseout', function() {
+            myDiv.style.backgroundColor = 'lightcoral';
+            myDiv.textContent = 'Hover Over Me!';
+        });
+
+        // 3. Keydown Event
+        // عند الضغط على مفتاح من لوحة المفاتيح
+        const myInput = document.getElementById('myInput');
+        myInput.addEventListener('keydown', function(event) {
+            document.getElementById('message').textContent = `Key pressed: "${event.key}" (Code: ${event.code})`;
+        });
+
+        // 4. Load Event (on the window object)
+        // عند الانتهاء من تحميل الصفحة
+        window.addEventListener('load', function() {
+            // Press F12 to open the console to see the message
+            console.log('The entire page (including all resources) has loaded!');
+        });
+
+        // 5. Resize Event (on the window object)
+        // عند تغيير حجم نافذة المتصفِّح
+        window.addEventListener('resize', function() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('message').textContent = `Window resized: ${width}x${height}`;
+        });
+    </script>
+</body>
+</html>
+```
+
+انسخ القطعة السابقة وضعها في ملف، مثلاً: `events.html` ثم شغلها بالمتصفح ولاحظ النتيجة.
+
+## نوع الحدث
+
+وحتى تتكون لديك صورة أكبر عن الأحداث
+فقد جمعت لك بعض الأحداث في فئات:
+
+| **فئة الحدث** | **الوصف** | **المصدر** | **أمثلة** |
+| --- | --- | --- | --- |
+| **الحافظة** | تستخدم للإبلاغ عند قص المحتوى أو نسخه أو لصقه. | Document, Element, Window | `cut`, `copy`, `paste` |
+| **لوحة المفاتيح** | عند الضغط أو بعده. | Document, Element | `keydown`, `keyup` |
+| **الفأرة** | عند الضغط أو التحريك. | Element | `click`, `dblclick`, `mousedown`, `mouseup`, `mousemove`, `mouseover`, `mouseout`, `mouseenter`, `mouseleave` |
+| **السحب والإفلات** | من خارج الصفحة أو من داخلها وفيها. مثلاً: سحب ملف من سطح المكتب، أو تحريك عنصر بحسبه للأعلى أو للأسفل. | Document, Element | `drag`, `dragend`, `dragenter`, `dragleave`, `dragover`, `dragstart`, `drop` |
+| **التقدم** | أحداث تتعلق بتقدم عملية جارية، مثل تحميل ملف. | XMLHttpRequest, FileReader | `loadstart`, `progress`, `abort`, `error`, `load`, `loadend`,
+| **الوسائط** | أحداث تتعلق بعناصر الوسائط . | HTMLMediaElement | `play`, `pause`, `ended`, `timeupdate`, `volumechange`, `waiting`, `playing`, `canplay`, `canplaythrough` |
+
+وإليك المرجع الكامل للأحداث: [Events | MDN](https://developer.mozilla.org/en-US/docs/Web/Events)
+
+## تناقل الحدث
+
+وهذان درسان في الأحداث، لابد من قراءتهما:
+
+- [مقدمة عن الأحداث | MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Events)
+- [تناقل الحدث | MDN](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling)

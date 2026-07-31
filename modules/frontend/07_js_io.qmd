@@ -1,0 +1,59 @@
+---
+title: "نموذج الأمان في جافاسكريبت"
+lang: ar
+dir: rtl
+format: html
+---
+
+إذا علمنا أن قطعة `<script>` تحوي لغة برمجة فقد نتسائل عن المخاطر النتاجة عن زيارة أي صفحة على الشبكة.. هل يمكن لهذه النصوص البرمجية المكتوبة بلغة جافاسكريبت أن تهجم على جهازك وتسرق منه ما فيه، أو أن تضع فيه فايروسات، أو أن تتحكم به للقيام بأمور لم نسمح نحن بها؟!
+
+## الواجهة البرمجية (API)
+
+يستعمل مصطلح [**الواجهة البرمجية للتطبيقات** (API)](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction) للدلالة على وحدة إجراءات متاحة للمطوِّر ليستفيد منها في برمجة تطبيقه.
+
+## واجهة الجلب (Fetch API)
+
+والهدف الآخر من وجود الواجهات البرمجية في بيئة مثل المتصفِّح هو تقنين العمليات لحماية المستخدم مما قد يضر به.
+
+استعمال **واجهة الجلب** ([Fetch API](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Network_requests)) لإرسال طلب في سحب (GET) أو تسليم (POST) بيانات من أي موقع على الشبكة عن طريق محدد المورد الموحَّد (URL). 
+
+استعمال **واجهة أجهزة الوسائط** ([`MediaDevices`](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices)) لبدء التقاط الصوت والفيديو من كاميرا جهاز المستخدم (بعد إذنه بذلك)، فيتمكن النص البرمجي بعد ذلك من تسجيل الفيديو والصوت، أو التقاط صور ثابتة من الفيديو، أو حتى بثه إلى مستخدم آخر في مكالمة عن طريق **واجهة التواصل اللحظي** ([WebRTC](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API)).
+
+للمزيد انظر في مرجع الواجهات البرمجية للتطبيقات في المتصفح في [Web APIs | MDN](https://developer.mozilla.org/en-US/docs/Web/API).
+
+## مثال لقراءة الملفات
+
+في بايثون كنا نستطيع أن نقرأ ملفات الجهاز باستعمال `open()`.
+أما في جافاسكريبت فإن النص البرمجي لا يمكنه ذلك إلا بفعل المستخدم.
+فالصفحة لابد لها أن تُظهِر عنصر `<input>` وله السمة `type=file` ثم يجب أن يستعمل المستخدم هذا العنصر لوضع الملف فيه بنفسه. ولا تحصل القراءة حينئذٍ إلا لما تمَّ تحديده.
+
+```html
+<input type="file">
+<div class="output"></div>
+```
+
+```html
+<script>
+const fileInput = document.querySelector("input[type=file]");
+const output = document.querySelector(".output");
+
+fileInput.addEventListener("change", async () => {
+  const [file] = fileInput.files;
+
+  if (file) {
+    output.innerText = await file.text();
+  }
+});
+</script>
+```
+
+كما في هذا المثال: [File API | MDN](https://developer.mozilla.org/en-US/docs/Web/API/File_API#examples).
+
+وقس على ذلك:
+
+- قراءة بيانات الجهاز من غير إذن
+- إرسال بيانات من غير إذن
+- ...إلخ
+
+لكن قد تكون الصفحة غير آمنة لاعتبارات أخرى..
+وإذا أردت أن تتعلم المزيد عن الأمان فيما يتعلَّق بالشبكة فإليك هذه المقالة: [Security | MDN](https://developer.mozilla.org/en-US/docs/Web/Security)

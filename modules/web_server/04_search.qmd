@@ -5,8 +5,6 @@ dir: rtl
 format: html
 ---
 
-# البحث
-
 إن من أوائل العناصر التي ظهرت في تطبيقات الويب: الاستمارة `<form>` وذلك للبحث.
 
 ![](assets/024_search_engine_ddg.png)

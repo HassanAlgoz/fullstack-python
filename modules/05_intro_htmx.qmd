@@ -1,0 +1,114 @@
+Outline:
+
+- What is HTMX?
+
+## مثال الاستغناء بوصف HTML عن الإجراء
+
+كان لابد في جافاسكريبت من قراءة النص الذي في حقل `<input>` ثم التحقق من كونه صالحًا ليكون **عنوان بريد إلكتروني** (Email).
+
+فهذا النص بلغة HTML:
+
+```html
+<input type="text" name="email" />
+<button id="checkEmail">Check Email</button>
+```
+
+ثم التحقق من صلاحيته باستعمال جافاسكريبت بتعريف **النمط النصي** (Regular Expression) على النحو التالي:
+
+```javascript
+const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const email = document.getElementByName('email').value;
+if (regex.test(email)) {
+    document.getElementById('checkEmail').textContent = 'Valid Email';
+} else {
+    document.getElementById('checkEmail').textContent = 'Invalid Email';
+}
+```
+
+لكن أصبح اليوم بالإمكان تعيين السمة `type=email` للقحل `<input>` ويتم ذلك التحقق من قبل المتصفح نفسه:
+
+```html
+<input type="email" name="email" />
+<button id="checkEmail">Check Email</button>
+```
+
+وغير هذا كثير مثل:
+
+```html
+<form>
+    <label for="password">Password:</label>
+    <input
+        type="password"
+        name="password"
+        required
+        minlength="8"
+        pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+        title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters"
+    />
+    <input type="submit" value="Submit" />
+</form>
+```
+
+فإن HTML5 الآن تقبل صفات لهذه الحقول مثل: `required` و `minlength` و `pattern` و `title` وهكذا..
+فتكون البرمجة بطريقة وصفية لا إجرائية؛ وذلك أسهل.
+
+## مثال الاستغناء بوصف CSS عن الإجراء
+
+وكذلك الأمر في المؤثرات البصرية في CSS:
+
+```html
+<div id="myBox"></div>
+```
+
+```js
+// Example of old JavaScript animation
+const myElement = document.getElementById('myBox');
+let opacity = 0;
+let id = setInterval(frame, 10); // Start animation
+
+function frame() {
+    if (opacity >= 1) {
+        clearInterval(id);
+    } else {
+        opacity += 0.01;
+        myElement.style.opacity = opacity;
+    }
+}
+```
+
+أما الآن في CSS3 يمكننا تحقيق نفس النتيجة كالتالي:
+
+```html
+<div class="animated-box"></div>
+```
+
+```css
+/* CSS3 transition example */
+.animated-box {
+    width: 100px;
+    height: 100px;
+    background-color: blue;
+    transition: background-color 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+.animated-box:hover {
+    background-color: red;
+    transform: scale(1.2); /* Grow on hover */
+}
+
+/* CSS3 animation example */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.animated-box {
+    animation: pulse 2s infinite; /* Apply the pulse animation */
+}
+```
+
+وهكذا بلغة وصفية (CSS) لا إجرائية كما هي جافاسكريبت.
+
+وبهذا تبيَّن أن جافاسكريبت إنما يُحتاجُ إليها في حال ما لم توفِّ معنا أيّ من HTML أو CSS في وصف ما نريده،
+فنضطر إلى سرد خطوات عمل ذلك بالتفصيل الممل.

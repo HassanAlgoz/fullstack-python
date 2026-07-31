@@ -34,7 +34,10 @@ dir: rtl
 2. [لغة المحتوى (HTML)](modules/frontend/03_html.qmd)
 3. [لغة التصفيف (CSS)](modules/frontend/04_css.qmd)
 4. [اللغة الإجرائية (JavaScript)](modules/frontend/05_js.qmd)
-5. [تمرين: مقالة HTML مع CSS](modules/frontend/exercise.qmd)
+5. [الأحداث في جافاسكريبت](modules/frontend/06_js_events.qmd)
+6. [نموذج الأمان في جافاسكريبت](modules/frontend/07_js_io.qmd)
+7. [الواجهات البرمجية في المتصفح](modules/frontend/08_js_libs.qmd)
+8. [تمرين: مقالة HTML مع CSS](modules/frontend/exercise.qmd)
 
 ## و5. خادم الويب
 

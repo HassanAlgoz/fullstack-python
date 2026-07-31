@@ -34,6 +34,16 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@3
   background-color: var(--w4-code-block-bg) !important;
 }
 
+/* Keep fenced code LTR even on RTL pages/slides. */
+pre,
+div.sourceCode,
+.reveal pre,
+.reveal div.sourceCode {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
 /* Reveal's RTL stylesheet forces sans-serif; keep the Arabic stack. */
 .reveal.rtl .slides,
 .reveal.rtl .slides h1,

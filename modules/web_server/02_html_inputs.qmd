@@ -5,8 +5,6 @@ dir: rtl
 format: html
 ---
 
-# عناصر الإدخال
-
 
 ![](assets/007_login.png)
 

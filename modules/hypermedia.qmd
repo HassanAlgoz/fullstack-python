@@ -1,0 +1,186 @@
+# الوسائط الفائقة {.unnumbered}
+
+## عناصر التحّكم
+
+نسلط الضوء على ثلاثة عناصر تبيِّن ماهية **وسائط التحكم**.
+فمن خصائص لغة HTML إمكانية إضافة عناصر تتحكم في العرض. فمنها:
+
+- [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details): يعبر عن عنصر يمكن إظهاره أو إخفاؤه
+- [`<a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a): يعبِّر عن نقطة ارتكاز أو انتقال إلى صفحة أو جزئية أخرى
+- [`<form>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/form): يعبر عن استمارة أو نموذج تتم تعبأته وإرساله
+
+## عنصر التفاصيل (`<details>`)
+
+فعنصر [`<details>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details) يعبر عن **تفاصيل** تظهر بالنقر على عنوانها.
+وأما [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/summary) فعنصر يعبر عن نص **مختصر** ظاهر قبل إظهار التفاصيل.
+وهما على النحو التالي:
+
+```html
+<details>
+    <summary>عنوان التفاصيل</summary>
+    ... تفاصيل تفاصيل تفاصيل ...
+</details>
+```
+
+جرب انسخ التالي وضعه في ملف `details.html` وافتحه في المتصفح لترى النتيجة:
+
+```html
+<!DOCTYPE html>
+<html>
+<body>
+    <details>
+        <summary>عنوان التفاصيل</summary>
+        ... تفاصيل تفاصيل تفاصيل ...
+    </details>
+</body>
+</html>
+```
+
+## عنصر الإرتكاز (`<a>`)
+
+وهو الذي نسميه **الرابط** ([`<a>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a))، وقد ينقلك إما إلى:
+
+1. مورِد آخر (صفحة أو صورة أو مقطع ...إلخ.)
+2. أو الانتقال في داخل الصفحة
+
+### التنقل بين الصفحات
+
+يمكن وسم العنصر بخصائص أو صفات ذات قيمة محددة.
+فيجب تعيين إضافة العنوان الموحَّد (URL) للصفحة التي نريد مقابل سمة `href` على النحو التالي:
+
+```html
+<a href="https://en.wikipedia.org/wiki/World_Wide_Web#Search_engine">رااااابط</a>
+```
+
+فإن هذا الرابط سينقلك إلى:
+
+- المورِد: `World_Wide_Web`
+- عنوانه: `https://en.wikipedia.org/wiki/World_Wide_Web`
+- وينقلك فيه إلى العنصر المعنوَن بكلمة `#Search_engine` (وتسمى القطعة: `Fragment`)
+
+## العنوان الموحَّد للمورِد (URL)
+
+إن اصطلاح **العنوان الموحَّد للمورِد** **URL** (Uniform Resource Locator) هو الذي نقصده عندما نقول كلمة **رابط** (Link أو Hyper-link reference وتختصر `href`) لأن صياغتها تكون بهذه الصيغة. وهي التي تتضمَّنُ الجزء الأخير مثل: `com.` أو `net.` ونحوهما.
+ووظيفته تحديد موقع أي شيء في الشبكة العالمية.
+
+عنوان URL هو سلسلة نصية تتكون من عدة مكونات (أغلبها ليس إلزاميًّا):  
+
+```
+[scheme]://[userinfo]@[host]:[port][path]?[query]#[fragment]
+```
+
+مثال على عنوان URL معتاد: 
+
+```
+https://en.wikipedia.org/wiki/World_Wide_Web#Search_engine
+```
+
+ففيه:
+
+- **الصياغة** (Scheme): `https`
+- **العنوان الرئيسي** (): `en.wikipedia.org`
+- **المسار الفرعي** (Path): `/wiki/World_Wide_Web`
+- **المورِد** (Resource): `World_Wide_Web`
+- **القِطعة** (Fragment): `#Search_engine`
+
+## الانتقال في نفس الصفحة
+
+فإذا أردنا إضافة انتقال من رابط إلى موضعٍ آخر في نفس الصفحة؛ وجب علينا تعيين الموضع بالرمز `#` على هذا النحو:
+
+```html
+<p id="first">هذا الموضع الذي سينقلك إليه الرابط في الأسفل.</p>
+
+
+<a href="#first">رابط-إلى-موضع-في-المستند</a>
+```
+
+الآن يصبح النص رابطًا ينقلك بالنقر عليه إلى موضع العنصر ذي المعرّف `first`. ولذلك فإنه يغيِّر ارتكاز الصفحة؛ ومن هنا سمي العنصر بهذا الاسم.
+لكنك قد لا تلاحظ ذلك لأن الصفحة أصلاً ظاهرٌ فيها كل شيء؛ وذلك لصغرها. لكن لتجرب ذلك اضغط على محور من محاور الدرس وسترى أنك تنتقل إليه.
+
+## آلية النقل والعرض
+
+ما الذي يحدث بالضبط حينما تضغط على رابط؟ يحكم ذلك **قوانين نقل النص الفائق** HTTP (Hypertext Transfer Protocol).
+
+فإذا ضغطت على رابط مثل: <a href="https://hassanalgoz.github.io/python/">https://hassanalgoz.github.io/python/</a>
+
+```{mermaid}
+sequenceDiagram
+    User->>Browser: click link
+    Browser->>Server: HTTP GET request
+    Server-->>Browser: HTML file
+    Browser-->>User: render on page
+```
+
+فإن لدينا ثلاثة عناصر فاعلة في ذهاب الطلب وعودة الجواب:
+
+**ذهاب الطلب**:
+
+1. **المستفيد** (User): ضغط على الرابط
+2. **المتصفح** (Browser): أرسل طلب جلب على العنوان المحدد في الرابط
+
+**عودة الجواب**:
+
+1. **الخادم** (Server): أجاب بملف وسيط (مثلاً: `index.html`)
+2. **المتصفح** (Browser):
+    - يقرأ هذا الملف ويطلب البيانات الموصوفة في وسائطه بنفس الطريقة (وقد يكون من خوادم أخرى).
+    - عرض جميع الملفات الواردة
+    - استبدال الصفحة بالمحتوى الجديد
+
+وعادةٍ ما يحصل هذا في ثوان.
+
+ولكوْن المتصفِّح نائبًا عن العميل في عملية التواصل بقوانين HTTP، فإنه يسمى **وكيل المستفيد** (User Agent).
+
+وبهذا يتبيَّن لك أن الصفحة `index.html` ما هي إلى نص برمجي وصفي لوسائط يتم سحبها وعرضها من الخوادم المختلفة شيئًا فشيئًا، مثل ما في الصورة التالية:
+
+![المصدر: [MDN HTTP Overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)](assets/hypermedia-document.png)
+
+## عنصر الاستمارة (`<form>`)
+
+**الاستمارة** ([Form](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms)) تتكون من عناصر إدخال يعبئها المستخدم ليرسلها.
+ويتم بناءً عليها:
+
+1. إنشاء (Create)
+2. تعديل (Update)
+
+وذلك على النحو التالي:
+
+```html
+<form action="/comments">
+    <input type="text" name="name" placeholder="ادخل اسمك">
+    <input type="email" name="email" placeholder="ادخل بريدك الإلكتروني">
+    <textarea name="comment" placeholder="ادخل تعليقك"></textarea>
+    <button type="submit">إرسال</button>
+</form>
+```
+
+فهذه القطعة تظهر بالشكل التالي:
+
+![استمارة](assets/form.png)
+
+حيث إن `<form action="/comments">` يعبر عن الصفحة التي سيتم إرسال البيانات إليها.
+وهو رابط نسبي، أي سيكون بحسب الأصل الذي يتم عرضه منه.
+وعند إرسال الاستمارة يتم إرسال طلب نشر (`POST`) على ذلك الرابط:
+
+```{mermaid}
+sequenceDiagram
+    User->>Browser: submit form
+    Browser->>Server: GET request
+    Server-->>Browser: HTML file
+    Browser-->>User: render on page
+```
+
+وأما الجواب العائد من الخادم، فإن الأصل أن يكون صفحةً يتم الانتقال إليها.
+وغالبًا ما تكون صفحةً مفادُها حالة الطلب:
+
+1. تم بنجاح
+2. فشل
+
+## خلاصة
+
+وبهذا أصبح لدينا أساس تكوين صفحات الإنترنت:
+
+- فعنصر `<a>` لطلب الوسائط الفائقة لعرضها.
+- وعنصر `<form>` لطلب الإنشاء والتعديل.
+- ويحكم ذلك قوانين HTTP التي تنظم نقل ذلك بين المتصفح والخادم.
+
+لكن القصة لا تنتهي هنا ..

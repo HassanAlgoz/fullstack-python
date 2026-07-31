@@ -5,8 +5,6 @@ dir: rtl
 format: html
 ---
 
-# وصل برمجيتك بقاعدة البيانات
-
 هنا السؤال: كيف أشبك **تطبيقي البايثوني** بقاعدة البيانات؟
 
 الجواب: باستعمال حزمة [`psycopg`](https://www.psycopg.org/psycopg3/docs/basic/install.html) (تُنطَق: sy-co-p-g) إذ الحرفان P و G إشارة لبرمجية قاعدة البيانات: Postgres.

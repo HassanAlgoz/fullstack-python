@@ -112,13 +112,17 @@ format: revealjs
 :::
 ::::
 
+---
+
 ### وكيل المستخدم (User Agent)
 
 ![المستخدم ينقر رابطًا؛ المتصفح يطلب ملف HTML من الخادم ويعرضه.](assets/client-server_html.png){fig-align="center"}
 
+---
+
 ### تألف الصفحة من عناصر HTML
 
-![يتم سحب هذه العناصر من الخوادم بحسب العنوان المحددة لكل عنصر.](assets/webdocument.png){fig-align="center"}
+![يتم سحب هذه العناصر من الخوادم بحسب العنوان المحدد لكل عنصر.](assets/webdocument.png){fig-align="center"}
 
 ## لغة التصفيف (CSS)
 

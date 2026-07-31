@@ -1,0 +1,28 @@
+---
+title: "الواجهات البرمجية في المتصفح"
+lang: ar
+dir: rtl
+format: html
+---
+
+الواجهة البرمجية (API) بالنسبة لتطبيقات المتصفح تبسط العمليات المعقدة التي هي في الأصل مكتوبة بلغات قريبة من الحديد مثل: C++ أو Rust لتحقيق كفاءة عالية. ثم نحن نستعملها في جافاسكريبت (JavaScript) بمستوىً عال (مجرَّد من التفاصيل).
+
+وغالبًا ما تجد **مكتبات خارجيَّة** (تحتاج لتحميل عن طريق تضمين `<script src="...">`) لتسهيل عمل هذه الواجهات. فمن ذلك مثلاً:
+
+## الرسم
+
+- مكتبة [draw.js](https://drawjs.github.io/) المستمدة من **واجهة اللوح ([Canvas API](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API))** لسرم أشكال ونصوص وتحريكها بشكل حر على لوح غير مرتبط بشجرة الصفحة.
+- مكتبة [three.js](https://threejs.org/) المبنية في الأصل على واجهة الرسوم **ثلاثية الأبعاد ([WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API))**
+- مكتبة [d3.js](https://d3js.org/) المختصَّة بالرسوم البيانية
+
+## الصوت والفيديو
+
+استعمال **واجهة الوسائط الصوتية والمرئية** ([Video and Audio APIs](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Video_and_audio_APIs)) للتحكُّم بتشغيلها وإيقافها ونحو ذلك.
+
+## أطر العمل في جافاسكريبت
+
+وإذا أردت الترقي في جافاسكريبت فانتقل إلى أطر العمل الأشهر وهي:
+
+1. من [React](https://react.dev/) إلى [Next.js](https://nextjs.org/)
+2. من [Vue](https://vuejs.org/) إلى [Nuxt.js](https://nuxt.com/)
+3. [Angular](https://angular.io/)
