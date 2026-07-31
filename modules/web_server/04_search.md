@@ -2,7 +2,7 @@
 
 إن من أوائل العناصر التي ظهرت في تطبيقات الويب: الاستمارة `<form>` وذلك للبحث.
 
-![](../assets/024_search_engine_ddg.png)
+![](../../assets/024_search_engine_ddg.png)
 
 صورة: محرك البحث دك دك جو (DuckDuckGo) عبارة عن `<form>`
 
@@ -79,7 +79,7 @@ app = Starlette(debug=True, routes=routes)
 
 إذا شغلت هذا المثال كما هو، فستظهر مثل **هذه** النتيجة:
 
-![](../assets/025_search_page.png)
+![](../../assets/025_search_page.png)
 
 لكننا لا نريد لما كتبناه في البحث أن يختفي، ولذلك سنضيف هذا السطر في قالب مدخل الاستعلام في الاستمارة لما في السياق:
 
@@ -103,7 +103,7 @@ value="{{ query }}"
 
 لتظهر النتيجة هكذا:
 
-![](../assets/026_search_page_prefilled.png)
+![](../../assets/026_search_page_prefilled.png)
 
 ## المعالجة: نتائج البحث
 
@@ -358,7 +358,7 @@ paging = paginate(results_count, page, per_page)
 
 النتيجة:
 
-![](../assets/027_search_page_paginated.png)
+![](../../assets/027_search_page_paginated.png)
 
 ## ملحق
 

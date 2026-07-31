@@ -1,13 +1,13 @@
 # عناصر الإدخال
 
 
-![](../assets/007_login.png)
+![](../../assets/007_login.png)
 
 صورة: صفحة تسجيل الدخول.
 
 وهذه الصورة:
 
-![](../assets/008_dashboard.png)
+![](../../assets/008_dashboard.png)
 
 صورة: صفحة إدارة الأعضاء.
 
@@ -79,7 +79,7 @@
 
 جرب أن تنسخ هذا النص وتضع -مثلا- في ملف `demo-form-tag.html` ثم تفتحه بالمتصفح لترى النتيجة:
 
-![](../assets/013_login.png)
+![](../../assets/013_login.png)
 
 ### مثال: محرك البحث قوقل
 
@@ -102,7 +102,7 @@
 ```
 ويظهر دون بهذا الشكل:
 
-![](../assets/web/google_form.png)
+![](../../assets/web/google_form.png)
 
 
 ## ملخص عناصر الإدخال
@@ -113,26 +113,26 @@
 
 ### إدخال النص
 
-![](../assets/014_input_text.png)
+![](../../assets/014_input_text.png)
 
 ### إدخال الأرقام
 
-![](../assets/015_input_number.png)
+![](../../assets/015_input_number.png)
 
 ### إدخال التواريخ
 
-![](../assets/016_input_datetime.png)
+![](../../assets/016_input_datetime.png)
 
 ### إدخال اختيارات
 
-![](../assets/017_input_select.png)
+![](../../assets/017_input_select.png)
 
 ### إدخال ملفات
 
-![](../assets/018_input_file.png)
+![](../../assets/018_input_file.png)
 
 ### إدخال مخفي عن المستخدم
 
-![](../assets/019_input_hidden.png)
+![](../../assets/019_input_hidden.png)
 
 راجع أنواع الإدخال في [صفحة عنصر الإدخال](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input).

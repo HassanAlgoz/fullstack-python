@@ -6,7 +6,7 @@
 
 أما البرنامج الذي يتصل به ويُرسل الأوامر فهو **العميل (client)**.
 
-![عملاء يتصلون بخادم PostgreSQL](../assets/db_clients_overview.png)
+![عملاء يتصلون بخادم PostgreSQL](../../assets/db_clients_overview.png)
 
 وبرمجية [`psql`](https://www.postgresql.org/docs/current/app-psql.html) هي عميل بواجهة سطر الأوامر لخادم [PostgreSQL الرسمي](https://www.postgresql.org/download/) (اضغط الرابط لتعليمات التنزيل والتثبيت).
 
@@ -17,7 +17,7 @@
 
 ويظهر لنا رد الخادم من خلاله أيضًا.
 
-![psql: من الطرفية إلى الخادم](../assets/psql_cli.png)
+![psql: من الطرفية إلى الخادم](../../assets/psql_cli.png)
 
 ### متى نستعمل `psql`؟
 
@@ -31,7 +31,7 @@
 
 قاعدة البيانات عندنا داخل حاوية. لنشغّل العميل `psql` **داخل** تلك الحاوية:
 
-![من الطرفية إلى psql داخل الحاوية](../assets/psql_via_docker.png)
+![من الطرفية إلى psql داخل الحاوية](../../assets/psql_via_docker.png)
 
 ```sh
 docker exec -it $(docker compose ps -q db) sh

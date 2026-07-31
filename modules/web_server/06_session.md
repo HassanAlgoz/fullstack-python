@@ -59,7 +59,7 @@
 
 فتكون هذه نتيجة الصفحة:
 
-![](../assets/028_settings_edit.png)
+![](../../assets/028_settings_edit.png)
 
 لاحظ أننا خصصنا الاستمارة بشيء مختلف وهو `method` وتشير هذه إلى تخصيص نوع الطلب الذي يتم إرساله على نفس المسار. وبذلك نستطيع أن نتعامل معه بحسبه:
 
@@ -183,7 +183,7 @@ def settings_demo(request: Request):
 
 لتظهر النتيجة:
 
-![](../assets/029_settings_demo.png)
+![](../../assets/029_settings_demo.png)
 
 ثم ربط ذلك بالمسارات:
 
@@ -217,6 +217,6 @@ uvicorn main:app --reload
 2. انتقل إلى لوحة التطبيق (Application)
 3. ابحث في الجانب الأيسر عن التخزين (Storage) وستجد من ضمن القائمة Cookies
 
-![](../assets/030_brave_devtools.png)
+![](../../assets/030_brave_devtools.png)
 
 وبهذا يتبيَّن لنا آلية حفظ بيانات تطبيق الويب المختصَّة بجلسة عميل ما.

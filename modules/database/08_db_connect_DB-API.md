@@ -84,7 +84,7 @@ finally:
     conn.close()
 ```
 
-![try / except / else / finally: commit أو rollback ثم close](../assets/transaction_try.png)
+![try / except / else / finally: commit أو rollback ثم close](../../assets/transaction_try.png)
 
 - نجاح المسار → [`commit`](https://www.psycopg.org/psycopg3/docs/api/connections.html#psycopg.Connection.commit) ثم `close`
 - خطأ → [`rollback`](https://www.psycopg.org/psycopg3/docs/api/connections.html#psycopg.Connection.rollback) ثم `close`
@@ -156,7 +156,7 @@ with psycopg.connect(URI) as conn:
 
 فهذه المكتبات أخوات لمكتبنا `psycopg` التي رأينا طريقة استعمالها. وكلها يتم استعمالها على نفس النسق، لاشتراكها في الواجهة (الاتصال، والمؤشر، ..إلخ).
 
-![واجهة DB-API بين تطبيق بايثون وخادم قاعدة البيانات (psycopg)](../assets/psycopg_dbapi.png)
+![واجهة DB-API بين تطبيق بايثون وخادم قاعدة البيانات (psycopg)](../../assets/psycopg_dbapi.png)
 
 
 ### حدود وظائف الواجهة
