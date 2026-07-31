@@ -1,0 +1,12 @@
+@startuml client-server_html
+
+actor User
+participant Browser
+participant Server
+
+User -> Browser : click link
+Browser -> Server : HTTP GET request
+Server --> Browser : HTML file
+Browser --> User : render on page
+
+@enduml
