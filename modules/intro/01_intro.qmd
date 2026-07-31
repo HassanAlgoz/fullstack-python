@@ -132,7 +132,34 @@ format: revealjs
 1. **الجهة الأمامية (Frontend)**: وهي البرمجيات في الجوال أو الحاسب الشخصي؛ أي: ما يراه ويسمعه ويتفاعل معه مباشرة.
 2. **الجهة الخلفية (Backend)**: وهي البرمجيات التي تعمل خلف الكواليس؛ أي: ما يحدث في الخوادم وقواعد البيانات؛ ولا يراها المستخدم مباشرة.
 
-![](assets/fullstack.png){fig-align="center"}
+```plantuml
+'| label: fig-sequence
+
+@startuml fullstack
+title Fullstack
+left to right direction
+
+actor User as "User"
+
+rectangle "Backend" {
+    rectangle Server as "Server" 
+    database DB as "Database"
+    
+    Server --> DB : Reads/Writes
+}
+
+rectangle "Frontend" {
+    rectangle Client as "Client"
+    rectangle UI as "User Interface"
+
+    Client --> Server : HTTP
+    UI --> Client
+}
+
+User --> UI : Interaction
+@enduml
+```
+
 
 ## تقسيم الواجهة والخلفية
 

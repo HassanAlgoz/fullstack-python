@@ -22,6 +22,9 @@ website:
 dir: rtl
 lang: ar
 
+filters:
+  - diagram
+
 format:
   html:
     theme:
