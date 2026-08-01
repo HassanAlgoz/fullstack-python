@@ -1,0 +1,183 @@
+---
+title: "القوالب"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+## قوالب جنجا (Jinja)
+
+[قالب جنجا (Jinja)](https://jinja.palletsprojects.com/en/stable/templates/) ليس سوى ملف نصي. وتستطيع جنجا توليد أي صيغة قائمة على النص (HTML، وXML، وCSV، وLaTeX، وغيرها). ولا يحتاج قالب جنجا إلى امتداد بعينه: `.html` أو `.xml` أو أي امتداد آخر، بل كلها مقبولة.
+
+يعني أننا سنعرف القالب ونصب فيه البيانات فتخرج لنا صفحة HTML.
+
+```d2
+#| label: fig-jinja-flow
+#| fig-cap: "القالب والبيانات يدخلان جنجا، فتخرج صفحة HTML."
+#| fig-align: center
+
+direction: right
+
+Input: المدخلات {
+  style.border-radius: 10
+
+  Template: القالب {
+    style.fill: "#f8bbd0"
+    style.border-radius: 8
+    style.bold: true
+  }
+
+  Data: البيانات {
+    style.fill: "#fff9c4"
+    style.border-radius: 8
+    style.bold: true
+  }
+}
+
+Jinja: جنجا {
+  style.fill: "#90caf9"
+  style.border-radius: 10
+  style.bold: true
+}
+
+Output: المخرجات {
+  style.border-radius: 10
+
+  HTML: صفحة HTML {
+    style.fill: "#c8e6c9"
+    style.border-radius: 8
+    style.bold: true
+  }
+}
+
+Input.Template -> Jinja
+Input.Data -> Jinja
+Jinja -> Output.HTML
+```
+
+## تثبيت المكتبة
+
+```sh
+uv add jinja2
+```
+
+## مثال قالب
+
+فيما يلي قالب مبسَّط يوضح بعض الأساسيات — وفيه استعمال التوليد بالتكرار واستبدال أجزاء النص بقيمة المتغيرات:
+
+```{.html code-line-numbers="8-10,14"}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>My Webpage</title>
+  </head>
+  <body>
+    <ul id="navigation">
+      {% for item in navigation %}
+      <li><a href="{{ item.href }}">{{ item.caption }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <h1>My Webpage</h1>
+    {{ a_variable }}
+  </body>
+</html>
+```
+
+## إنشاء معالج القوالب
+
+سنحفظ هذا القالب في ملف نسميه: `jinja-demo.html` ونضعه داخل مجلد نسميه `templates` مثلاً.
+
+ثم نستورِد جنجا من [وحدة القوالب](https://starlette.dev/templates/):
+
+```python
+from starlette.templating import Jinja2Templates
+```
+
+ثم ننشئ لها كائنًا نسميه `templates`:
+
+```python
+# See: https://starlette.dev/templates/
+templates = Jinja2Templates(directory="templates")
+```
+
+## إجراء المعالجة لإخراج HTML {auto-animate=true}
+
+```python
+def homepage(request):
+    return templates.TemplateResponse(
+    )
+```
+
+الآن سنغيّر نفس مستقبل الطلبات السابق `homepage`. نرجع بـ `templates.TemplateResponse` بدل `HTMLResponse`:
+
+## المعطى الأول: الطلب {auto-animate=true}
+
+```python
+def homepage(request):
+    return templates.TemplateResponse(
+        request,
+    )
+```
+
+أول معطى هو `request`: كائن الطلب الذي يصل إلى **المدبِّر** (Handler).
+
+## المعطى الثاني: اسم القالب {auto-animate=true}
+
+```python
+def homepage(request):
+    return templates.TemplateResponse(
+        request,
+        "jinja-demo.html",
+    )
+```
+
+ثاني معطى اسم ملف القالب: `"jinja-demo.html"`؛ يُبحث عنه داخل المجلد الذي حدّدناه لـ `Jinja2Templates`.
+
+
+## المعطى الثالث: السياق {auto-animate=true}
+
+```python
+def homepage(request):
+    return templates.TemplateResponse(
+        request,
+        "jinja-demo.html",
+        context={
+            "a_variable": "a value",
+            "navigation": [
+                {"href": "/", "caption": "Home"},
+                {"href": "/about", "caption": "About"},
+                {"href": "/contact", "caption": "Contact"},
+            ],
+        },
+    )
+```
+
+ثالث معطى `context`: قاموس نمرّر فيه القيَم بأسماء تُستعمل داخل القالب — مثل `a_variable` و`navigation` التي رأيناها في المثال.
+
+## التشغيل
+
+نربط الدالة بالمسار وننشئ كائن الخادم:
+
+```python
+routes = [
+    Route("/", endpoint=homepage),
+]
+
+app = Starlette(debug=True, routes=routes)
+```
+
+ثم نشغّل الوسيط `uvicorn` ندلّه على الملف:
+
+```sh
+uvicorn path.to.file.main:app --reload
+```
+
+ثم نفتح المتصفِّح على [localhost:8000](http://localhost:8000) لنرى الصفحة الناتجة عن القالب بعد صبّ البيانات فيه.
+
+## تمرين
+
+::: {.incremental}
+- جرب: تدرب على إنشاء قوالب، ثم تعريف دوال تشبه `homepage` التي هنا، وذلك لكل من صفحتي: `/about` و `/contact` على نحو ما في المثال السابق.
+- راجع [صفحة توثيق **مصمِّم** القوالب](https://jinja.palletsprojects.com/en/stable/templates/) لمعرفة كيفية كتابة القوالب.
+:::

@@ -24,12 +24,13 @@ dir: rtl
 ## خادم الويب
 
 1. [خادم الويب](modules/web_server/01_web_server.qmd)
-2. [عناصر الإدخال](modules/web_server/02_html_inputs.qmd)
-3. [صياغة قوالب الصفحات](modules/web_server/03_templates.qmd)
-4. [البحث](modules/web_server/04_search.qmd)
-5. [وقفة مع ضبط صحة المنطق](modules/web_server/05_test_and_refactor.qmd)
-6. [الجلسة (Cookies and Sessions)](modules/web_server/06_session.qmd)
-7. [اللاتزامن (Async I/O)](modules/web_server/07_async.qmd)
+2. [القوالب](modules/web_server/02_templates.qmd)
+3. [عناصر الإدخال](modules/web_server/03_html_inputs.qmd)
+4. [قوالب الإدخال](modules/web_server/04_jinja_inputs.qmd)
+5. [البحث](modules/web_server/05_search.qmd)
+6. [وقفة مع ضبط صحة المنطق](modules/web_server/06_test_and_refactor.qmd)
+7. [الجلسة (Cookies and Sessions)](modules/web_server/07_session.qmd)
+8. [اللاتزامن (Async I/O)](modules/web_server/08_async.qmd)
 
 ## مخطط البيانات ولغة الاستعلام SQL
 
