@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Search</title>
+  </head>
+  <body>
+    <h1>Search Page</h1>
+    {% include "search-form-v2.html" %}
+    <hr />
+    {% if query %}
+    <h2>
+      Found {{results_count}} for "{{ query }}"
+      out of {{total_count}}
+    </h2>
+    {% else %}
+    <h2>Showing all {{total_count}} results</h2>
+    {% endif %}
+
+    <ol>
+      {% for result in results %}
+      <li>{{ result }}</li>
+      {% endfor %}
+    </ol>
+
+    <p>Page {{page}} of {{total_pages}}</p>
+    <p>
+      {% if has_previous %}
+      <a href="?q={{query}}&page={{previous_page}}&per_page={{per_page}}">Previous</a>
+      {% else %}
+      <span>Previous</span>
+      {% endif %}
+      |
+      {% if has_next %}
+      <a href="?q={{query}}&page={{next_page}}&per_page={{per_page}}">Next</a>
+      {% else %}
+      <span>Next</span>
+      {% endif %}
+    </p>
+  </body>
+</html>

@@ -2,31 +2,39 @@
 title: "البحث"
 lang: ar
 dir: rtl
-format: html
+format: revealjs
 ---
+
+## مقدمة
 
 إن من أوائل العناصر التي ظهرت في تطبيقات الويب: الاستمارة `<form>` وذلك للبحث.
 
-![](assets/024_search_engine_ddg.png)
+![](assets/024_search_engine_ddg.png){fig-align="center" height="256"}
 
 صورة: محرك البحث دك دك جو (DuckDuckGo) عبارة عن `<form>`
+
+## المثال
+
+نشرح مثال البحث: [`examples/search/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/search)
 
 ## القوالب
 
 كما تعودنا سنضع القوالب في مجلد `templates`.
 
-سنكتب ملف `search-form.html` ونضع فيه الاستمارة `<form>`، وفيها مدخل `<input>` واحد وهو كلمات البحث. ونعطيه الاسم `q` رمزًا لكلمة Query وتعني الاستعلام. ثم لدينا الزر `<button>` لإرسال هذه الاستمارة:
+## استمارة البحث
 
-```html
+```{.html filename="search-form.html"}
 <form action="/search">
   <input type="text" name="q" placeholder="Ask anything..." />
   <button type="submit">Search</button>
 </form>
 ```
 
-سنقوم بتضمين هذا النص باستعمال `include` في القالب الأساسي للصفحة `search-page.html` على النحو التالي:
+ملف `search-form.html`: مدخل واحد باسم `q` رمزًا لـ Query (الاستعلام)، وزر لإرسال الاستمارة.
 
-```html
+## تضمين الاستمارة {auto-animate=true}
+
+```{.html code-line-numbers="1-7" filename="search-page.html"}
 <!DOCTYPE html>
 <html>
   <head>
@@ -34,67 +42,149 @@ format: html
   </head>
   <body>
     <h1>Search Page</h1>
-    {% include "search-form.html" %} {% if query %}
+  </body>
+</html>
+```
+
+هيكل الصفحة `search-page.html` قبل تضمين الاستمارة.
+
+## تضمين الاستمارة {auto-animate=true}
+
+```{.html code-line-numbers="8" filename="search-page.html"}
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Search</title>
+  </head>
+  <body>
+    <h1>Search Page</h1>
+    {% include "search-form.html" %}
+  </body>
+</html>
+```
+
+نضمّن الاستمارة بـ `include`.
+
+## تضمين الاستمارة {auto-animate=true}
+
+```{.html code-line-numbers="3-6" filename="search-page.html"}
+  <body>
+    <h1>Search Page</h1>
+    {% include "search-form.html" %}
+    {% if query %}
     <p>You searched for: "{{ query }}"</p>
     {% endif %}
   </body>
 </html>
 ```
 
-لاحظ أننا سنعرض قيمة المتغير `query` في فقرة، إن كان موجودًا.
+نعرض قيمة المتغير `query` في فقرة، إن كان موجودًا.
 
-## قراءة محددات الاستعلام وعرضها
+## الاستيرادات
 
-نستطيع من كائن `request` أن نقرأ منه **محددات الاستعلام** (Query Parameters) التي تكون مُلحقةً بالمسار في الرابط:
+```{.python filename="main.py"}
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.routing import Route
+from starlette.templating import Jinja2Templates
+```
+
+ما نحتاجه من Starlette: التطبيق، الطلب، المسارات، ومعالج القوالب.
+
+## معالج القوالب
+
+```{.python filename="main.py"}
+templates = Jinja2Templates(directory="templates")
+```
+
+كائن `templates` يشير إلى مجلد القوالب.
+
+## قراءة الاستعلام {auto-animate=true}
+
+```{.python code-line-numbers="2" filename="main.py"}
+def search_page(request: Request):
+    query = request.query_params.get("q", "")
+```
+
+نستطيع من كائن `request` أن نقرأ منه **محدّدات الاستعلام** (Query Parameters) التي تكون مُلحقةً بالمسار في الرابط:
 
 ```
 localhost:8000/search?query=sky
 ```
 
-وذلك عن طريق `request.query_params.get` كما ترى في المثال التالي.
+وذلك عن طريق `request.query_params.get`.
 
-ثم نأتي في دالة توليد ناتج القالب (`TemplateResponse`) ونمرر لها **السياق** (`context`) الذي يجمع أسماء المتغيرات المتاحة في القالب ليضعها في مكانها المناسب أو يستعملها في الشرط وغيره:
+نقرأ المحدّد `q` من الطلب؛ والقيمة الافتراضية نص فارغ إن لم يُرسل.
 
-```python
-from starlette.applications import Starlette
-from starlette.requests import Request
-from starlette.routing import Route
-from starlette.templating import Jinja2Templates
+## اسم القالب {auto-animate=true}
 
-
-templates = Jinja2Templates(directory="templates")
-
-
+```{.python code-line-numbers="2,4" filename="main.py"}
 def search_page(request: Request):
     query = request.query_params.get("q", "")
-    return templates.TemplateResponse("search-page.html",
-	    context={
+    return templates.TemplateResponse(
+        "search-page.html",
+    )
+```
+
+معطى اسم ملف القالب: `"search-page.html"`؛ يُبحث عنه داخل مجلد `templates`.
+
+## تمرير السياق {auto-animate=true}
+
+```{.python code-line-numbers="2,5-7" filename="main.py"}
+def search_page(request: Request):
+    query = request.query_params.get("q", "")
+    return templates.TemplateResponse(
+        "search-page.html",
+        context={
             "request": request,
             "query": query,
-		}
-	)
+        },
+    )
+```
 
+في `TemplateResponse` نمرّر **السياق** (`context`): أسماء المتغيرات المتاحة في القالب — هنا `request` و`query`.
+
+## ربط المسار {auto-animate=true}
+
+```{.python code-line-numbers="5-8" filename="main.py"}
+            "query": query,
+        },
+    )
 
 routes = [
     Route("/search", search_page),
 ]
-
 app = Starlette(debug=True, routes=routes)
 ```
 
+نربط المدبّر `search_page` بالمسار `/search`، ثم ننشئ كائن `Starlette`.
+
+## النتيجة
+
 إذا شغلت هذا المثال كما هو، فستظهر مثل **هذه** النتيجة:
 
-![](assets/025_search_page.png)
+![](assets/025_search_page.png){fig-align="center" height="256"}
 
-لكننا لا نريد لما كتبناه في البحث أن يختفي، ولذلك سنضيف هذا السطر في قالب مدخل الاستعلام في الاستمارة لما في السياق:
+لكننا لا نريد لما كتبناه في البحث أن يختفي.
 
-```html
-value="{{ query }}"
+## تعبئة المدخل {auto-animate=true}
+
+```{.html code-line-numbers="1-5" filename="search-form.html"}
+<form action="/search">
+  <input
+    type="text"
+    name="q"
+    placeholder="Ask anything..."
+  />
+  <button type="submit">Search</button>
+</form>
 ```
 
-نضعه هكذا (لاحظ السطر الأخير من `<input>`):
+الاستمارة كما كانت — دون قيمة معبَّأة.
 
-```html
+## تعبئة المدخل {auto-animate=true}
+
+```{.html code-line-numbers="6" filename="search-form.html"}
 <form action="/search">
   <input
     type="text"
@@ -106,34 +196,74 @@ value="{{ query }}"
 </form>
 ```
 
+نضيف `value="{{ query }}"` ليعيد المدخل ما كتبه المستخدم بعد الإرسال.
+
+## تعبئة المدخل
+
 لتظهر النتيجة هكذا:
 
-![](assets/026_search_page_prefilled.png)
+![](assets/026_search_page_prefilled.png){fig-align="center" height="256"}
 
 ## المعالجة: نتائج البحث
 
 لدينا فيما يلي:
 
-- **بيانات** (Data): بعض المستندات `documents` وهي مجرَّد قائمة فيها نصوص
+- **بيانات** (Data): مستندات `zen_of_python` — قائمة نصوص نبحث فيها
 - **معالجة** (Processing): خوارزمية البحث `search_algorithm`؛ وليس يهمنا طريقة عملها الآن؛ لكن الذي يهم أنها تأخذ الكلمة، والقائمة المراد البحث فيها، وتنتج لنا قائمة مرشَّحة.
 
-```python
-documents = [
-    "The grass is green",
-    "The sky is blue and the grass is green",
-    "The ocean is blue",
-]
+## بيانات Zen
 
-def search_algorithm(query: str, documents: list[str]) -> list[str]:
-    return [doc for doc in documents if query.lower() in doc.lower()]
+```{.python filename="main.py"}
+zen_of_python = [
+    "Beautiful is better than ugly.",
+    "Explicit is better than implicit.",
+    "Simple is better than complex.",
+    "Complex is better than complicated.",
+    "Flat is better than nested.",
+    "Sparse is better than dense.",
+    "Readability counts.",
+    # ...
+]
 ```
 
-ثم نربط هذه البيانات وهذه المعالجة عند طلب المستخدم، على النحو التالي:
+حكم بايثون (Zen of Python) من [PEP 20](https://peps.python.org/pep-0020/).
 
-```python
+## خوارزمية البحث
+
+```{.python filename="main.py"}
+def search_algorithm(query: str, documents: list[str]) -> list[str]:
+    return [
+        doc
+        for doc in documents
+        if query.lower() in doc.lower()
+    ]
+```
+
+تُرجع المستندات التي تحتوي كلمة البحث.
+
+## ربط النتائج بالطلب {auto-animate=true}
+
+```{.python code-line-numbers="2" filename="main.py"}
 def search_page(request: Request):
     query = request.query_params.get("q", "")
-    results = search_algorithm(query, documents)
+```
+
+نبدأ من قراءة الاستعلام كما سبق.
+
+## ربط النتائج بالطلب {auto-animate=true}
+
+```{.python code-line-numbers="2-3" filename="main.py"}
+def search_page(request: Request):
+    query = request.query_params.get("q", "")
+    results = search_algorithm(query, zen_of_python)
+```
+
+نستدعي الخوارزمية بكلمة البحث وقائمة المستندات.
+
+## ربط النتائج بالطلب {auto-animate=true}
+
+```{.python code-line-numbers="1,6-8" filename="main.py"}
+    results = search_algorithm(query, zen_of_python)
     return templates.TemplateResponse(
         "search-page.html",
         context={
@@ -145,71 +275,119 @@ def search_page(request: Request):
     )
 ```
 
-ثم نعدل قالب `search-page.html` لنضيف النتائج `results` وعددها:
+نمرّر في السياق النتائج وعددها مع الاستعلام والطلب.
 
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Search</title>
-  </head>
-  <body>
-    <h1>Search Page</h1>
-    {% include "search-form.html" %}
-    <hr />
-    {% if query %}
-    <h2>Found {{results_count}} results for: "{{ query }}"</h2>
-    <ul>
-      {% for result in results %}
-      <li>{{ result }}</li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-  </body>
-</html>
+## قالب النتائج {auto-animate=true}
+
+```{.html code-line-numbers="4-6" filename="search-page.html"}
+<body>
+  <h1>Search Page</h1>
+  {% include "search-form.html" %}
+  <hr />
+  {% if query %}
+  {% endif %}
+</body>
 ```
+
+بعد الاستمارة: فاصل، ثم شرط بوجود الاستعلام.
+
+## قالب النتائج {auto-animate=true}
+
+```{.html code-line-numbers="6" filename="search-page.html"}
+<body>
+  <h1>Search Page</h1>
+  {% include "search-form.html" %}
+  <hr />
+  {% if query %}
+  <h2>Found {{results_count}} results for: "{{ query }}"</h2>
+  {% endif %}
+</body>
+```
+
+عنوان يعرض عدد النتائج وكلمة البحث.
+
+## قالب النتائج {auto-animate=true}
+
+```{.html code-line-numbers="5-9" filename="search-page.html"}
+  {% include "search-form.html" %}
+  <hr />
+  {% if query %}
+  <h2>Found {{results_count}} results for: "{{ query }}"</h2>
+  <ul>
+    {% for result in results %}
+    <li>{{ result }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+```
+
+حلقة `for` تعرض كل نتيجة في قائمة.
+
+## نتائج البحث
+
+شغل البرنامج واذهب إلى الصفحة [localhost:8000/search](http://localhost:8000/search) ثم جرب البحث وستظهر لك النتائج بهذا الشكل:
+
+![](assets/search_results.png){fig-align="center" height="256"}
 
 ## التصفح
 
-سنكثر عدد المستندات لنستعرض آليةً كثيرًا ما نحتاج إليها عند عرض عدد كثير من البيانات. وهي آلية تقسيم النتائج إلى صفحات مرقَّمة؛ وهي معروفة باسم **التصفح** (Pagination).
+القائمة طويلة؛ ولذلك نستعرض آلية تقسيم النتائج إلى صفحات مرقَّمة؛ وهي معروفة باسم **التصفح (Pagination)**.
 
-البيانات:
+![](assets/pagination.png){fig-align="center" height="256"}
 
-```python
-# Source: https://peps.python.org/pep-0020/
-zen_of_python = [
-    "Beautiful is better than ugly.",
-    "Explicit is better than implicit.",
-    "Simple is better than complex.",
-    "Complex is better than complicated.",
-    "Flat is better than nested.",
-    "Sparse is better than dense.",
-    "Readability counts.",
-    "Special cases aren't special enough to break the rules.",
-    "Although practicality beats purity.",
-    "Errors should never pass silently.",
-    "Unless explicitly silenced.",
-    "In the face of ambiguity, refuse the temptation to guess.",
-    "There should be one-- and preferably only one --obvious way to do it.",
-    "Although that way may not be obvious at first unless you're Dutch.",
-    "Now is better than never.",
-    "Although never is often better than *right* now.",
-    "If the implementation is hard to explain, it's a bad idea.",
-    "If the implementation is easy to explain, it may be a good idea.",
-    "Namespaces are one honking great idea -- let's do more of those!",
-]
+## دالة التصفح {auto-animate=true}
+
+```{.python code-line-numbers="1-2" filename="main.py"}
+def paginate(total: int, page: int, per_page: int):
+    total_pages = math.ceil(total / per_page)
 ```
 
-الخوارزمية التي تقسِّم النتائج بحسب عددها إلى صفحات بحسب كم نريد أن يظهر في كل صفحة:
+نحسب عدد الصفحات الكلّي بالقسمة والجبر لأعلى (`ceil`).
 
-```python
+## دالة التصفح {auto-animate=true}
+
+```{.python code-line-numbers="3-4" filename="main.py"}
+def paginate(total: int, page: int, per_page: int):
+    total_pages = math.ceil(total / per_page)
+    has_next = page < total_pages
+    has_previous = page > 1
+```
+
+هل توجد صفحة تالية أو سابقة؟
+
+## دالة التصفح {auto-animate=true}
+
+```{.python code-line-numbers="3-6" filename="main.py"}
 def paginate(total: int, page: int, per_page: int):
     total_pages = math.ceil(total / per_page)
     has_next = page < total_pages
     has_previous = page > 1
     next_page = page + 1 if has_next else None
     previous_page = page - 1 if has_previous else None
+```
 
+أرقام الصفحة التالية والسابقة — أو `None` إن لم توجد.
+
+## دالة التصفح {auto-animate=true}
+
+```{.python code-line-numbers="3-10" filename="main.py"}
+    has_next = page < total_pages
+    has_previous = page > 1
+    next_page = page + 1 if has_next else None
+    previous_page = page - 1 if has_previous else None
+
+    return {
+        "page": page,
+        "per_page": per_page,
+        "total_count": total,
+        "total_pages": total_pages,
+```
+
+نبدأ قاموس المعلومات للقالب: الصفحة الحالية والعدد الكلّي.
+
+## دالة التصفح {auto-animate=true}
+
+```{.python code-line-numbers="1-10" filename="main.py"}
     return {
         "page": page,
         "per_page": per_page,
@@ -222,9 +400,27 @@ def paginate(total: int, page: int, per_page: int):
     }
 ```
 
-سنضيف مدخلاً جديدًا يحدد عدد النتائج في كل صفحة، نسميه (`per_page`):
+بقية المفاتيح: أعلام التنقّل وأرقام الصفحات المجاورة.
 
-```html
+## تحديد العنوان بشكل آلي {auto-animate=true}
+
+```{.html code-line-numbers="1" filename="search-form-v2.html"}
+<form action="{{ request.url.path }}">
+  <input
+    type="search"
+    name="q"
+    placeholder="Ask anything..."
+    value="{{ query }}"
+  />
+  <button type="submit">Search</button>
+</form>
+```
+
+إن الخاصية `action` في العنصر `form` تحدد العنوان. ويمكن أن نأخذه من: `{{ request.url.path }}` مباشرة. أي المسار الذي نحن فيه.
+
+## عدد النتائج لكل صفحة {auto-animate=true}
+
+```{.html code-line-numbers="2" filename="search-form-v2.html"}
 <form action="{{ request.url.path }}">
   <input type="number" name="per_page" value="{{ per_page }}" />
   <input
@@ -237,232 +433,164 @@ def paginate(total: int, page: int, per_page: int):
 </form>
 ```
 
-سنغير معالجة طلب البحث بحيث تقرأ ثلاث معطيات: 1. الاستعلام (`q`) لم يتغير 2. الصفحة المختارة حاليًّا (`page`) ونفترض أنها الأولى عند عدم التعيين 3. النتائج لكل صفحة (`per_page`) وستكون 5 عند عدم التعيين
+مدخل عددي جديد `per_page`: يحدّد كم نتيجة تظهر في كل صفحة.
 
-```python
+## قراءة المعطيات {auto-animate=true}
+
+```{.python code-line-numbers="2-4" filename="main.py"}
 def search_page_paginated(request: Request):
-    # Parse input: read and convert query parameters to proper types
     query = request.query_params.get("q", "")
     page = int(request.query_params.get("page", 1))
     per_page = int(request.query_params.get("per_page", 5))
 ```
 
-ثم نكمل تفاصيل الدالة:
+ثلاث معطيات:
 
-```python
-def search_page_paginated(request: Request):
-    # Parse input: read and convert query parameters to proper types
+1. الاستعلام `q`
+2. ورقم الصفحة `page` (افتراضيًا الأولى)
+3. وعدد النتائج لكل صفحة `per_page` (افتراضيًا 5)
+
+يتم تحويل الأعداد باستعمال `int`.
+
+## تصفية النتائج {auto-animate=true}
+
+```{.python code-line-numbers="1,5-9" filename="main.py"}
     query = request.query_params.get("q", "")
     page = int(request.query_params.get("page", 1))
     per_page = int(request.query_params.get("per_page", 5))
 
-    # ============== NEW ==============
-    # Filter results based on query
+    if query:
+      results = search_algorithm(query, zen_of_python)
+    else:
+      results = zen_of_python
+    results_count = len(results)
+```
+
+إن وُجد استعلام نُصفّي؛ وإلا نعرض القائمة كاملة، ثم نحسب العدد.
+
+## شريحة الصفحة {auto-animate=true}
+
+```{.python code-line-numbers="1-2,6-8" filename="main.py"}
+    page = int(request.query_params.get("page", 1))
+    per_page = int(request.query_params.get("per_page", 5))
+
     results = search_algorithm(query, zen_of_python) if query else zen_of_python
     results_count = len(results)
+    idx_start = (page - 1) * per_page
+    idx_end = idx_start + per_page
+    results_sliced = results[idx_start:idx_end]
+```
 
-    # Slice results to only include the current page
+- نحسب موضع ابتداء وانتهاء الشريحة من القائمة حسب الصفحة و`per_page`.
+- ثم نختار تلك النتائج
+
+## معلومات التصفح {auto-animate=true}
+
+```{.python code-line-numbers="1-4,6" filename="main.py"}
+    results_count = len(results)
     idx_start = (page - 1) * per_page
     idx_end = idx_start + per_page
     results_sliced = results[idx_start:idx_end]
 
-    # Calculate paging information
     paging = paginate(results_count, page, per_page)
+```
 
+نستدعي `paginate` على العدد الكلّي والصفحة الحالية و`per_page`؛ الناتج قاموس معلومات التصفح.
+
+## إرجاع القالب {auto-animate=true}
+
+```{.python code-line-numbers="1-10" filename="main.py"}
+    paging = paginate(results_count, page, per_page)
     return templates.TemplateResponse(
         "search-page-paginated.html",
         context={
-            "request": request,
             "query": query,
             "results": results_sliced,
             "results_count": results_count,
-            **paging, # Unpack the dictionary into keyword arguments
+            **paging,
         },
     )
 ```
 
-فأما القطعة الأولى: فهي تصفية للنتائج عند وجود الاستعلام، وإلا فإننا نعرض جميعها:
+نمرّر الشريحة المقطوعة، والعدد، ونفرد قاموس `paging` بـ `**` ليصبح مفاتيح السياق جزءًا من القاموس مباشرة (مع `request` كما سبق).
 
-```python
-results = search_algorithm(query, zen_of_python) if query else zen_of_python
-results_count = len(results)
+## قالب التصفح {auto-animate=true}
+
+```{.html code-line-numbers="3-10" filename="search-page-paginated.html"}
+  {% include "search-form-v2.html" %}
+  <hr />
+  {% if query %}
+  <h2>
+    Found {{results_count}} for "{{ query }}"
+    out of {{total_count}}
+  </h2>
+  {% else %}
+  <h2>Showing all {{total_count}} results</h2>
+  {% endif %}
 ```
 
-وأما القطعة الثانية: فهي حساب موضع ابتداء وانتهاء الشريحة التي تؤخذ من القائمة بعد البحث:
+عند وجود استعلام نعرض العدد المطابق؛ وإلا نعلن عرض الكل. لاحظ `total_count` من قاموس التصفح.
 
-```python
-# Slice results to only include the current page
-idx_start = (page - 1) * per_page
-idx_end = idx_start + per_page
-results_sliced = results[idx_start:idx_end]
+## قالب التصفح {auto-animate=true}
+
+```{.html code-line-numbers="5-9" filename="search-page-paginated.html"}
+  {% else %}
+  <h2>Showing all {{total_count}} results</h2>
+  {% endif %}
+
+  <ol>
+    {% for result in results %}
+    <li>{{ result }}</li>
+    {% endfor %}
+  </ol>
 ```
 
-وأما الثالثة: فمجرد استدعاء خوارزمية التقسيم والترقيم التي سبق تعريفها، ونتيجتها قاموس (`dict`):
+قائمة مرقَّمة `<ol>` بدل `<ul>` لترقيم النتائج نفسها.
 
-```python
-# Calculate paging information
-paging = paginate(results_count, page, per_page)
+## قالب التصفح {auto-animate=true}
+
+```{.html code-line-numbers="7" filename="search-page-paginated.html"}
+  <ol>
+    {% for result in results %}
+    <li>{{ result }}</li>
+    {% endfor %}
+  </ol>
+
+  <p>Page {{page}} of {{total_pages}}</p>
 ```
 
-تقوم عملية النجمتين (`**`) بفرد القاموس؛ أي يصبح جزءًا من القاموس الذي وضع فيه:
+مؤشر الصفحة الحالية من أصل العدد الكلّي للصفحات.
 
-```python
-**paging, # Unpack the dictionary into keyword arguments
-```
+## قالب التصفح {auto-animate=true}
 
-ثم نعدل صفحة البحث التي سنسميها `search-page-paginated.html` لتتضمن:
-
-1. عند فقد كلمة البحث، يتم عرض جميع النتائج
-2. استعمال `<ol>` بدلاً من `<ul>` لترقيم قائمة النتائج نفسها
-3. استعمال روابط `<a>` للانتقال للصفحة التالية أو السابقة (لاحظ أننا نستعمل `<span>` بدل الرابط حين نريد أن يظهر النص غير قابل للضغط)
-
-```html
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Search</title>
-  </head>
-  <body>
-    <h1>Search Page (Paginated)</h1>
-    {% include "search-form-v2.html" %}
-    <hr />
-
-    {% if query %}
-    <h2>
-      Found {{results_count}} results for: "{{ query }}" out of {{total_count}}
-      documents
-    </h2>
+```{.html code-line-numbers="3-9" filename="search-page-paginated.html"}
+  <p>Page {{page}} of {{total_pages}}</p>
+  <p>
+    {% if has_previous %}
+    <a href="?q={{query}}&page={{previous_page}}&per_page={{per_page}}">
+      Previous
+    </a>
     {% else %}
-    <h2>Showing all {{total_count}} results</h2>
+    <span>Previous</span>
     {% endif %}
-
-    <ol>
-      {% for result in results %}
-      <li>{{ result }}</li>
-      {% endfor %}
-    </ol>
-
-    <p>Page {{page}} of {{total_pages}}</p>
-
-    <p>
-      {% if has_previous %}
-      <a href="?q={{query}}&page={{previous_page}}&per_page={{per_page}}"
-        >Previous</a
-      >
-      {% else %}
-      <span>Previous</span>
-      {% endif %} | {% if has_next %}
-      <a href="?q={{query}}&page={{next_page}}&per_page={{per_page}}">Next</a>
-      {% else %}
-      <span>Next</span>
-      {% endif %}
-    </p>
-  </body>
-</html>
 ```
 
-النتيجة:
+رابط الصفحة السابقة إن وُجدت؛ وإلا `<span>` غير قابل للنقر.
 
-![](assets/027_search_page_paginated.png)
+## قالب التصفح {auto-animate=true}
 
-## ملحق
-
-أما نص HTML فقد تم وضعهما في الأمثلة أعلاه كاملين؛ وهما ملفان فقط:
-
-1. استمارة البحث (النسخة الثانية): `search-form-v2.html`
-2. صفحة البحث (المقسمة والمرقمة): `search-page-paginated.html`
-
-وأما نص بايثون فهذا هو كاملاً:
-
-```python
-import math
-
-from starlette.applications import Starlette
-from starlette.requests import Request
-from starlette.routing import Mount, Route
-from starlette.staticfiles import StaticFiles
-from starlette.templating import Jinja2Templates
-
-
-templates = Jinja2Templates(directory="templates")
-
-# Source: https://peps.python.org/pep-0020/
-zen_of_python = [
-    "Beautiful is better than ugly.",
-    "Explicit is better than implicit.",
-    "Simple is better than complex.",
-    "Complex is better than complicated.",
-    "Flat is better than nested.",
-    "Sparse is better than dense.",
-    "Readability counts.",
-    "Special cases aren't special enough to break the rules.",
-    "Although practicality beats purity.",
-    "Errors should never pass silently.",
-    "Unless explicitly silenced.",
-    "In the face of ambiguity, refuse the temptation to guess.",
-    "There should be one-- and preferably only one --obvious way to do it.",
-    "Although that way may not be obvious at first unless you're Dutch.",
-    "Now is better than never.",
-    "Although never is often better than *right* now.",
-    "If the implementation is hard to explain, it's a bad idea.",
-    "If the implementation is easy to explain, it may be a good idea.",
-    "Namespaces are one honking great idea -- let's do more of those!",
-]
-
-def search_algorithm(query: str, documents: list[str]) -> list[str]:
-    return [doc for doc in documents if query.lower() in doc.lower()]
-
-
-def paginate(total: int, page: int, per_page: int):
-    total_pages = math.ceil(total / per_page)
-    has_next = page < total_pages
-    has_previous = page > 1
-    next_page = page + 1 if has_next else None
-    previous_page = page - 1 if has_previous else None
-
-    return {
-        "page": page,
-        "per_page": per_page,
-        "total_count": total,
-        "total_pages": total_pages,
-        "has_next": has_next,
-        "has_previous": has_previous,
-        "next_page": next_page,
-        "previous_page": previous_page,
-    }
-
-
-def search_page_paginated(request: Request):
-    # Parse input: read and convert query parameters to proper types
-    query = request.query_params.get("q", "")
-    page = int(request.query_params.get("page", 1))
-    per_page = int(request.query_params.get("per_page", 5))
-
-    # Filter results based on query
-    results = search_algorithm(query, zen_of_python) if query else zen_of_python
-    results_count = len(results)
-
-    # Slice results to only include the current page
-    idx_start = (page - 1) * per_page
-    idx_end = idx_start + per_page
-    results_sliced = results[idx_start:idx_end]
-
-    # Calculate paging information
-    paging = paginate(results_count, page, per_page)
-
-    return templates.TemplateResponse(
-        "search-page-paginated.html",
-        context={
-            "request": request,
-            "query": query,
-            "results": results_sliced,
-            "results_count": results_count,
-            **paging, # Unpack the dictionary into keyword arguments
-        },
-    )
-
-routes = [
-    Route("/search/paginated", search_page_paginated),
-]
-app = Starlette(debug=True, routes=routes)
+```{.html code-line-numbers="3-7" filename="search-page-paginated.html"}
+    {% endif %}
+    |
+    {% if has_next %}
+    <a href="?q={{query}}&page={{next_page}}&per_page={{per_page}}">Next</a>
+    {% else %}
+    <span>Next</span>
+    {% endif %}
+  </p>
 ```
+وبالمثل لـ Next: رابط عند وجود صفحة تالية، و`<span>` حين لا يمكن الانتقال.
+
+## النتيجة
+
+![](assets/027_search_page_paginated.png){fig-align="center" height="500"}
