@@ -37,8 +37,9 @@ format:
     toc: true
   revealjs:
     theme:
-      - default
+      - simple
       - custom.scss
+    syntax-highlighting: atom-one
     rtl: true
     width: 1600
     height: 900
