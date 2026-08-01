@@ -1,0 +1,10 @@
+<form action="{{ request.url.path }}">
+  <input type="number" name="per_page" value="{{ per_page }}" />
+  <input
+    type="search"
+    name="q"
+    placeholder="Ask anything..."
+    value="{{ query }}"
+  />
+  <button type="submit">Search</button>
+</form>

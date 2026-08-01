@@ -1,0 +1,91 @@
+---
+title: "التوثيق"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+## اختبار صحة الإجراءات
+
+ماذا نختبر؟
+
+1. المعقَّد تصعب صياغته صحيحًا؛ لذا وجب اختباره.
+2. والمكرر — لا لصعوبته في نفسه — بل لانتشار أثره في إجراءات أخرى.
+3. وقد نختبر المركَّب إن غطّى حالات يصعب تغطيتها مجزَّأة.
+
+## الطريقة الأولى: اختبار التوثيق
+
+نخرج دالة التصفح إلى ملف `utils.py` — اختصارًا لـ utilities بمعنى **المرافق** — ثم نستوردها.
+
+## الاستيراد
+
+```{.python filename="main.py"}
+from utils import paginate
+```
+
+استيراد `paginate` من ملف المرافق.
+
+## التوثيق
+
+```{.python filename="utils.py"}
+def paginate(total: int, page: int, per_page: int):
+    """
+    Returns a dictionary of pagination info.
+
+    Args:
+        total (int): Total number of items.
+        page (int): Current page (1-based).
+        per_page (int): Items per page.
+
+    Returns:
+        dict: {page, per_page, total_count, total_pages, has_next, has_previous, next_page, previous_page}
+    """
+```
+
+- النص في رأس الدالة هو **التوثيق (Documentation)**؛ يشرح للمستفيد ما يهمه.
+- نضيف `Args` لوصف المدخلات؛ ما وراء مجرد ذكر النوع
+- و`Returns` لوصف المخرجات؛ ما وراء مجرد ذكر النوع
+
+## التوثيق الحيّ
+
+```{.python filename="utils.py"}
+    Examples:
+        >>> paginate(23, 1, 5)
+        {'page': 1, 'per_page': 5, 'total_count': 23, 'total_pages': 5, 'has_next': True, 'has_previous': False, 'next_page': 2, 'previous_page': None}
+
+        >>> paginate(4, 1, 10)
+        {'page': 1, 'per_page': 10, 'total_count': 4, 'total_pages': 1, 'has_next': False, 'has_previous': False, 'next_page': None, 'previous_page': None}
+
+        >>> paginate(0, 1, 10)
+        {'page': 1, 'per_page': 10, 'total_count': 0, 'total_pages': 0, 'has_next': False, 'has_previous': False, 'next_page': None, 'previous_page': None}
+```
+
+يخصص عادة قسم للأمثلة الحيَّة، وتكون كذلك بأمرين:
+
+- نكتب الاستدعاء بعد `>>>`
+- نكتب النتيجة المتوقعة تحته مباشرة
+
+## تشغيل اختبار التوثيق {auto-animate=true}
+
+```{.python code-line-numbers="1-3" filename="utils.py"}
+if __name__ == "__main__":
+    import doctest
+    doctest.testmod()
+```
+
+بايثون تضع في `__name__` اسم الوحدة عند الاستيراد، و`"__main__"` عند تشغيل الملف مباشرة:
+
+- الشرط `if __name__ == "__main__"` يضمن أن الاختبارات لا تُشغَّل عند `from utils import paginate` من `main.py`.
+- داخل الشرط نستورد [`doctest`](https://docs.python.org/3/library/doctest.html) ونستدعي `testmod()`: تقرأ أمثلة `>>>`، تنفّذها، وتقارن النتيجة بما كتبناه تحتها.
+
+تشغيل اختبار التوثيق:
+
+```{.sh filename="terminal"}
+uv run python utils.py
+```
+
+إن لم يظهر خطأ؛ فالأمثلة مطابقة للواقع.
+
+## حدود اختبار التوثيق
+
+اختبار التوثيق ينفع فيما هو بسيط؛ وقد نحتاج لخصائص بايثون الكاملة لاختبارات أشمل — ولذلك ننتقل في الدرس التالي إلى **اختبار الوحدة**.

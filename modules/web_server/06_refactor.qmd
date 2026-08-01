@@ -1,0 +1,136 @@
+---
+title: "إعادة الهيكلة"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+**إعادة الهيكلة (Refactoring)**: هي عملية تحسين بنية الكود دون تغيير معناه.
+
+ويكون ذلك باستخراج قطع من النص البرمجي كإجراءات.
+
+فإن تجزئة المهام وإعطاء كل مهمة اسمها ثم **استخراجها** إلى دالة أمْكَنُ في الصيانة.
+
+نشرح إعادة الهيكلة والاختبار في: [`examples/search_v2/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/search_v2)
+
+## قبل الاستخراج
+
+ترى في النص البرمجي قطعتان يمكن استخراجهما.
+
+```{.python code-line-numbers="3-6,8-10" filename="main.py"}
+def search_page_paginated(request: Request):
+    # ... قراءة المعطيات
+    results = [
+        doc for doc in zen_of_python
+        if query.lower() in doc.lower()
+    ] if query else zen_of_python
+    # ... results_count وشريحة الصفحة
+    total_pages = math.ceil(results_count / per_page)
+    has_next = page < total_pages
+    has_previous = page > 1
+    # ... إرجاع القالب
+```
+
+ونرى من الممكن إعادة الهيكلة بـ:
+
+1. استخراج البحث إلى دالة باسم: `search_algorithm`
+2. استخراج التقسيم والترقيم إلى دالة باسم: `paginate`
+
+
+## بعد الاستخراج
+
+:::: {.columns}
+::: {.column}
+معالجة البحث `search_algorithm`:
+
+```{.python .small}
+def search_algorithm(
+    query: str,
+    documents: list[str],
+) -> list[str]:
+    return [
+        doc
+        for doc in documents
+        if query.lower() in doc.lower()
+    ]
+```
+:::
+::: {.column}
+معالجة التصفح `paginate`:
+
+```{.python .smaller}
+def paginate(
+    total: int,
+    page: int,
+    per_page: int,
+):
+    total_pages = math.ceil(total / per_page)
+    has_next = page < total_pages
+    has_previous = page > 1
+    next_page = page + 1 if has_next else None
+    previous_page = (
+        page - 1 if has_previous else None
+    )
+    return {
+        "page": page,
+        "per_page": per_page,
+        "total_count": total,
+        "total_pages": total_pages,
+        "has_next": has_next,
+        "has_previous": has_previous,
+        "next_page": next_page,
+        "previous_page": previous_page,
+    }
+```
+:::
+::::
+
+استخرجناهما إلى دالتين مستقلتين: البحث في عمود، والتصفح في الآخر.
+
+## الإشارة بالإجمال {auto-animate=true}
+
+```{.python code-line-numbers="1-5" filename="main.py"}
+def search_page_paginated(request: Request):
+    results = search_algorithm(query, zen_of_python)
+    paging = paginate(results_count, page, per_page)
+```
+
+ثم نستطيع استدعاءهما ثنايا الدالة الخادمة لمسار البحث.
+
+## ما لم نستخرجه
+
+ليس كل تفصيل يستحق الاستخراج؛ فقد اكتفينا بترك بعض القطع في مكانها.
+
+## قراءة المعطيات
+
+```{.python filename="main.py"}
+    query = request.query_params.get("q", "")
+    page = int(request.query_params.get("page", 1))
+    per_page = int(request.query_params.get("per_page", 5))
+```
+
+قراءة محدّدات الاستعلام وتحويل الأعداد — طبيعتها أن تكون في رأس الإجراء.
+
+## شريحة الصفحة
+
+```{.python filename="main.py"}
+    idx_start = (page - 1) * per_page
+    idx_end = idx_start + per_page
+    results_sliced = results[idx_start:idx_end]
+```
+
+حساب موضع الشريحة وقطع النتائج للصفحة الحالية — بسيط بما يكفي ليبقى هنا.
+
+## أسباب الاستخراج
+
+من أسباب **إنشاء الإجراء** (استخراجه):
+
+1. **التكرار**: إذا وجدت أنك تكرر نفس القطعة مرارًا (لكن هذا الشرط لا يكفي)
+2. **القابلية للتركيب**: إذا كانت القطعة ذات وظيفة واضحة وتنسجم مع غيرها باسمها
+3. **التعقيد**: إذا كانت العملية تحتاج لكد الذهن أو لمعرفة لا تتوفر عند الجميع
+
+### خلاصة
+
+- في `search_algorithm`: الخوارزمية قابلة للتحسين مع بقاء الشكل الخارجي (المدخلات والمخرجات).
+- في `paginate`: وظيفة يُتوقع تكرارها في صفحات كثيرة غير البحث.
+- والدالتان لا تعتمد إحداهما على الأخرى؛ لكن يمكن تركيب التصفح بعد البحث.

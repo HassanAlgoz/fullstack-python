@@ -1,0 +1,133 @@
+---
+title: "اختبار الوحدة"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+## الطريقة الثانية: اختبار الوحدة
+
+أشهر الحزم لاختبار الوحدات (**Unit Testing**): [pytest](https://docs.pytest.org/en/stable/).
+
+## المثال
+
+نواصل على: [`examples/search_v2/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/search_v2)
+
+## تثبيت pytest
+
+```{.sh filename="terminal"}
+uv add pytest
+```
+
+نثبّت الحزمة في المشروع.
+
+## حد الدالة
+
+```{.python filename="utils.py"}
+def search_algorithm(query: str, documents: list[str]) -> list[str]:
+```
+
+ننظر أولاً في **حد الدالة** — بغضّ النظر عن التفاصيل — لأن الوظيفة تُعرَف بحصر المخرجات لكل احتمال من المدخلات:
+
+- المدخلات: نص بحث ومجموعة مستندات
+- المخرجات: قائمة مرشَّحة من تلك المستندات
+
+## الاستيراد
+
+```{.python filename="test_utils.py"}
+from utils import search_algorithm
+```
+
+نستورد خوارزمية البحث من المرافق.
+
+## بيانات الاختبار {auto-animate=true}
+
+```{.python code-line-numbers="1-7" filename="test_utils.py"}
+def test_search_algorithm():
+    docs = [
+        "The grass is green",
+        "The sky is blue and the grass is green",
+        "The ocean is blue",
+    ]
+```
+
+ملف `test_utils.py`؛ ودالة الاختبار باسم `test_search_algorithm`. قائمة `docs` تمثّل البيانات التي نبحث فيها.
+
+## حالات موجودة {auto-animate=true}
+
+```{.python code-line-numbers="1-6" filename="test_utils.py"}
+    docs = [
+        "The grass is green",
+        "The sky is blue and the grass is green",
+        "The ocean is blue",
+    ]
+    test_cases = [
+        ((docs, "green"), [docs[0], docs[1]]),
+        ((docs, "blue"), [docs[1], docs[2]]),
+    ]
+```
+
+جدول `test_cases`: الزوج الأول المدخلات، ويتبعه المخرجات المتوقعة — كلمات موجودة في بعض المستندات.
+
+## حالات أخرى {auto-animate=true}
+
+```{.python code-line-numbers="3-8" filename="test_utils.py"}
+    test_cases = [
+        ((docs, "green"), [docs[0], docs[1]]),
+        ((docs, "blue"), [docs[1], docs[2]]),
+        ((docs, "The"), docs),
+        ((docs, "the"), docs),
+        ((docs, "yellow"), []),
+        ((docs, ""), docs),
+    ]
+```
+
+اختلاف الحالة، وكلمة غير موجودة، واستعلام فارغ — دون تكرار الحالات.
+
+## حلقة التوكيد {auto-animate=true}
+
+```{.python code-line-numbers="1-4" filename="test_utils.py"}
+    for (docs, query), expected in test_cases:
+        got = search_algorithm(query, docs)
+        assert got == expected
+```
+
+نستخرج المعطيات من الجدول، نستدعي `search_algorithm`، ونقارن **النتيجة** (`got`) **بالمتوقَّع** (`expected`) بعبارة **التوكيد** `assert`.
+
+## تشغيل الاختبارات
+
+```{.sh filename="terminal"}
+pytest .
+```
+
+نشغّل pytest على المجلد الحالي.
+
+## فلسفة التطوير بالإجمال قبل التفصيل
+
+بعد الخبرة؛ تتكون صورة مجرَّدة أكبر من التفاصيل — فنبدأ من الكبير إلى الصغير / من الإجمال إلى التفصيل.
+
+## الترتيب: حد الدالة
+
+1. يكتب **حد الدالة** أولاً: الاسم والمعطيات والمخرجات وتوثيقها — **دون** أن يملأ التفاصيل.
+
+## الترتيب: حالات الاختبار
+
+2. يكتب **حالات الاختبار** ثانيًا: استدعاءات بمدخلات مفترضة ومخرجات متوقعة — كما في `test_cases`.
+
+وهو بين هذا وذاك ينتقل ويعود ويشكّل الوحدة من الخارج.
+
+## التشغيل الأحمر
+
+```{.sh filename="terminal"}
+pytest .
+```
+
+سيظهر كل شيء أحمر؛ لأنه لم يكتب أي تفصيل بعد. لكن ظهرت كل حالة يجب تغطيتها — فله **قائمة مهام** مؤتمتة.
+
+## ملء التفاصيل
+
+3. يشرع **بملء التفاصيل** (Implementation). يعود بعد كل تعديل ليرى ما تمّ وما انتقض، حتى تكتمل كل الحالات التي افترضها ابتداءً.
+
+## ملاحظة
+
+وقد لا يتأتى ذلك دائمًا — أقصد **البدء** بالإجمال — مثلاً عند استكشاف آليات جديدة لم نضبط تفاصيلها بعد.

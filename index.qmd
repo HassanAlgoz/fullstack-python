@@ -28,9 +28,11 @@ dir: rtl
 3. [عناصر الإدخال](modules/web_server/03_html_inputs.qmd)
 4. [قوالب الإدخال](modules/web_server/04_jinja_inputs.qmd)
 5. [البحث](modules/web_server/05_search.qmd)
-6. [وقفة مع ضبط صحة المنطق](modules/web_server/06_test_and_refactor.qmd)
-7. [الجلسة (Cookies and Sessions)](modules/web_server/07_session.qmd)
-8. [اللاتزامن (Async I/O)](modules/web_server/08_async.qmd)
+6. [إعادة الهيكلة](modules/web_server/06_refactor.qmd)
+7. [التوثيق](modules/web_server/07_doctests.qmd)
+8. [اختبار الوحدة](modules/web_server/08_unit_testing.qmd)
+9. [الجلسة (Cookies and Sessions)](modules/web_server/09_session.qmd)
+10. [اللاتزامن (Async I/O)](modules/web_server/10_async.qmd)
 
 ## مخطط البيانات ولغة الاستعلام SQL
 

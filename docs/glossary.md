@@ -218,6 +218,7 @@
 | English | Arabic |
 | :--- | ---: |
 | **Function / Procedure**: Named piece of code | **الإجراء / الدالة**: قطعة برمجية مسماة |
+| **Refactoring**: Improving code structure without changing behavior | **إعادة الهيكلة**: تحسين بنية الكود دون تغيير السلوك |
 | **Extract Function**: Moving repeated logic into a function | **استخراج الإجراء**: نقل منطق متكرر إلى دالة |
 | **Function Signature**: Name, parameters, and return type | **حد الدالة**: الاسم والمعاملات ونوع المخرج |
 | **Documentation (Docstring)**: Text explaining a function | **التوثيق**: نص يشرح الدالة |

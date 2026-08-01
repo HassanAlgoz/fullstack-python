@@ -5,3 +5,5 @@ Consult the following table when reviewing terminologies and translations of the
 | لا تقل | قل |
 |--------|-----|
 | شيفرة | كود أو أكواد أو نص برمجي |
+| تهذيب (لـ Refactoring) | إعادة الهيكلة |
+| التوقيع (لـ Function Signature) | الحد / حد الدالة |

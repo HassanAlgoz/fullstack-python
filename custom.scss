@@ -29,9 +29,48 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@3
   font-size: var(--r-block-code-font-size);
 }
 
+/* Size helpers: Quarto/Reveal .small / .smaller (text + rem-sized code). */
+.reveal .small {
+  font-size: 0.85em;
+}
+
+.reveal .smaller {
+  font-size: 0.7em;
+}
+
+.reveal .small pre,
+.reveal .small pre code,
+.reveal pre.small,
+.reveal pre.small code,
+.reveal div.sourceCode.small,
+.reveal div.sourceCode.small pre,
+.reveal div.sourceCode.small pre code {
+  font-size: calc(var(--r-block-code-font-size) * 0.75);
+}
+
+.reveal .smaller pre,
+.reveal .smaller pre code,
+.reveal pre.smaller,
+.reveal pre.smaller code,
+.reveal div.sourceCode.smaller,
+.reveal div.sourceCode.smaller pre,
+.reveal div.sourceCode.smaller pre code {
+  font-size: calc(var(--r-block-code-font-size) * 0.6);
+}
+
 .reveal div.sourceCode,
 .reveal pre.sourceCode {
   background-color: var(--w4-code-block-bg) !important;
+}
+
+/* Space between side-by-side columns so code boxes do not clash. */
+.reveal .columns {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.reveal .columns > .column {
+  min-width: 0;
 }
 
 /* Keep fenced code LTR even on RTL pages/slides. */
