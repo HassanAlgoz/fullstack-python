@@ -1,0 +1,321 @@
+/*
+ * styles.css — تنسيق مدونة «حكمة بايثون» للمبتدئين
+ *
+ * هذا الملف يوضح خصائص CSS المذكورة في درس لغة التصفيف:
+ * المحددات، الخلفيات والحدود، المؤثرات البصرية، النص، والقوائم.
+ * التعليقات بالعربية تربط كل قاعدة بموضوع تعليمي.
+ */
+
+/* ==========================================================================
+ * 1) المحددات (Selectors)
+ *    MDN: Basic selectors
+ *    نستخدم هنا:
+ *    - محدد العنصر (element): مثل body و h1 و p
+ *    - محدد الصنف (class): يبدأ بنقطة، مثل .aphorism
+ *    - محدد السليل (descendant): مثل nav a أي الروابط داخل التنقل
+ * ========================================================================== */
+
+body {
+  /* اتجاه الصفحة من اليمين لليسار — مهم للعربية.
+   * ملاحظة: وضعنا أيضاً dir="rtl" على <body> في HTML؛
+   * هذه الخاصية تعزّز الاتجاه من جهة CSS. */
+  direction: rtl;
+
+  /* عائلة الخط: خط عربي أولاً، ثم احتياطي لاتيني للنصوص الإنجليزية */
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", "Georgia", serif;
+
+  /* لون النص الأساسي */
+  color: #1a1a1a;
+
+  /* حجم الخط الافتراضي للصفحة */
+  font-size: 18px;
+
+  /* المسافة الطولية بين الأسطر — العربية تحتاج غالباً مسافة أرحب
+   * لأن الحروف متصلة وقد تتداخل إن ضاقت الأسطر. */
+  line-height: 1.8;
+
+  /* محاذاة النص إلى اليمين تناسب اتجاه RTL */
+  text-align: right;
+
+  /* هوامش داخلية حول محتوى الصفحة */
+  margin: 0;
+  padding: 1.5rem;
+
+  /* أقصى عرض للمحتوى وتوسيطه أفقياً ليسهل القراءة */
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+/* محدد العنصر: جميع عناوين المستوى الأول */
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0d3b2e;
+  margin-bottom: 0.75rem;
+}
+
+/* محدد العنصر: عناوين المستوى الثاني */
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #145a45;
+  margin-top: 1.5rem;
+}
+
+/* محدد العنصر: الفقرات */
+p {
+  margin-bottom: 1rem;
+}
+
+/* محدد السليل: الروابط داخل شريط التنقل فقط */
+nav a {
+  color: #0d5c4d;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* محدد السليل: عند تمرير المؤشر فوق رابط التنقل */
+nav a:hover {
+  color: #09886f;
+  text-decoration: none;
+}
+
+/* محدد الصنف: اقتباسات حكمة بايثون الإنجليزية */
+.aphorism {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* محدد الصنف: تمييز نص إنجليزي داخل سياق عربي */
+.en-quote {
+  /* اتجاه LTR داخل الصفحة RTL حتى لا تنكسر علامات الترقيم الإنجليزية */
+  direction: ltr;
+  text-align: left;
+
+  /* مسافات الحروف — مثال على «خصائص أخرى» للنص */
+  letter-spacing: 0.02em;
+  word-spacing: 0.05em;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+}
+
+/* محدد الصنف: تذييل الصفحة */
+.site-footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.site-footer a {
+  color: #0d5c4d;
+}
+
+
+/* ==========================================================================
+ * 2) الخلفيات والحدود (Backgrounds and borders)
+ *    MDN: Backgrounds and borders
+ * ========================================================================== */
+
+body {
+  /* لون خلفية الصفحة — تدرج بسيط لطيف للقراءة */
+  background-color: #f4f7f5;
+  background-image: linear-gradient(180deg, #eef5f1 0%, #f4f7f5 40%);
+}
+
+/* صندوق المقال: خلفية بيضاء وحدود واضحة */
+article {
+  background-color: #ffffff;
+  border: 1px solid #c5d9d0;
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+/* شريط التنقل: خلفية خفيفة وحد سفلي */
+nav {
+  background-color: #e0efe8;
+  border: 1px solid #b7d4c8;
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+/* اقتباس الحكمة: خلفية مختلفة وحد أيسر (يظهر يميناً في RTL كحد منطقي) */
+blockquote {
+  background-color: #f0faf6;
+  border-inline-start: 4px solid #0d5c4d;
+  border-radius: 0 4px 4px 0;
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+}
+
+
+/* ==========================================================================
+ * 3) المؤثرات البصرية (Visual effects / animations)
+ *    MDN: CSS animations
+ *    تأثير بسيط: ظهور تدريجي لاقتباسات الحكمة
+ * ========================================================================== */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.aphorism {
+  animation: fade-in 0.7s ease-out;
+}
+
+
+/* ==========================================================================
+ * 4) النص المكتوب (Text styling) — ملخّص الخصائص المستخدمة أعلاه
+ *    - نوع الخط ولونه: font-family / color على body و h1
+ *    - عائلته: مكدس عربي + لاتيني
+ *    - حجمه: font-size على body و h1 و h2 و .en-quote
+ *    - شكله وزخرفته: font-style و font-weight و text-decoration على .aphorism و nav a
+ *    - موضعه وتوزيعه: text-align و direction (RTL/LTR)
+ *    - مسافاته الطولية: line-height على body
+ *    - وغير ذلك: letter-spacing و word-spacing على .en-quote
+ * ========================================================================== */
+
+/* زخرفة عنوان الموقع في الصفحة الرئيسية */
+.site-title {
+  text-decoration: none;
+  color: #0d3b2e;
+  font-weight: 700;
+}
+
+/* صور المقالات */
+figure {
+  margin: 1.25rem 0;
+  text-align: center;
+}
+
+figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #c5d9d0;
+  border-radius: 4px;
+  background-color: #fff;
+}
+
+figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+
+/* ==========================================================================
+ * 5) القائمة (Lists)
+ *    MDN: Styling lists
+ *    - نوعها (list-style-type)
+ *    - المسافة بين عناصرها
+ *    - شكل العلامة وموضعها
+ *    - بداية الترقيم
+ *    - تضمين قائمة في قائمة
+ * ========================================================================== */
+
+/* --- نوع القائمة --- */
+ul.article-list {
+  /* دائرة للعلامات في القوائم غير المرقّمة */
+  list-style-type: disc;
+}
+
+ol.toc,
+ol.zen-numbered {
+  /* أرقام هندية (عربية-شرقية): ٠ ١ ٢ ٣ … */
+  list-style-type: arabic-indic;
+}
+
+/* قائمة متداخلة داخل مقال: نوع مختلف لتمييز المستوى الثاني */
+ul.zen-points ul {
+  list-style-type: circle;
+}
+
+ol.zen-numbered ol {
+  list-style-type: lower-alpha;
+}
+
+/* --- المسافة بين عناصر القائمة --- */
+ul.article-list li,
+ol.toc li,
+ul.zen-points li,
+ol.zen-numbered li {
+  margin-bottom: 0.45rem;
+  padding-inline-start: 0.25rem;
+}
+
+/* --- شكل العلامة وموضعها (مهم مع RTL) ---
+ * list-style-position: outside يبقي العلامة خارج صندوق النص.
+ * في الصفحات العربية (RTL) تظهر العلامة على يمين العنصر عادةً. */
+ul.article-list,
+ol.toc,
+ul.zen-points,
+ol.zen-numbered {
+  list-style-position: outside;
+  padding-inline-start: 1.75rem;
+  margin: 0.75rem 0 1.25rem;
+}
+
+/* تخصيص لون علامة القائمة عبر ::marker */
+ul.zen-points > li::marker {
+  color: #0d5c4d;
+  font-weight: 700;
+}
+
+ol.zen-numbered > li::marker {
+  color: #145a45;
+  font-weight: 700;
+}
+
+/* --- بداية الترقيم ---
+ * يمكن تعيين start="3" في HTML على <ol>.
+ * هنا نستخدم العدّادات (counters) لترقيم مجموعة فرعية تبدأ من رقم مخصّص. */
+ol.zen-numbered.from-three {
+  /* نبدأ العدّاد من 2 لأن increment يحدث قبل العرض فيزيده إلى 3 */
+  counter-reset: zen-item 2;
+  list-style-type: none;
+}
+
+ol.zen-numbered.from-three > li {
+  counter-increment: zen-item;
+}
+
+ol.zen-numbered.from-three > li::before {
+  content: counter(zen-item, arabic-indic) ". ";
+  color: #145a45;
+  font-weight: 700;
+  margin-inline-end: 0.35rem;
+}
+
+/* --- تضمين قائمة في قائمة (nested lists) ---
+ * القائمة الداخلية أصغر قليلاً وأقرب لليمين بصرياً. */
+ul.zen-points ul,
+ol.zen-numbered ol {
+  margin-top: 0.35rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.95em;
+  padding-inline-start: 1.25rem;
+}
+
+/* قائمة التنقل الأفقية البسيطة */
+nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+nav li {
+  margin: 0;
+}
