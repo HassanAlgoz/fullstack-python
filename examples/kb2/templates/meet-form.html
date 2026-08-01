@@ -1,0 +1,19 @@
+<form action="/" method="GET">
+  <select name="q1">
+    <option value="">— اختر العالم الأول —</option>
+    {% for name in names %}
+    <option value="{{ name }}" {% if name == q1 %}selected{% endif %}>
+      {{ name }}
+    </option>
+    {% endfor %}
+  </select>
+  <select name="q2">
+    <option value="">— اختر العالم الثاني —</option>
+    {% for name in names %}
+    <option value="{{ name }}" {% if name == q2 %}selected{% endif %}>
+      {{ name }}
+    </option>
+    {% endfor %}
+  </select>
+  <button type="submit">إمكان اللقاء</button>
+</form>

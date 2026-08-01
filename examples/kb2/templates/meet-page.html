@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>إمكان اللقاء</title>
+    <link rel="stylesheet" href="/site/styles.css" />
+  </head>
+  <body>
+    {% include "navbar.html" %}
+    <h1>إمكان اللقاء</h1>
+    {% include "meet-form.html" %}
+    {% if q1 and q2 %}
+    <hr />
+    <h2>{{ verdict }}</h2>
+    {% if scholar1 and scholar2 %}
+    <ul>
+      <li>
+        {{ scholar1.full_name }}
+        ({{ birth1 }} – {{ death1 }})
+      </li>
+      <li>
+        {{ scholar2.full_name }}
+        ({{ birth2 }} – {{ death2 }})
+      </li>
+    </ul>
+    {% else %}
+    <p>
+      {% if not scholar1 %}لم يُعثر على «{{ q1 }}».{% endif %}
+      {% if not scholar2 %}لم يُعثر على «{{ q2 }}».{% endif %}
+    </p>
+    {% endif %}
+    {% endif %}
+  </body>
+</html>

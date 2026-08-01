@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>بحث عن عالم</title>
+    <link rel="stylesheet" href="/site/styles.css" />
+  </head>
+  <body>
+    {% include "navbar.html" %}
+    <h1>بحث عن عالم</h1>
+    {% include "search-form.html" %}
+    {% if q %}
+    <hr />
+    {% if scholar %}
+    <section>
+      <h2>{{ scholar.full_name }}</h2>
+      <dl>
+        <dt>تاريخ الميلاد</dt>
+        <dd>{{ birth }}</dd>
+        <dt>تاريخ الوفاة</dt>
+        <dd>{{ death }}</dd>
+      </dl>
+    </section>
+    {% else %}
+    <p>لم يُعثر على نتيجة لـ «{{ q }}».</p>
+    {% endif %}
+    {% endif %}
+  </body>
+</html>
