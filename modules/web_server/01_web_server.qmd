@@ -7,7 +7,7 @@ format: revealjs
 
 ## تثبيت الحزمة
 
-تثبيت حزمة الخادم:
+تثبيت حزمة الخادم، وتدعى [Starlette](https://starlette.dev/):
 
 ```sh
 uv add starlette
@@ -83,6 +83,36 @@ uvicorn path.to.file.main:app --reload
 
 جرّب الآن زيارة `localhost:8000` لترى النتيجة: صفحة فيها الذي كتبناه في HTML.
 
+## عنوان `localhost`
+
+تم تعيين الاسم `localhost` لعنوان IP `127.0.0.1` ويسمى **عنوان العودة الذاتية (Loopback Address)**؛ حيث يدل العنوان على ذات الجهاز الذي نشأ منه الطلب؛ فلا يَخرج الطلب إلى الشبكة أصلاً.
+
+وهذا يعني أن الطرفان: **العميل والخادم (Client & Server)** كلاهما على نفس الجهاز.
+
+ويكون التفريق بينهما **بعنوان فرعي (Port)** وهو الرقم بعد النقطتين الرأسيتين.
+
+![](assets/localhost.png){fig-align="center"}
+
+## تعيين عنوان IP والفرعي Port
+
+وعند طلب المساعدة من CLI الخادم `uvicorn` فإنك سترى أن:
+
+- القيمة الافتراضية للعوان: `host` هي `127.0.0.1`
+- القيمة الافتراضية للعنوان الفرعي: `port` هي `8000`
+
+```sh
+$ uvicorn --help
+Usage: uvicorn [OPTIONS] APP
+
+Options:
+  --host TEXT     Bind socket to this host.
+                  [default: 127.0.0.1]
+  
+  --port INTEGER  Bind socket to this port.
+                  If 0, an available port will be picked.
+                  [default: 8000]
+```
+
 ## قراءة وإرسال كود HTML
 
 سنحفظ نص HTML في ملف نسميه `index.html` تحت المجلَّد `static`، ثم نقوم بقراءته وعرضه:
@@ -130,7 +160,9 @@ routes = [
 
 ## الوصول للملف
 
-أغلق الخادم `Ctrl+C` ثم قم بتشغيله مرة أخرى:
+لإيقاف الخادم اضغط في الطرفية `Ctrl+C`؛ فهذه التركيبة ترسل **إشارة مقاطعة** (Interrupt) إلى العملية الجارية في المقدِّمة—هنا `uvicorn`—فتوقفها وتنهي تشغيل الخادم.
+
+ثم شغِّله مرة أخرى:
 
 ```sh
 uvicorn path.to.file.main:app --reload
@@ -139,3 +171,59 @@ uvicorn path.to.file.main:app --reload
 ثم قم بزيارة المسار ووضع اسم الملف بعد `public`، نحو: [localhost:8000/public/my-page.html](https://localhost:8000/public/my-page.html)
 
 وسيقوم الخادم بإرسال الملف ليصل للمتصفِّح ويتم عرضه فيه.
+
+## إضافة التنسيق {auto-animate="true"}
+
+أضف `styles.css` تحت `static`، وأشر إليه من `index.html` في `<head>` بالمسار `/public`:
+
+:::: {.columns}
+::: {.column width="45%"}
+```css
+body {
+  font-family: sans-serif;
+  background: #f5f5f5;
+}
+
+p {
+  color: #1565c0;
+}
+```
+:::
+::::
+
+## إضافة التنسيق {auto-animate="true"}
+
+أضف `styles.css` تحت `static`، وأشر إليه من `index.html` في `<head>` بالمسار `/public`:
+
+:::: {.columns}
+::: {.column width="25%"}
+```css
+body {
+  font-family: sans-serif;
+  background: #f5f5f5;
+}
+
+p {
+  color: #1565c0;
+}
+```
+:::
+::: {.column width="75%"}
+```{.html code-line-numbers="4"}
+<!doctype html>
+<html lang="ar">
+  <head>
+    <link rel="stylesheet" href="/public/styles.css" />
+  </head>
+  <body dir="rtl">
+    <p>Hello, <b>World!</b></p>
+  </body>
+</html>
+```
+:::
+::::
+
+لاحظ أن `href` يتبع `Mount("/public", …)`؛ فالمتصفِّح يطلب `/public/styles.css` فيجلبه الخادم من `static/styles.css`.
+
+وكذلك الصور وملفات JavaScript: تضعها تحت `static` وتشير إليها بالمسار `/public/…`، مثل `/public/logo.png` أو `/public/app.js`.
+
