@@ -25,12 +25,18 @@ dir: rtl
 
 1. [خادم الويب](modules/web_server/01_web_server.qmd)
 2. [القوالب](modules/web_server/02_templates.qmd)
+   1. [تمرين: الموسوعة](modules/web_server/exercise_wiki.qmd)
+   2. [تمرين: نظام إدارة محتوى للموسوعة](modules/web_server/exercise_wiki_cms.qmd)
 3. [عناصر الإدخال](modules/web_server/03_html_inputs.qmd)
 4. [قوالب الإدخال](modules/web_server/04_jinja_inputs.qmd)
+   1. [تمرين: واجهات 7GUIs](modules/web_server/exercise_guis.qmd)
 5. [البحث](modules/web_server/05_search.qmd)
 6. [إعادة الهيكلة](modules/web_server/06_refactor.qmd)
 7. [التوثيق](modules/web_server/07_doctests.qmd)
 8. [اختبار الوحدة](modules/web_server/08_unit_testing.qmd)
+   1. [تمرين: قاعدة معرفة للبحث في العلماء](modules/web_server/exercise_kb.qmd)
+9. [رفع الملفات](modules/web_server/09_file_upload.qmd)
+10. [مستكشف الملفات](modules/web_server/10_file_upload_2.qmd)
 
 ## مخطط البيانات ولغة الاستعلام (SQL)
 

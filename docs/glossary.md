@@ -164,6 +164,9 @@
 | **Link**: Clickable address | **الرابط**: عنوان قابل للنقر |
 | **Domain**: Server location name | **النطاق**: اسم موضع الخادم |
 | **Path**: Address part after the domain | **المسار**: جزء العنوان بعد النطاق |
+| **HTTP method**: Verb that says what to do with the resource (e.g. GET, POST) | **طريقة HTTP**: فعل يحدد المطلوب من المورد (مثل GET وPOST) |
+| **GET**: Fetch/read a resource from the server (the default kind of request) | **GET**: جلب المورد من الخادم (الأصل في الطلب) |
+| **POST**: Request creation of a resource (e.g. save an uploaded file) | **POST**: طلب إنشاء مورد (مثل حفظ ملف مرفوع) |
 | **Protocol**: Communication rules (e.g. HTTP/HTTPS) | **بروتوكول**: قواعد التواصل (مثل HTTP/HTTPS) |
 | **Hypermedia Controls**: Links, forms, and media that drive HTTP | **عناصر التحكم**: روابط واستمارات وصور تتفاعل مع HTTP |
 | **Web Server**: Receives HTTP and responds | **خادم الويب**: يستقبل HTTP ويرد عليه |
@@ -181,6 +184,15 @@
 | **Context**: Values injected into a template | **السياق**: قيم تُحقَن في القالب |
 | **Pagination**: Splitting results into pages | **التصفح / الترقيم**: تقسيم النتائج إلى صفحات |
 | **Redirect**: Sending the browser to another URL | **إعادة التوجيه**: إرسال المتصفّح لعنوان آخر |
+| **Post/Redirect/Get (PRG)**: After POST, redirect then show with GET so refresh does not resubmit | **Post/Redirect/Get**: بعد POST نعيد التوجيه ثم نعرض بـ GET حتى لا يعيد التحديث الإرسال |
+| **File upload**: Sending a file from the browser to the server | **رفع الملفات**: إرسال ملف من المتصفّح إلى الخادم |
+| **Denial of Service (DoS)**: Attack that exhausts resources so the service becomes unavailable | **حجب الخدمة**: هجوم يستنزف الموارد حتى يتعذّر تقديم الخدمة |
+| **Multipart form data (`multipart/form-data`)**: Form encoding that can carry files | **استمارة متعددة الأجزاء**: ترميز استمارة يحمل ملفات |
+| **MIME type / Content-Type**: Media type of a payload (e.g. `image/png`) | **نوع MIME / نوع المحتوى**: نوع الوسيط مثل `image/png` |
+| **`enctype`**: Form attribute that sets the submission encoding | **ترميز الإرسال**: خاصية الاستمارة التي تحدد ترميز الإرسال |
+| **File explorer**: UI to browse, filter, and manage files | **مستكشف الملفات**: واجهة لاستعراض الملفات وإدارتها |
+| **Select all**: Control that selects or clears every visible row | **تحديد الكل**: عنصر يحدد كل الصفوف الظاهرة أو يلغيها |
+| **Drag and drop**: Pointing-device gesture to move or drop items | **السحب والإفلات**: سحب عنصر وإفلاته بمؤشر الإدخال |
 
 ---
 
@@ -210,6 +222,13 @@
 | **Template**: HTML skeleton with placeholders | **القالب**: هيكل HTML مع placeholders |
 | **Jinja**: Python templating engine | **جنجا**: محرّك القوالب في بايثون |
 | **Macro**: Reusable template fragment | **ماكرو**: قالب فرعي قابل لإعادة الاستخدام |
+| **Wiki**: Collection of interlinked articles | **الموسوعة**: مجموعة مقالات مترابطة بروابط |
+| **CMS (Content Management System)**: App to create, edit, and publish content | **نظام إدارة المحتوى**: تطبيق لإنشاء المحتوى وتحريره ونشره |
+| **Markdown**: Lightweight plain-text markup | **ماركداون**: ترميز نصي خفيف للمحتوى |
+| **Wikilink**: Internal link syntax between wiki pages (e.g. Obsidian `[[…]]`) | **الرابط الداخلي**: رابط بين صفحات الموسوعة (مثل `[[…]]`) |
+| **Estimated reading time**: Approximate minutes to read a text | **وقت القراءة المقدر**: تقدير دقائق لقراءة النص |
+| **Version control (for content)**: Keeping prior snapshots of each edit | **التحكم بالإصدارات**: حفظ نسخ سابقة لكل تعديل |
+| **WYSIWYG**: Editor that shows formatted output while writing | **المحرر المرئي**: محرر يعرض النتيجة المنسّقة أثناء الكتابة |
 
 ---
 
@@ -245,6 +264,8 @@
 | **CSS**: Cascading Style Sheets | **CSS**: لغة التصفيف |
 | **DDL**: Data Definition Language | **DDL**: لغة تعريف البيانات |
 | **DML**: Data Manipulation Language | **DML**: لغة معالجة البيانات |
+| **CMS**: Content Management System | **CMS**: نظام إدارة المحتوى |
+| **DNS**: Domain Name System | **DNS**: نظام أسماء النطاقات |
 | **GUI**: Graphical User Interface | **GUI**: واجهة مستخدم رسومية |
 | **HTML**: HyperText Markup Language | **HTML**: لغة المحتوى |
 | **HTTP**: HyperText Transfer Protocol | **HTTP**: بروتوكول نقل النص التشعبي |
@@ -262,4 +283,5 @@
 | **UUID**: Universally Unique Identifier | **UUID**: معرّف فريد عالمي |
 | **VCS**: Version Control System | **VCS**: نظام التحكم بالنسخ |
 | **VM**: Virtual Machine | **VM**: جهاز افتراضي |
+| **WYSIWYG**: What You See Is What You Get | **WYSIWYG**: ما تراه هو ما تحصل عليه |
 | **YAML**: YAML Ain't Markup Language | **YAML**: لغة وصف للملفات |

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>إصدارات {{ slug }}</title>
+    <link rel="stylesheet" href="/site/styles.css" />
+  </head>
+  <body>
+    {% include "navbar.html" %}
+    <main class="panel">
+      <h1>سجل إصدارات: {{ slug }}</h1>
+      <p><a href="/posts/{{ slug }}">العودة للمقال</a></p>
+      {% if versions %}
+      <ul>
+        {% for stamp in versions %}
+        <li>
+          <a href="/posts/{{ slug }}/versions/{{ stamp }}">{{ stamp }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>لا إصدارات سابقة بعد. ستُحفظ نسخة عند كل تعديل لاحق.</p>
+      {% endif %}
+    </main>
+  </body>
+</html>

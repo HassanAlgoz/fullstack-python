@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>رفع ملف — سحب وإفلات</title>
+    <link rel="stylesheet" href="/static/upload.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">المستكشف</a> |
+      <a href="/upload">رفع</a> |
+      <a href="/upload/v2">رفع (v2)</a>
+    </nav>
+    <h1>رفع ملف (سحب وإفلات)</h1>
+    <form
+      action="/upload/v2"
+      method="post"
+      enctype="multipart/form-data"
+      class="upload-form"
+    >
+      <div id="drop-zone" class="drop-zone" tabindex="0">
+        أسقط الملف هنا أو انقر للاختيار
+      </div>
+      <input
+        type="file"
+        name="file"
+        id="file-input"
+        class="file-input"
+      />
+      <p id="file-name" class="file-name"></p>
+      <button type="submit">رفع</button>
+    </form>
+    <script src="/static/upload.js"></script>
+  </body>
+</html>

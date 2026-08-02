@@ -1,0 +1,100 @@
+body {
+  direction: rtl;
+  font-family: "Noto Naskh Arabic", "Amiri", Georgia, serif;
+  max-width: 44rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem 2rem;
+  line-height: 1.8;
+  color: #1a1a1a;
+  background: #f7f5f0;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+nav a {
+  color: #245a9e;
+  font-weight: 600;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d4cfc3;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.meta {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+
+.actions form {
+  display: inline;
+}
+
+a.wikilink.broken {
+  color: #9b1c1c;
+  text-decoration: wavy underline;
+}
+
+label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+button,
+.button {
+  font: inherit;
+  cursor: pointer;
+  margin-top: 0.75rem;
+}
+
+.error {
+  color: #9b1c1c;
+}
+
+/* EasyMDE RTL */
+.EasyMDEContainer .CodeMirror {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Naskh Arabic", "Amiri", Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.editor-preview,
+.editor-preview-side {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Naskh Arabic", "Amiri", Georgia, serif;
+}
+
+.version-raw {
+  direction: ltr;
+  text-align: left;
+  white-space: pre-wrap;
+  background: #f0ede6;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+}

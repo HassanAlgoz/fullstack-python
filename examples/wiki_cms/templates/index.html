@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>موسوعة CMS</title>
+    <link rel="stylesheet" href="/site/styles.css" />
+  </head>
+  <body>
+    {% include "navbar.html" %}
+    <main class="panel">
+      <h1>الموسوعة — إدارة المحتوى</h1>
+      <p class="meta">
+        جميع المستخدمين موثوقون في هذا المثال؛ لا يوجد تسجيل دخول.
+      </p>
+      {% if posts %}
+      <ul>
+        {% for post in posts %}
+        <li>
+          <a href="/posts/{{ post.slug }}">{{ post.title }}</a>
+          — نحو {{ post.reading_minutes }} د قراءة
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>لا مقالات بعد. <a href="/posts/new">أنشئ أول مقال</a>.</p>
+      {% endif %}
+    </main>
+  </body>
+</html>

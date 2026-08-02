@@ -19,3 +19,9 @@ TODO.md
 _site/
 /.luarc.json
 *_files/
+
+# Uploaded demo files (keep the folder via .gitkeep)
+examples/file_upload/uploads/*
+!examples/file_upload/uploads/.gitkeep
+examples/file_upload_v2/uploads/*
+!examples/file_upload_v2/uploads/.gitkeep

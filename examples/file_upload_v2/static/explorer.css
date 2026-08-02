@@ -1,0 +1,90 @@
+body {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif;
+  margin: 1.5rem;
+  line-height: 1.6;
+  color: #222;
+}
+
+nav {
+  margin-bottom: 1.25rem;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.totals {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  background: #fafafa;
+}
+
+.totals h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.by-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 1rem 0;
+  align-items: center;
+}
+
+.files-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+
+.files-table th,
+.files-table td {
+  border: 1px solid #ddd;
+  padding: 0.45rem 0.6rem;
+  text-align: right;
+}
+
+.files-table th {
+  background: #f0f0f0;
+}
+
+.files-table th:first-child,
+.files-table td:first-child {
+  width: 2.5rem;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.actions button {
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

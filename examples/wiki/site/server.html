@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الخادم — موسوعة الشبكات</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body dir="rtl">
+    <header>
+      <h1><a class="site-title" href="index.html">موسوعة الشبكات</a></h1>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="client.html">العميل</a></li>
+        <li><a href="server.html">الخادم</a></li>
+        <li><a href="http.html">HTTP</a></li>
+        <li><a href="dns.html">DNS</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <article>
+        <h1>الخادم</h1>
+        <p>
+          <strong>الخادم</strong>
+          (<span class="term-en">Server</span>)
+          هو البرنامج الذي يستمع للطلبات الواردة ويرد عليها.
+          في تطبيقات الويب غالباً ما يشغّل إطاراً مثل Starlette خلف وسيط ASGI مثل uvicorn.
+        </p>
+        <p>
+          الخادم لا يبادر عادةً؛ ينتظر أن يتصل به
+          <a href="client.html">عميل</a>
+          عبر
+          <a href="http.html">HTTP</a>
+          (أو بروتوكول آخر). عنوان الخادم على الإنترنت غالباً اسم نطاق يُترجم بـ
+          <a href="dns.html">DNS</a>
+          إلى عنوان IP.
+        </p>
+        <aside class="related">
+          <strong>مفاهيم مرتبطة:</strong>
+          <a href="client.html">العميل</a>،
+          <a href="http.html">HTTP</a>،
+          <a href="dns.html">DNS</a>
+        </aside>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p><a href="index.html">العودة للرئيسية</a></p>
+    </footer>
+  </body>
+</html>

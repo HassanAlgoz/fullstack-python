@@ -1,0 +1,63 @@
+body {
+  direction: rtl;
+  text-align: right;
+  font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", Arial, sans-serif;
+  margin: 1.5rem;
+  line-height: 1.6;
+}
+
+nav {
+  margin-bottom: 1.25rem;
+}
+
+nav a {
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.drop-zone {
+  border: 2px dashed #666;
+  border-radius: 8px;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: #f7f7f7;
+  color: #333;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.drop-zone:hover,
+.drop-zone:focus {
+  border-color: #333;
+  outline: none;
+}
+
+.drop-zone--active {
+  border-color: #0b6e4f;
+  background: #e8f6f0;
+}
+
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.file-name {
+  min-height: 1.5em;
+  color: #444;
+}
+
+.upload-form button {
+  margin-top: 0.5rem;
+  padding: 0.4rem 1rem;
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>مستكشف الملفات</title>
+    <link rel="stylesheet" href="/static/explorer.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">المستكشف</a> |
+      <a href="/upload">رفع</a> |
+      <a href="/upload/v2">رفع (v2)</a>
+    </nav>
+
+    <h1>مستكشف الملفات</h1>
+
+    <section class="totals totals--all" aria-label="إجمالي كل الملفات">
+      <h2>إجمالي كل الملفات</h2>
+      <p>
+        العدد: <strong>{{ all_stats.count }}</strong>
+        —
+        الحجم: <strong>{{ all_stats.size_label }}</strong>
+      </p>
+      <ul class="by-type">
+        {% for t in file_types %}
+        <li>{{ t }}: {{ all_stats.by_type[t] }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <form method="get" action="/" id="explorer-form">
+      <div class="toolbar">
+        <label>
+          النوع:
+          <select name="type">
+            <option value="all" {% if file_type == "all" %}selected{% endif %}>
+              الكل
+            </option>
+            {% for t in file_types %}
+            <option
+              value="{{ t }}"
+              {% if file_type == t %}selected{% endif %}
+            >
+              {{ t }}
+            </option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label>
+          الحجم:
+          <select name="order">
+            <option value="asc" {% if order == "asc" %}selected{% endif %}>
+              تصاعدي
+            </option>
+            <option value="desc" {% if order == "desc" %}selected{% endif %}>
+              تنازلي
+            </option>
+          </select>
+        </label>
+
+        <button type="submit">تطبيق التصفية والفرز</button>
+      </div>
+
+      <table class="files-table">
+        <thead>
+          <tr>
+            <th>
+              <input
+                type="checkbox"
+                id="select-all"
+                title="تحديد الكل / إلغاء التحديد"
+              />
+            </th>
+            <th>الاسم</th>
+            <th>النوع</th>
+            <th>MIME</th>
+            <th>الحجم</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for file in files %}
+          <tr>
+            <td>
+              <input
+                type="checkbox"
+                class="row-check"
+                name="selected"
+                value="{{ file.name }}"
+                {% if file.checked %}checked{% endif %}
+              />
+            </td>
+            <td><a href="{{ file.url }}">{{ file.name }}</a></td>
+            <td>{{ file.type }}</td>
+            <td>{{ file.mime }}</td>
+            <td>{{ file.size_label }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5">لا توجد ملفات مطابقة.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="actions">
+        <button type="submit">تحديث إحصائيات المحدد</button>
+        <button
+          type="submit"
+          formaction="/delete"
+          formmethod="post"
+          id="delete-btn"
+        >
+          حذف المحدد
+        </button>
+      </div>
+    </form>
+
+    <section class="totals totals--selected" aria-label="إجمالي المحدد">
+      <h2>إجمالي المحدد</h2>
+      {% if selected_stats.count %}
+      <p>
+        العدد: <strong>{{ selected_stats.count }}</strong>
+        —
+        الحجم: <strong>{{ selected_stats.size_label }}</strong>
+      </p>
+      {% else %}
+      <p>لم يُحدَّد شيء (أو لم تُحدَّث الإحصائيات بعد).</p>
+      {% endif %}
+    </section>
+
+    <script src="/static/explorer.js"></script>
+  </body>
+</html>

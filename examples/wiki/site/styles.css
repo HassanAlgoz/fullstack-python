@@ -1,0 +1,112 @@
+body {
+  direction: rtl;
+  font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", Georgia, serif;
+  color: #1a1a1a;
+  font-size: 18px;
+  line-height: 1.8;
+  text-align: right;
+  margin: 0;
+  padding: 1.5rem;
+  max-width: 42rem;
+  margin-inline: auto;
+  background-color: #f7f5f0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a2744;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #2a3d66;
+  margin-top: 1.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: #245a9e;
+}
+
+a:hover {
+  color: #1a406f;
+}
+
+.site-title {
+  text-decoration: none;
+  color: #1a2744;
+  font-weight: 700;
+}
+
+nav {
+  background-color: #e8e4da;
+  border: 1px solid #cfc8b8;
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  color: #245a9e;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+article {
+  background-color: #ffffff;
+  border: 1px solid #d4cfc3;
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.related {
+  background-color: #f0ede6;
+  border-inline-start: 4px solid #2a3d66;
+  padding: 0.75rem 1rem;
+  margin: 1.25rem 0;
+}
+
+.term-en {
+  direction: ltr;
+  display: inline-block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+}
+
+ol.toc {
+  list-style-type: arabic-indic;
+  list-style-position: outside;
+  padding-inline-start: 1.75rem;
+}
+
+ol.toc li {
+  margin-bottom: 0.45rem;
+}
+
+.site-footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+  border-top: 1px solid #d4cfc3;
+}
