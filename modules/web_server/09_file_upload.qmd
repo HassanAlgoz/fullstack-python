@@ -1,0 +1,309 @@
+---
+title: "رفع الملفات"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+## مقدمة
+
+رأينا عنصر إدخال الملف `<input type="file">` في درس عناصر الإدخال. أما هنا فنكمل الحلقة: كيف يصل الملف إلى الخادم، وكيف نحفظه، وكيف نعرضه بعد الرفع.
+
+الفرق عن البحث: الاستعلام نصّ في محدّدات الرابط، أما الملف فجسم **ثنائي** يُرسل في جسم الطلب.
+
+نشرح المثال: [`examples/file_upload/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/file_upload)
+
+```d2
+#| label: fig-upload-flow
+#| fig-cap: "رفع ثم حفظ ثم إعادة توجيه ثم عرض (Post/Redirect/Get)."
+#| fig-align: center
+
+direction: right
+
+post: "① POST\n/upload" {
+  style.fill: "#fff9c4"
+  style.border-radius: 8
+  style.bold: true
+}
+save: "② حفظ\nuploads/" {
+  style.fill: "#90caf9"
+  style.border-radius: 8
+  style.bold: true
+}
+redir: "③ 303\n→ /" {
+  style.fill: "#f8bbd0"
+  style.border-radius: 8
+  style.bold: true
+}
+show: "④ GET\nعرض الملف" {
+  style.fill: "#c8e6c9"
+  style.border-radius: 8
+  style.bold: true
+}
+
+post -> save -> redir -> show
+```
+
+
+## ملفات المشروع
+
+لاحظ أن شجرة المشروع بهذا الشكل:
+
+```text
+examples/
+└── file_upload/
+    ├── main.py
+    ├── templates/
+    └── uploads/
+```
+
+::: {.fragment}
+
+ونريد أن نعيِّن مكان القوالب ومستودع المرفوعات:
+
+```{.python filename="main.py"}
+BASE_DIR = Path(__file__).resolve().parent     # file_upload/
+UPLOAD_DIR = BASE_DIR / "uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
+templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
+```
+
+:::
+
+::: {.fragment}
+
+`__file__` هو مسار ملف بايثون الحالي (`main.py`). نحوّله إلى `Path`، ثم `.resolve()` يعطي المسار المطلق، و`.parent` يأخذ المجلد الحاوي — فيصير `BASE_DIR` مجلد التطبيق نفسه، لا مجلد التشغيل الحالي.
+
+منه نبني `uploads/` و`templates/` بجانب `main.py`، فنحفظ المرفوعات هناك.
+
+:::
+
+## المسارات والطرق {auto-animate=true}
+
+```{.python filename="main.py"}
+from starlette.applications import Starlette
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
+```
+
+## المسارات والطرق {auto-animate=true}
+
+```{.python filename="main.py"}
+from starlette.applications import Starlette
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
+
+routes = [
+    Route("/", home),
+    Route("/upload", upload_page, methods=["GET", "POST"]),
+    Mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR))),
+]
+app = Starlette(debug=True, routes=routes)
+```
+
+نربط الصفحة الرئيسية، ومسار الرفع، ونخدم الملفات المحفوظة تحت `/uploads` كما في درس خادم الويب مع `StaticFiles`.
+
+## المسارات والطرق {auto-animate=true}
+
+```{.python code-line-numbers="6-8" filename="main.py"}
+from starlette.applications import Starlette
+from starlette.routing import Mount, Route
+from starlette.staticfiles import StaticFiles
+
+routes = [
+    Route("/", home),
+    Route("/upload", upload_page, methods=["GET", "POST"]),
+    Mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR))),
+]
+app = Starlette(debug=True, routes=routes)
+```
+
+::: {.incremental}
+
+- الأصل في الطلب أنه على الطريقة `GET`: طلب **جلب** المورد من الخادم — تفتح مسارًا فيظهر لك صفحته أو ملفه.
+- أما `POST` فمعناها مختلف: طلب **إنشاء** مورد. هنا نرسل الملف في جسم الطلب ليُحفظ على الخادم كمورد جديد.
+- لاحظ التسمية: `/upload` **فعل** (ارفع)، بينما `/uploads` — بالجمع — اسم **المورد** نفسه (الملفات المرفوعة). فـ `GET /uploads/...` يعني: أرني هذا الملف.
+
+:::
+
+## الاستمارة {auto-animate=true}
+
+```{.html code-line-numbers="1-4" filename="upload-page.html"}
+<form action="/upload" method="post">
+  <input type="file" name="file" />
+  <button type="submit">رفع</button>
+</form>
+```
+
+استمارة تُرسل إلى `/upload` بطريقة `POST`، ومدخل ملف باسم `file`.
+
+## الاستمارة {auto-animate=true}
+
+```{.html code-line-numbers="4" filename="upload-page.html"}
+<form
+  action="/upload"
+  method="post"
+  enctype="multipart/form-data"
+>
+  <input type="file" name="file" />
+  <button type="submit">رفع</button>
+</form>
+```
+
+نضيف `enctype="multipart/form-data"`. بدونها لن يُرسل المتصفّح محتوى الملف.
+
+## لماذا multipart؟
+
+الترميز الافتراضي للاستمارات هو `application/x-www-form-urlencoded` — مناسب للحقول النصية.
+
+أما الملفات فتحتاج **استمارة متعددة الأجزاء** (`multipart/form-data`): أجزاء للنصوص وأجزاء للملفات الثنائية.
+
+الخاصية المسؤولة في HTML هي **ترميز الإرسال** (`enctype`).
+
+
+## الاستيرادات
+
+```{.python filename="main.py"}
+from pathlib import Path
+
+from starlette.templating import Jinja2Templates
+from starlette.requests import Request
+from starlette.responses import RedirectResponse
+```
+
+لاحظ أننا نفصل الاستيرادات التي منشؤها المكتبة المبنية (مثل: `Path`) بمسافة عن الاستيرادات المثبتة لاحقًا كما في المكتبات الزائدة (مثل: `starlette`).
+
+## قراءة الاستمارة {auto-animate=true}
+
+```{.python code-line-numbers="1-2" filename="main.py"}
+async def handle_upload(request: Request, redirect_to: str = "/"):
+    async with request.form() as form:
+```
+
+::: {.incremental}
+- الدالة **غير متزامنة** (`async`) لأن قراءة الجسم تنتظر I/O
+- نفتح الاستمارة بـ `async with request.form()`
+- راجع [Request Files في Starlette](https://starlette.dev/requests/#request-files)
+:::
+
+## قراءة الاستمارة {auto-animate=true}
+
+```{.python code-line-numbers="2-3" filename="main.py"}
+async def handle_upload(request: Request, redirect_to: str = "/"):
+    async with request.form() as form:
+        upload = form["file"]
+```
+
+الحقل `file` (كما سميناه) كائن من فئة `UploadFile`، ومن خصائصها:
+
+::: {.incremental}
+- `filename` — اسم الملف الأصلي
+- `content_type` — نوع المحتوى (MIME)
+- `size` — الحجم بالبايتات (إن توفّر)
+:::
+
+## الحفظ {auto-animate=true}
+
+```{.python code-line-numbers="4-6" filename="main.py"}
+async def handle_upload(request: Request, redirect_to: str = "/"):
+    async with request.form() as form:
+        upload = form["file"]
+        filename = Path(upload.filename or "unnamed").name
+        data = await upload.read()
+        (UPLOAD_DIR / filename).write_bytes(data)
+```
+
+نقرأ البايتات، ثم نكتبها في `uploads/`. نأخذ `.name` فقط حتى لا يُمرَّر مسار مثل `../../etc/passwd`، لأن ذلك تعدي.
+
+## إعادة التوجيه {auto-animate=true}
+
+```{.python code-line-numbers="1,7" filename="main.py"}
+async def handle_upload(request: Request, redirect_to: str = "/"):
+    async with request.form() as form:
+        upload = form["file"]
+        filename = Path(upload.filename or "unnamed").name
+        data = await upload.read()
+        (UPLOAD_DIR / filename).write_bytes(data)
+    return RedirectResponse(redirect_to, status_code=303)
+```
+
+بعد الحفظ لا نعرض صفحة من جواب الـ`POST` مباشرة. نرجع `RedirectResponse` برمز `303` (See Other) إلى `redirect_to` (الافتراضي `/`): فيتبع المتصفّح الوجهة بطلب `GET` جديد.
+
+الفائدة: إن حدّث المستخدم الصفحة بعد الرفع، يُعاد الـ`GET` فقط — لا يُرسل الملف مرة ثانية. هذا نمط يسمى: `Post -> Redirect -> Get`.
+
+## صفحة الرفع {auto-animate=true}
+
+```{.python code-line-numbers="1-4" filename="main.py"}
+async def upload_page(request: Request):
+    if request.method == "POST":
+        return await handle_upload(request, "/")
+    return templates.TemplateResponse(request, "upload-page.html", context={})
+```
+
+مسار واحد لـ `GET` و`POST`: العرض أو الحفظ.
+
+## الصفحة الرئيسية {auto-animate=true}
+
+```{.python code-line-numbers="1-6" filename="main.py"}
+async def home(request: Request):
+    return templates.TemplateResponse(
+        request,
+        "home.html",
+        context={"files": list_uploaded_names()},
+    )
+```
+
+بعد الرفع نعرض أسماء الملفات في `/` عبر قالب `home.html` عبر `list_uploaded_names()` حيث هي:
+
+::: {.fragment}
+
+```{.python}
+def list_uploaded_names() -> list[str]:
+    return sorted(
+        p.name
+        for p in UPLOAD_DIR.iterdir()
+        if p.is_file() and not p.name.startswith(".")
+    )
+```
+
+:::
+
+
+## حدود الأمان {auto-animate=true}
+
+```{.python code-line-numbers="2-6" filename="main.py"}
+async def handle_upload(request: Request, redirect_to: str = "/"):
+    async with request.form(
+    max_files=1000,              # معناه عدد أجزاء الملفات (وليس عدد الملفات)
+    max_fields=1000,             # كذلك: عدد أجزاء الحقول (وليس عدد الحقول)
+    max_part_size=1024 * 1024,   # سقف حجم الجزء الواحد
+) as form:
+```
+
+هذه **القيم الافتراضية** في Starlette عند `request.form()` — نصرح بها لنشرحها. وكل حد فيها يصد نوعًا من آليات **حجب الخدمة (Denial of Service - DoS)**: 
+
+::: {.incremental}
+- إن أردت تحديد سقف لحجم الملف المرفوع استعمل: `upload.size`.
+- أما **حجم الجزء** (`max_part_size`) فإنه يراعى فيه **عَرض النطاق الشبكي (Netowrk Bandwidth)**. إذْ تتم العمليَّة بتجزئة الملف ثم نقل هذه الأجزاء وتجميعها في الطرف الآخر.
+- عند التجاوز يرفع خطأ فيردّ الخادم غالبًا برمز **`400 Bad Request`**: ومعناه أن الطلب غير مقبول بسبب **صيغته أو حجمه** تتجاوز ما يسمح به الخادم، لا أن الخدمة تعطّلت.
+:::
+
+## التشغيل
+
+من مجلد المثال:
+
+```{.sh filename="terminal"}
+uvicorn main:app --reload
+```
+
+ثم افتح `/upload`، اختر ملفًا، وارفعه — ثم راقب ظهوره في `/`.
+
+
+::: {.fragment}
+
+في الدرس التالي (`examples/file_upload_v2/`) نحسّن واجهة الرفع (سحب وإفلات) ونبني **مستكشف ملفات** بالتصفية والفرز والحذف.
+
+:::
+
+
