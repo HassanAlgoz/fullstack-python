@@ -18,8 +18,8 @@ dir: rtl
    1. [تمرين: مقالة HTML مع CSS](modules/frontend/exercise.qmd)
 4. [اللغة الإجرائية (JavaScript)](modules/frontend/05_js.qmd)
 5. [الأحداث في جافاسكريبت](modules/frontend/06_js_events.qmd)
-6. [نموذج الأمان في جافاسكريبت](modules/frontend/08_js_io.qmd)
-7. [الواجهة البرمجية في المتصفح (Web APIs)](modules/frontend/09_js_libs.qmd)
+6. [نموذج الأمان في جافاسكريبت](modules/frontend/07_js_io.qmd)
+7. [الواجهة البرمجية في المتصفح (Web APIs)](modules/frontend/08_js_libs.qmd)
 
 ## خادم الويب
 
@@ -31,14 +31,12 @@ dir: rtl
 6. [إعادة الهيكلة](modules/web_server/06_refactor.qmd)
 7. [التوثيق](modules/web_server/07_doctests.qmd)
 8. [اختبار الوحدة](modules/web_server/08_unit_testing.qmd)
-9. [الجلسة (Cookies and Sessions)](modules/web_server/09_session.qmd)
-10. [اللاتزامن (Async I/O)](modules/web_server/10_async.qmd)
 
-## مخطط البيانات ولغة الاستعلام SQL
+## مخطط البيانات ولغة الاستعلام (SQL)
 
 1. [مخطط البيانات العلائقية](modules/database/02_relational_data_schema.qmd)
-2. [لغة SQL: DDL, DML, TCL](modules/database/03_sql_ddl_dml_tcl.qmd)
-3. [الاستعلام في لغة SQL](modules/database/04_sql_query.qmd)
+2. [لغة SQL](modules/database/03_sql_ddl_dml_tcl.qmd)
+3. [الاستعلام](modules/database/04_sql_query.qmd)
 
 ## تشغيل قاعدة البيانات
 
@@ -52,7 +50,13 @@ dir: rtl
 8. [متابعة تطورات المخطط](modules/database/12_migrations.qmd)
 9. [إنشاء مخطط البيانات ليعكس الواقع](modules/database/13_schema_design.qmd)
 
-## تنزيل الشرائح كملف PDF
+## تعدد المستخدمين
+
+1. [الجلسة (Cookies and Sessions)](modules/multi-user/09_session.qmd)
+2. [اللاتزامن (Async I/O)](modules/multi-user/10_async.qmd)
+3. Performance Profiling: pyinstrument
+
+## تنزيل الشرائح كملف (PDF)
 
 يمكن تصدير عروض Reveal إلى PDF عبر ورقة أنماط طباعة خاصة (تعمل في Google Chrome وChromium وFirefox).
 

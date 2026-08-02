@@ -1,0 +1,176 @@
+---
+title: "اللاتزامن"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+## المشكلة
+
+إطار `starlette` مبني ليكون لا تزامنيًّا (`async`). وهذه الكلمة تظهر كثيرًا في النصوص المرجعية؛ لذا وجب بيان معنى اللاتزامنية.
+
+## نوعا العمليات
+
+عمليات **حساب** (Computation): تنفّذها وحدة المعالجة المركزية (CPU) — الجمع والطرح، فصل النصوص ودمجها، الشرط والتكرار، والعد والمقارنة.
+
+عمليات **إدخال وإخراج** (I/O): تنفّذها الأجهزة المرتبطة — قراءة الملفات من التخزين، أو طلب بيانات عبر الشبكة.
+
+## الحاجة إلى اللاتزامن
+
+عمليات الحساب أسرع بآلاف وملايين المرّات من الإدخال والإخراج. عند طلب قاعدة البيانات، الأصل انتظار نهاية العملية قبل السطر التالي — إهدار لوقت المعالج.
+
+خوادم الويب تستقبل آلاف الطلبات؛ وهي عميل لقاعدة البيانات: ترسل وتنتظر حتى تجيب مستخدمها.
+
+## await
+
+آلية **اللاتزامن** (`async`) تمكّن المعالج من حفظ السطر عند `await` لخدمة عملاء آخرين إلى حين وصول الجواب — يتفقّد الحالة دون أن يشغله ذلك عن الباقين.
+
+## Sync مقابل Async
+
+![](assets/031_sync_vs_async.jpg){fig-align="center" height="360"}
+
+الفرق في وقت الانتظار بين آلية تزامنية (Sync. I/O) وآلية لا تزامنية (Async. I/O).
+
+## التثبيت
+
+نثبّت [`asyncpg`](https://pypi.org/project/asyncpg/) — سائق أسرع من [`psycopg`](https://www.psycopg.org/psycopg3/docs/index.html) في اللاتزامن:
+
+```{.sh}
+uv add SQLAlchemy asyncpg
+```
+
+## الاستيرادات
+
+```{.python filename="main.py"}
+from sqlalchemy.ext.asyncio import create_async_engine
+```
+
+## المحرّك
+
+```{.python filename="main.py"}
+engine = create_async_engine(
+    "postgresql+asyncpg://user:secret@127.0.0.1:5432/mydatabase",
+    echo=True,
+)
+```
+
+[`create_async_engine`](https://docs.sqlalchemy.org/en/20/orm/extensions/asyncio.html) لمحرّك لاتزامني؛ لاحظ `postgresql+asyncpg` في بداية نص الاتصال.
+
+## استيرادات الاستعلام
+
+```{.python filename="main.py"}
+from sqlalchemy import select
+from src.models import questions_table
+```
+
+## list_questions {auto-animate=true}
+
+```{.python code-line-numbers="1" filename="main.py"}
+async def list_questions():
+```
+
+الدالة نفسها تُوسَم بـ `async` لأنها ستنتظر عمليات إدخال/إخراج.
+
+## list_questions {auto-animate=true}
+
+```{.python code-line-numbers="2" filename="main.py"}
+async def list_questions():
+    async with engine.begin() as conn:
+```
+
+نفتح اتصالًا داخل سياق `async with`.
+
+## list_questions {auto-animate=true}
+
+```{.python code-line-numbers="3" filename="main.py"}
+async def list_questions():
+    async with engine.begin() as conn:
+        query = select(questions_table)
+```
+
+نبني استعلام الاختيار.
+
+## list_questions {auto-animate=true}
+
+```{.python code-line-numbers="2,4" filename="main.py"}
+async def list_questions():
+    async with engine.begin() as conn:
+        query = select(questions_table)
+        result = await conn.execute(query)
+```
+
+ننفّذ الاستعلام بـ `await` — هنا يتوقّف المعالج لخدمة طلبات أخرى.
+
+## list_questions {auto-animate=true}
+
+```{.python code-line-numbers="4-6" filename="main.py"}
+async def list_questions():
+    async with engine.begin() as conn:
+        query = select(questions_table)
+        result = await conn.execute(query)
+        rows = result.fetchall()
+        return rows
+```
+
+نجلب الصفوف ونرجعها.
+
+## asyncio
+
+هذه الدوال لها طبيعة مختلفة عند الاستدعاء؛ آلية اللاتزامن تتحكّم بالتنفيذ عبر [`asyncio`](https://docs.python.org/3/library/asyncio.html). لن ندخل في التفاصيل؛ نتركها لـ `starlette`.
+
+## في Starlette
+
+في `starlette`: ضع `async` قبل دوال المسارات، و`await` عند استدعاء دوال معرَّفة بـ `async def`.
+
+## الاستيرادات
+
+```{.python filename="main.py"}
+from starlette.responses import HTMLResponse, RedirectResponse
+from starlette.templating import Jinja2Templates
+from starlette.requests import Request
+```
+
+## المدبّر {auto-animate=true}
+
+```{.python code-line-numbers="1" filename="main.py"}
+async def home(request: Request):
+```
+
+مدبّر المسار الرئيسي لا تزامني.
+
+## المدبّر {auto-animate=true}
+
+```{.python code-line-numbers="2" filename="main.py"}
+async def home(request: Request):
+    questions = await list_questions()
+```
+
+نستدعي `list_questions` بـ `await` لأنها `async def`.
+
+## المدبّر {auto-animate=true}
+
+```{.python code-line-numbers="2-8" filename="main.py"}
+async def home(request: Request):
+    questions = await list_questions()
+    return templates.TemplateResponse(
+        "home.html",
+        context={
+            "request": request,
+            "questions": questions,
+        },
+    )
+```
+
+نمرّر الأسئلة في سياق القالب.
+
+## المسارات والتطبيق
+
+```{.python filename="main.py"}
+routes = [
+    Route("/", endpoint=home, methods=["GET"]),
+]
+
+app = Starlette(debug=True, routes=routes)
+```
+
+ربط المسار وإنشاء التطبيق — كما اعتدنا.

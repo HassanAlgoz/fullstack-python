@@ -1,0 +1,310 @@
+---
+title: "الجلسة"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+## ناقل عديم الحالة
+
+الأصل في بروتوكول HTTP أنه **ناقل عديم الحالة** (Stateless): كل طلب مستقلٌّ عما قبله، ويجب أن يتضمَّن جميع المعلومات اللازمة.
+
+مثلاً: اسم المستخدم وكلمة المرور يجب أن تكونا في الطلب الأول والثاني. لذلك وُجد مفهوم **الجلسة** (Session) لجمع طلبات العميل في سياق واحد.
+
+## قبل تسجيل الدخول
+
+أمور تتعلق بحالة التطبيق لكل عميل، **حتى قبل تسجيل الدخول**:
+
+- إعدادات العرض: حجم الخط، الوضع الداكن، ترتيب القوائم، اللغة، العملة، …
+- عربة التسوق: منتجات أُضيفت قبل الشراء (حتى بلا حساب)
+
+## ذاكرة أوسع
+
+من منافع التصميم: **ذاكرة أوسع** — لا حاجة للخادم أن يحتفظ بمعلومات كل العملاء؛ كل عميل معه ما يلزم لخدمته، فيتّسع الخادم لعدد أكبر.
+
+## توزيع الجهد
+
+**توزيع الجهد**: أكثر من خادم يخدم نفس العميل بين طلب وآخر؛ و**وسيط عكسي** (Reverse Proxy) يلعب دور **موزِّع الجهد** (Load Balancer).
+
+## ملفات تعريف الارتباط
+
+**ملفات تعريف الارتباط** (Cookies): أصلها Magic Cookies — تمرير شيء من طرف لآخر ثم ردّه كما هو دون عبث؛ كالوثائق الحكومية.
+
+الخادم يأمر المتصفِّح بحفظ معلومات تُرسل في كل طلب. ويمكن ضمان السلامة (Integrity) بتوقيع — وهذا في درس الحماية إن شاء الله.
+
+## الـCookies في Starlette
+
+نتصور صفحة ضبط عبر الـ[Cookies](https://starlette.dev/requests/#cookies) في `starlette`:
+
+1. الوضع الداكن (`dark_mode`)
+2. واللغة (`language`)
+
+## القالب {auto-animate=true}
+
+```{.html code-line-numbers="1-3" filename="settings.html"}
+<h1>Settings</h1>
+<form method="POST" action="/settings">
+</form>
+```
+
+عنوان الصفحة واستمارة بـ `method="POST"` على المسار `/settings`.
+
+## القالب {auto-animate=true}
+
+```{.html code-line-numbers="3-7" filename="settings.html"}
+<h1>Settings</h1>
+<form method="POST" action="/settings">
+  <div>
+    <label for="dark_mode">Dark Mode</label>
+    <input type="checkbox" name="dark_mode"
+      {% if dark_mode == "on" %}checked{% endif %}>
+  </div>
+</form>
+```
+
+خانة اختيار للوضع الداكن؛ تُعلَّم إن كانت القيمة `"on"`.
+
+## القالب {auto-animate=true}
+
+```{.html code-line-numbers="3-9" filename="settings.html"}
+      {% if dark_mode == "on" %}checked{% endif %}>
+  </div>
+  <div>
+    <label for="language">Language</label>
+    <select name="language">
+      {% for language_code in languages.keys() %}
+      <option value="{{ language_code }}" {% if language_code == selected_language_code %}selected{% endif %}>{{ languages[language_code] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+```
+
+قائمة منسدلة للغة من قاموس `languages`، مع تحديد الخيار الحالي.
+
+## القالب {auto-animate=true}
+
+```{.html code-line-numbers="8-10" filename="settings.html"}
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit">Save</button>
+</form>
+<a href="/settings/demo">Settings Demo</a>
+```
+
+زر الحفظ ورابط لصفحة العرض (`demo`).
+
+## نتيجة الصفحة
+
+![](assets/028_settings_edit.png){fig-align="center" height="320"}
+
+## method
+
+خصّصنا الاستمارة بـ `method` — نوع الطلب على نفس المسار:
+
+1. `request.method == "GET"`: الأصل؛ زيارة الصفحة
+2. `request.method == "POST"`: تسليم الاستمارة
+
+## الاستيرادات
+
+```{.python filename="main.py"}
+from starlette.applications import Starlette
+from starlette.requests import Request
+from starlette.responses import RedirectResponse
+from starlette.routing import Route
+from starlette.templating import Jinja2Templates
+```
+
+ما نحتاجه من Starlette، بما فيه `RedirectResponse` للتحويل بعد الحفظ.
+
+## معالج القوالب
+
+```{.python filename="main.py"}
+templates = Jinja2Templates(directory="templates")
+```
+
+كائن `templates` يشير إلى مجلد القوالب.
+
+## البيانات
+
+```{.python filename="main.py"}
+languages = {
+    "en": "English",
+    "ar": "Arabic",
+}
+```
+
+قاموس اللغات المعروضة في القائمة المنسدلة.
+
+## GET {auto-animate=true}
+
+```{.python code-line-numbers="1" filename="main.py"}
+async def settings(request: Request):
+```
+
+نعرّف المدبّر لا تزامنيًّا (`async`) — سيأتي بيان ذلك لاحقًا.
+
+## GET {auto-animate=true}
+
+```{.python code-line-numbers="2-4" filename="main.py"}
+async def settings(request: Request):
+    if request.method == "GET":
+        dark_mode = request.cookies.get("dark_mode", "off")
+        language_code = request.cookies.get("language", "en")
+```
+
+عند الزيارة: نقرأ الـCookies؛ وإن لم توجد نفترض القيمة الافتراضية بـ `get(key, default)`.
+
+## GET {auto-animate=true}
+
+```{.python code-line-numbers="1-2,4-9" filename="main.py"}
+        dark_mode = request.cookies.get("dark_mode", "off")
+        language_code = request.cookies.get("language", "en")
+        return templates.TemplateResponse(
+            "visitor/settings.html",
+            {
+                "request": request,
+                "dark_mode": dark_mode,
+                "languages": languages,
+                "selected_language_code": language_code,
+            },
+        )
+```
+
+نملأ القالب بالسياق: الوضع الداكن، اللغات، واللغة المختارة.
+
+## POST {auto-animate=true}
+
+```{.python code-line-numbers="1" filename="main.py"}
+    elif request.method == "POST":
+```
+
+فرع إرسال الاستمارة عند الضغط على `Save`.
+
+## POST {auto-animate=true}
+
+```{.python code-line-numbers="2-4" filename="main.py"}
+    elif request.method == "POST":
+        form = await request.form()
+        dark_mode = form.get("dark_mode", "off")
+        language_code = form.get("language", "en")
+```
+
+نقرأ حقول الاستمارة بـ `await request.form()` ثم `form.get`.
+
+## POST {auto-animate=true}
+
+```{.python code-line-numbers="2-4,6-7" filename="main.py"}
+    elif request.method == "POST":
+        form = await request.form()
+        dark_mode = form.get("dark_mode", "off")
+        language_code = form.get("language", "en")
+
+        response = RedirectResponse(
+            url="/settings/demo", status_code=303
+        )
+```
+
+ننشئ جوابًا يحوِّل المستخدم لصفحة العرض (`demo`) برمز `303`.
+
+## POST {auto-animate=true}
+
+```{.python code-line-numbers="5-9" filename="main.py"}
+        dark_mode = form.get("dark_mode", "off")
+        language_code = form.get("language", "en")
+
+        response = RedirectResponse(
+            url="/settings/demo", status_code=303
+        )
+        response.set_cookie(key="dark_mode", value=dark_mode)
+        response.set_cookie(key="language", value=language_code)
+        return response
+```
+
+نضع الـCookies على الجواب ثم نرجعه — فيحفظها المتصفِّح ويرسلها لاحقًا.
+
+## صفحة العرض
+
+```{.html filename="settings_demo.html"}
+<h1>Settings Demo</h1>
+
+<p>Dark Mode: {{ dark_mode }}</p>
+<p>Language: {{ languages[language] }}</p>
+```
+
+قالب بسيط يعرض القيم المحفوظة.
+
+## settings_demo {auto-animate=true}
+
+```{.python code-line-numbers="1" filename="main.py"}
+def settings_demo(request: Request):
+```
+
+مدبّر صفحة العرض.
+
+## settings_demo {auto-animate=true}
+
+```{.python code-line-numbers="2-9" filename="main.py"}
+def settings_demo(request: Request):
+    return templates.TemplateResponse(
+        "visitor/settings_demo.html",
+        {
+            "request": request,
+            "dark_mode": request.cookies.get("dark_mode", "off"),
+            "language": request.cookies.get("language", "en"),
+            "languages": languages,
+        },
+    )
+```
+
+نقرأ الـCookies (بقيم ابتدائية إن لم توجد) ونمرّرها للقالب.
+
+## نتيجة العرض
+
+![](assets/029_settings_demo.png){fig-align="center" height="320"}
+
+## المسارات
+
+```{.python filename="main.py"}
+routes = [
+    Route("/settings", settings, methods=["GET", "POST"]),
+    Route("/settings/demo", settings_demo, methods=["GET"]),
+]
+```
+
+نربط المدبّرين بالمسارات، ونحدّد الطرائق المسموحة بـ `methods`.
+
+## التطبيق
+
+```{.python filename="main.py"}
+app = Starlette(
+    debug=True,
+    routes=routes,
+)
+```
+
+ننشئ تطبيق Starlette بالمسارات.
+
+## التشغيل
+
+```{.sh}
+uvicorn main:app --reload
+```
+
+## أدوات المطور
+
+يمكنك معرفة الـCookies عبر **أدوات المطور** (DevTools):
+
+1. استخدم اختصار لوحة المفاتيح:
+   - في وندوز وليكنس: `F12` أو `Ctrl + Shift + I`
+   - في ماك أو إس: `Cmd + Option + I`
+2. انتقل إلى لوحة التطبيق (Application)
+3. ابحث عن التخزين (Storage) وستجد Cookies
+
+## DevTools
+
+![](assets/030_brave_devtools.png){fig-align="center" height="360"}
+
+## خلاصة
+
+وبهذا يتبيَّن لنا آلية حفظ بيانات تطبيق الويب المختصَّة بجلسة عميل ما.
