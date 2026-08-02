@@ -13,3 +13,4 @@ Consult the following table when reviewing terminologies and translations of the
 | روابط ويكي / ويكي لينك | روابط داخلية |
 | تحكم بالإصدارات للمحتوى بمعنى Git فقط | التحكم بالإصدارات (حفظ نسخ التعديلات) |
 | ويزيويغ / ما تراه ما تحصل | محرر مرئي (WYSIWYG) |
+| غير متراكم الأثر / أثر لا تراكمي / عديم الأثر عند التكرار | أثر واحد (Idempotent) |

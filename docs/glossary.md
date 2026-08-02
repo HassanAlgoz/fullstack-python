@@ -165,8 +165,34 @@
 | **Domain**: Server location name | **النطاق**: اسم موضع الخادم |
 | **Path**: Address part after the domain | **المسار**: جزء العنوان بعد النطاق |
 | **HTTP method**: Verb that says what to do with the resource (e.g. GET, POST) | **طريقة HTTP**: فعل يحدد المطلوب من المورد (مثل GET وPOST) |
-| **GET**: Fetch/read a resource from the server (the default kind of request) | **GET**: جلب المورد من الخادم (الأصل في الطلب) |
-| **POST**: Request creation of a resource (e.g. save an uploaded file) | **POST**: طلب إنشاء مورد (مثل حفظ ملف مرفوع) |
+| **GET**: Retrieve a single resource from its URI | **GET**: جلب مورد واحد من عنوانه |
+| **POST**: Create a new resource in an existing collection | **POST**: إنشاء مورد جديد داخل مجموعة موجودة |
+| **PUT**: Replace a resource entirely (full replacement) | **PUT**: استبدال المورد كاملًا |
+| **PATCH**: Update fields on a resource (partial update; preferred over PUT) | **PATCH**: تحديث حقول في المورد (تحديث جزئي؛ مفضّل على PUT) |
+| **DELETE**: Delete a resource at its URI | **DELETE**: حذف المورد من عنوانه |
+| **Idempotent**: Repeating an action has the same effect as doing it once | **أثر لا تراكمي**: تكرار الإجراء يعطي نفس أثر تشغيله مرة واحدة |
+| **HTTP status code**: Numeric code in the response that classifies the outcome | **رمز حالة HTTP**: رقم في الجواب يصنّف نتيجة الطلب |
+| **2xx Success**: Request succeeded | **2xx نجاح**: الطلب نجح |
+| **200 OK**: Content is ready | **200 حسنًا**: المحتوى جاهز |
+| **201 Created**: A new resource was created (often after POST) | **201 أُنشئ**: مورد جديد (غالبًا بعد POST) |
+| **204 No Content**: Success with no response body (e.g. after DELETE) | **204 بلا محتوى**: نجح الطلب دون جسم للإرجاع |
+| **3xx Redirection**: Further action needed to reach the resource | **3xx توجيه**: يلزم إجراء إضافي للوصول إلى المورد |
+| **301 Moved Permanently**: Resource moved to a permanent new URL | **301 نُقل دائمًا**: عنوان دائم جديد |
+| **302 Found**: Temporary redirect | **302 توجيه مؤقت**: إعادة توجيه مؤقتة |
+| **303 See Other**: Redirect then fetch the target with GET | **303 انظر غيره**: اتبع الوجهة بـ GET |
+| **304 Not Modified**: Use the cached copy | **304 لم يُعدَّل**: استخدم النسخة في الحافظة |
+| **4xx Client error**: Problem with the request | **4xx مشكلة عند العميل**: خلل في الطلب |
+| **400 Bad Request**: Missing or invalid sent data | **400 طلب خاطئ**: بيانات ناقصة أو غير صالحة |
+| **401 Unauthorized**: Missing or invalid credentials | **401 غير مصرَّح**: المفتاح مفقود أو غير صالح |
+| **403 Forbidden**: Authenticated but not allowed for this resource | **403 مَحْظُور**: مصرَّح لكن ليس إلى ما قصدت |
+| **404 Not Found**: Resource does not exist | **404 غير موجود**: المورد غير موجود |
+| **429 Too Many Requests**: Rate limit exceeded | **429 طلبات كثيرة جدًا**: تجاوز الحد المسموح |
+| **5xx Server error**: Problem on the server side | **5xx مشكلة عند الخادم**: خلل في جهة الخادم |
+| **500 Internal Server Error**: Unspecified server-side failure | **500 خطأ داخلي**: خطأ عام غير محدد في الخادم |
+| **502 Bad Gateway**: Proxy got an invalid response from another server | **502 بوابة سيئة**: الوسيط تلقى ردًا غير صالح من خادم آخر |
+| **503 Service Unavailable**: Temporarily unavailable (load or maintenance) | **503 خدمة غير متاحة**: ضغط عالي أو صيانة |
+| **504 Gateway Timeout**: Timed out waiting for another server | **504 انتهت مهلة البوابة**: انتظار رد من خادم آخر طال أكثر من اللازم |
+| **Cache**: Stored copy of a response for reuse | **الحافظة**: نسخة مخزّنة من الجواب لإعادة استخدامها |
 | **Protocol**: Communication rules (e.g. HTTP/HTTPS) | **بروتوكول**: قواعد التواصل (مثل HTTP/HTTPS) |
 | **Hypermedia Controls**: Links, forms, and media that drive HTTP | **عناصر التحكم**: روابط واستمارات وصور تتفاعل مع HTTP |
 | **Web Server**: Receives HTTP and responds | **خادم الويب**: يستقبل HTTP ويرد عليه |

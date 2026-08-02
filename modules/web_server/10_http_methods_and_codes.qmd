@@ -1,0 +1,210 @@
+---
+title: "بروتوكول HTTP"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+## بروتوكول HTTP
+
+**بروتوكول HTTP** هو قواعد المراسلة بين خادم وعميله لخدمته في الاستفادة من الموارد على شبكة الإنترنت.
+
+**والمورد (Resource)**هو كل ما يمكن الوصول إليه عبر الشبكة. مثل الصفحات أو الصور أو أي ملفات.
+
+وفيه تعريف لعدة أمور منها:
+
+- **رسالة الطلب (Request Message)** أصلها العميل؛ أي: المتصفح.
+- **رسالة الجواب (Response Message)** يرجع بها الخادم ردًّا على رسالة طلب.
+
+ولكل واحد منهما أنواع.
+
+## خريطة الدرس
+
+```d2
+#| label: fig-http-overview
+#| fig-cap: "HTTP Message"
+#| fig-align: center
+
+direction: right
+
+response: "الجواب (Response)" {
+  style.bold: true
+  style.border-radius: 10
+  style.fill: "#f3e5f5"
+
+  s2: "2xx Success" {
+    style.fill: "#c8e6c9"
+    style.border-radius: 6
+  }
+  s3: "3xx Redirect" {
+    style.fill: "#b2dfdb"
+    style.border-radius: 6
+  }
+  s4: "4xx Client Error" {
+    style.fill: "#ffcdd2"
+    style.border-radius: 6
+  }
+  s5: "5xx Server Error" {
+    style.fill: "#e1bee7"
+    style.border-radius: 6
+  }
+}
+
+message: "رسالة HTTP\n(Message)" {
+  style.bold: true
+  style.border-radius: 10
+  style.fill: "#e3f2fd"
+}
+
+request: "الطلب (Request)" {
+  style.bold: true
+  style.border-radius: 10
+  style.fill: "#fff9c4"
+
+  get: GET {
+    style.border-radius: 6
+  }
+  post: POST {
+    style.border-radius: 6
+  }
+  delete: DELETE {
+    style.border-radius: 6
+  }
+  put: PUT {
+    style.border-radius: 6
+  }
+  patch: PATCH {
+    style.border-radius: 6
+  }
+}
+
+response -- message -- request
+```
+
+# الطلب (Request)
+
+## أنواع الطلب
+
+طريقة الطلب  **HTTP Request Method** هي نوعه، ونربطها غالبًا بعمليات **CRUD** (Create, Read, Update Delete)؛ أي الإنشاء والقراءة والتعديل والحذف:
+
+::: {.incremental}
+- `GET`  **قراءة**: يجلب موردًا
+- `POST`  **إنشاء**: ينشئ موردًا جديدًا
+- `DELETE`  **حذف**: يحذف المورد
+- `PUT`  **تحديث باستبدال**: يستبدل المورد كاملًا
+- `PATCH`  **تحديث جزئي**: يغيّر حقولًا في المورد
+:::
+
+## أمثلة على المسارات
+
+| الطلب | الدلالة |
+|:------|--------:|
+| `GET /authors/123/books` | جلب قائمة كتب المؤلف 123 مرتبة بتاريخ النشر |
+| `GET /authors/123/books/45` | جلب الكتاب 45 للمؤلف 123 |
+| `POST /authors/123/books` | إنشاء كتاب جديد للمؤلف 123 |
+| `PUT /books/45` | تحديث الكتاب 45 |
+| `DELETE /books/45` | حذف الكتاب 45 |
+
+## تمثيل الموارد
+
+يمكن تصور الموارد بما تم تحديده بالمسارات المتداخلة بهذا الشكل:
+
+```d2
+#| label: fig-path-tree
+#| fig-cap: "تصور للموارد المحددة بالمسارات."
+#| fig-align: center
+#| height: 512
+
+direction: down
+
+root: / {
+  style.bold: true
+  style.border-radius: 8
+
+  authors: authors {
+    style.border-radius: 8
+
+    a123: "123" {
+      style.border-radius: 8
+
+      books_under_author: books {
+        style.border-radius: 8
+
+        book45_nested: "45" {
+          style.border-radius: 8
+        }
+      }
+    }
+  }
+
+  books_top: books {
+    style.border-radius: 8
+
+    book45_top: "45" {
+      style.border-radius: 8
+    }
+  }
+}
+```
+
+وهذه الموارد ربما كانت بشكل آخر، ويُرجَعُ فيها إلى العرف والاتفاق. ومن معايير تحديدها [مرجع AIP التابع لجوجل](https://google.aip.dev/).
+
+# الجواب (Response)
+
+## أنواع الجواب
+
+يجيب الخادم برمز حالة HTTP. نجمع الرموز في أربع عائلات:
+
+::: {.incremental}
+
+- [**نجاح** (2xx)]{style="color: #2e7d32;"}
+- [**توجيه** (3xx)]{style="color: #00796b;"}
+- [**مشكلة عند العميل** (4xx)]{style="color: #c62828;"}
+- [**مشكلة عند الخادم** (5xx)]{style="color: #4a148c;"}
+
+:::
+
+## [نجاح]{style="color: #2e7d32;"}
+
+::: {style="border-right: 8px solid #2e7d32; background: #e8f5e9; padding: 0.8em 1em;"}
+
+- **[200 OK](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/200)**: **حسنًا؛** المحتوى جاهز.
+- **[201 Created](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/201)**: **أُنشئ؛** مورد جديد (غالبًا بعد `POST`).
+- **[204 No Content](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/204)**: **بلا محتوى؛** نجح الطلب دون جسم للإرجاع (مثلًا بعد `DELETE`).
+
+:::
+
+## [توجيه]{style="color: #00796b;"}
+
+::: {style="border-right: 8px solid #00796b; background: #e0f2f1; padding: 0.8em 1em;"}
+
+- **[301 Moved Permanently](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301)**: **نُقل دائمًا؛** عنوان دائم جديد.
+- **[302 Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/302)**: **نُقل مؤقتًا**.
+- **[303 See Other](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/303)**: **انظر غيره؛** اتبع الوجهة بـ `GET` (تذكر نمط Post/Redirect/Get في درس الرفع).
+- **[304 Not Modified](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/304)**: **لم يُعدَّل؛** استخدم النسخة في **الحافظة (Cache)**؛ إذْ لا جديد.
+
+:::
+
+## [مشكلة عند العميل]{style="color: #c62828;"}
+
+::: {style="border-right: 8px solid #c62828; background: #ffebee; padding: 0.8em 1em;"}
+
+- **[400 Bad Request](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/400)**: **طلب خاطئ؛** البيانات المُرسلة ناقصة أو غير صالحة.
+- **[401 Unauthorized](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401)**: **غير مصرَّح؛** المفتاح مفقود أو غير صالح.
+- **[403 Forbidden](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403)**: **مَحْظُور؛** مصرَّح لكن ليس إلى ما قصدت.
+- **[404 Not Found](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404)**: **غير موجود**.
+- **[429 Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)**: **طلبات كثيرة جدًا**.
+
+:::
+
+## [مشكلة عند الخادم]{style="color: #4a148c;"}
+
+::: {style="border-right: 8px solid #4a148c; background: #f3e5f5; padding: 0.8em 1em;"}
+
+- **[500 Internal Server Error](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/500)**: **خطأ داخلي؛** خطأ عام غير محدد في الخادم.
+- **[502 Bad Gateway](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/502)**: **بوابة سيئة؛** الوسيط تلقى ردًا غير صالح من خادم آخر.
+- **[503 Service Unavailable](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503)**: **خدمة غير متاحة؛** ضغط عالي أو صيانة.
+- **[504 Gateway Timeout](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/504)**: **انتهت مهلة البوابة؛** انتظار رد من خادم آخر طال أكثر من اللازم.
+
+:::
+
