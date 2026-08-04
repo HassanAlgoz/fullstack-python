@@ -15,12 +15,15 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@3
   --w4-code-block-bg: #fcfcfc;
 }
 
-/* Make inline code stand out without affecting fenced code blocks. */
+/* Make inline code stand out without affecting fenced code blocks.
+   Isolate as LTR so English tokens keep left-to-right order in RTL prose. */
 :not(pre) > code {
   background-color: rgba(120, 120, 120, 0.14);
   border: 1px solid rgba(120, 120, 120, 0.18);
   border-radius: 0.3rem;
   padding: 0.12rem 0.35rem;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 /* Slightly increase fenced code block readability. */
@@ -73,7 +76,7 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@3
   min-width: 0;
 }
 
-/* Keep fenced code LTR even on RTL pages/slides. */
+/* Keep fenced code blocks LTR even on RTL pages/slides. */
 pre,
 div.sourceCode,
 .reveal pre,
