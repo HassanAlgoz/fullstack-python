@@ -394,6 +394,93 @@ HTML فقط. لا حاجة لتحليل JSON، أو إطار واجهة أمام
 
 يفيد هذا مع رسائل الحالة والعدّادات  والتنبيهات في شريط التنقل ليكون **جوابٌ واحدٌ** كافيًا لتحديث أكثر من موضع.
 
+
+## الجواب بقطعة من HTML
+
+أجوبة طلبات **AJAX** من **htmx** هي **HTML** — غالبًا **جزء (fragment)** يُبدَّل عند **الهدف (target)**.
+
+```html
+<!-- كامل الجواب -->
+<li>رسالة جديدة</li>
+```
+
+لكن أحيانًا تريد أن تختار من الرد جزءًا منه، لا أن تستبدل به كله الهدف.
+
+## اختيار الجزء ([`hx-select`](https://four.htmx.org/reference/attributes/hx-select))
+
+حين يكون الجواب **صفحة كاملة**:
+
+```{.html code-line-numbers="2-5"}
+<header>يُتجاهَل</header>
+<section id="info-detail">
+  <h2>Details</h2>
+  <p>هذا القسم فقط يُختار.</p>
+</section>
+<footer>يُتجاهَل أيضًا</footer>
+```
+
+::: {.fragment}
+
+نختار منه باستعمال [`hx-select`](https://four.htmx.org/reference/attributes/hx-select) الجزء المراد التبديل به:
+
+```{.html code-line-numbers="3"}
+<button hx-get="/info"
+        hx-target="#result"
+        hx-select="#info-detail">
+  Get Info
+</button>
+
+<div id="result"></div>
+```
+
+:::
+
+## الجواب بلا محتوى
+
+أحيانًا لا تريد أي استبدال، لكن ربما تريد إطلاق **حدث (event)** في المتصفح.
+
+استعمل الرمز `204` لمثل ذلك؛ وسيتم تجاهل المحتوى.
+
+## الاستبدال الشرطي حسب رمز الحالة
+
+افتراضيًا، يستبدل **htmx** المحتوى لجميع أجوبة HTTP ما عدا **204** و**304**.
+
+يشمل ذلك أجوبة الخطأ (**4xx**، **5xx**).
+
+يمكن تخصيص ذلك بـ
+
+1. استعمال الخاصية [`hx-status`](https://four.htmx.org/reference/attributes/hx-status)
+2. أو ضبط [`htmx.config.noSwap`](https://four.htmx.org/reference/config/htmx-config-noSwap).
+
+---
+
+### مثال: استمارة مع أهداف متعددة
+
+```{.html code-line-numbers="2-5,10-12"}
+<form hx-post="/submit"
+      hx-target="#result"
+      hx-status:422="target:#validation-errors"
+      hx-status:500="target:#server-error"
+      hx-status:503="none">
+    <input name="email">
+    <button type="submit">Submit</button>
+</form>
+
+<div id="result"></div>
+<div id="validation-errors"></div>
+<div id="server-error"></div>
+```
+
+::: {.incremental}
+
+- أجوبة **2xx** تُستبدَل في **`#result`** (السلوك الافتراضي)
+- **422** تُستبدَل في **`#validation-errors`**
+- **500** تُستبدَل في **`#server-error`**
+- **503** لا يحدث استبدال
+
+:::
+
+
 ## أمثلة htmx
 
 المشروع يتضمن أمثلة منظّمة في مجلدات مستقلة:
