@@ -1,0 +1,581 @@
+---
+title: "عناصر التحكم"
+subtitle: "htmx"
+author: "حسان بن أنس القوز"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+## عناصر التحكم (Hypermedia Controls)
+
+**htmx** يوسّع HTML بخصائص تتحكم في كيفية إرسال الطلبات وكيف تُحدَّث الصفحة بالجواب.
+
+---
+
+### إرسال الطلبات (Making Requests)
+
+أضف [`hx-get`](https://four.htmx.org/reference/attributes/hx-get) إلى عنصر؛ فيُرسل طلب **AJAX** عند النقر عليه.
+
+## HTML لديك
+
+```{.html}
+<button hx-get="/messages">
+    Load Messages
+</button>
+```
+
+## ما يعيده الخادم
+
+```{.html}
+<div>You have 3 new messages</div>
+```
+
+## ما يراه المستخدم
+
+```{.html}
+<button hx-get="/messages">
+    <div>You have 3 new messages</div>
+</button>
+```
+
+::: {.fragment}
+الجواب **استبدل** محتوى الزر. لا حاجة لـ JavaScript.
+:::
+
+## كيف يعمل؟
+
+| الخطوة | ماذا يحدث |
+|:------|:----------|
+| 1. المستخدم ينقر الزر | htmx يعترض النقرة |
+| 2. htmx يرسل الطلب | طلب **GET** إلى `/messages` |
+| 3. الخادم يجيب | HTML (وليس JSON) |
+| 4. htmx يحدّث الصفحة | يبدّل HTML داخل الزر |
+
+```d2
+#| label: fig-hx-get-flow
+#| fig-cap: "تدفّق hx-get من النقرة إلى التبديل."
+#| fig-align: center
+
+direction: right
+
+s1: "① نقرة\nالمستخدم" {
+  style.fill: "#fff9c4"
+  style.border-radius: 8
+  style.bold: true
+}
+s2: "② htmx\nGET /messages" {
+  style.fill: "#90caf9"
+  style.border-radius: 8
+  style.bold: true
+}
+s3: "③ الخادم\nHTML" {
+  style.fill: "#f8bbd0"
+  style.border-radius: 8
+  style.bold: true
+}
+s4: "④ تبديل\n(Swap)" {
+  style.fill: "#c8e6c9"
+  style.border-radius: 8
+  style.bold: true
+}
+
+s1 -> s2 -> s3 -> s4
+```
+
+::: {.notes}
+أمثلة حيّة: [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) — مسار `/messages`.
+:::
+
+## طرق HTTP (HTTP Methods)
+
+استخدم [`hx-get`](https://four.htmx.org/reference/attributes/hx-get)، [`hx-post`](https://four.htmx.org/reference/attributes/hx-post)، [`hx-put`](https://four.htmx.org/reference/attributes/hx-put)، [`hx-patch`](https://four.htmx.org/reference/attributes/hx-patch)، [`hx-delete`](https://four.htmx.org/reference/attributes/hx-delete) لعمليات مختلفة:
+
+```{.html}
+<button hx-get="/users">Load Users</button>
+<button hx-post="/users">Create User</button>
+<button hx-put="/users/1">Update User</button>
+<button hx-patch="/users/1">Patch User</button>
+<button hx-delete="/users/1">Delete User</button>
+```
+
+::: {.fragment}
+كل خاصية تجمع **المسار** و**طريقة HTTP**. أو استخدم [`hx-action`](https://four.htmx.org/reference/attributes/hx-action) و[`hx-method`](https://four.htmx.org/reference/attributes/hx-method) لفصلهما — مفيد عندما تكون الطريقة ديناميكية، أو لـ **التحسين التدريجي (Progressive Enhancement)** مع `action`/`method` الأصليين.
+:::
+
+## أنماط شائعة (Common Patterns)
+
+### تحميل بيانات عند النقر
+
+```{.html}
+<button hx-get="/profile">View Profile</button>
+```
+
+### إرسال استمارة
+
+```{.html}
+<form hx-post="/contact">
+    <input name="email" type="email">
+    <button type="submit">Send</button>
+</form>
+```
+
+::: {.fragment}
+الاستمارة تُرسل عبر AJAX بدل إعادة تحميل الصفحة كاملة.
+:::
+
+::: {.notes}
+مثال حي: [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) — مسار `/contact`.
+:::
+
+### حذف عنصر
+
+```{.html}
+<button hx-delete="/items/5">Delete Item</button>
+```
+
+## ما يُرسَل (What Gets Sent)
+
+htmx يرسل طلبات HTTP قياسية:
+
+### الطلب إلى الخادم
+
+```http
+GET /messages HTTP/1.1
+HX-Request: true
+HX-Target: button
+```
+
+::: {.fragment}
+htmx يضيف **رؤوسًا مخصّصة (Custom Headers)** — مثل [`HX-Request`](https://four.htmx.org/reference/headers/HX-Request) و[`HX-Target`](https://four.htmx.org/reference/headers/HX-Target) — ليعرف الخادم أنه طلب htmx.
+:::
+
+### جواب الخادم
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<div>You have 3 new messages</div>
+```
+
+HTML فقط. لا حاجة لتحليل JSON.
+
+---
+
+## المُحفِّزات (Triggers)
+
+::: {.incremental}
+- `input` و`textarea` و`select` — الحدث الافتراضي: `change`
+- `form` — الحدث الافتراضي: `submit`
+- غير ذلك — الحدث الافتراضي: `click`
+:::
+
+### تغيير السلوك
+
+استخدم خاصية **[`hx-trigger`](https://four.htmx.org/reference/attributes/hx-trigger)** لتحديد الحدث الذي يُطلق الطلب.
+
+```{.html}
+<div hx-post="/mouse_entered" hx-trigger="mouseenter">
+    Mouse Trap
+</div>
+```
+
+`div` مع [`hx-post`](https://four.htmx.org/reference/attributes/hx-post) يُرسل **POST** إلى `/mouse_entered` عند دخول المؤشر.
+
+## مُعدِّلات المحفّز (Trigger Modifiers)
+
+يمكن للمحفّز أن يحمل **مُعدِّلات** تغيّر سلوكه. مثلًا `once` يجعل الطلب يحدث مرة واحدة فقط:
+
+```{.html}
+<div hx-post="/mouse_entered" hx-trigger="mouseenter once">
+    Mouse Trap
+</div>
+```
+
+::: {.incremental}
+- `changed` — طلب فقط إذا تغيّرت قيمة العنصر
+- `delay:<فترة>` — انتظر (مثل `1s`) قبل الطلب؛ إن تكرّر الحدث تُعاد العدّادات
+- `throttle:<فترة>` — انتظر قبل الطلب؛ لكن إن حدث جديد قبل انتهاء المدة يُهمَل، فيُطلق الطلب في نهاية الفترة
+- `from:<محدّد CSS>` — استمع للحدث على عنصر آخر (اختصارات لوحة المفاتيح مثلًا). المحدّد لا يُعاد تقييمه عند تغيّر الصفحة
+:::
+
+::: {.fragment}
+عدّة محفّزات في [`hx-trigger`](https://four.htmx.org/reference/attributes/hx-trigger) مفصولة بفواصل.
+:::
+
+### delay مقابل throttle
+
+```d2
+#| label: fig-delay-vs-throttle
+#| fig-cap: "delay يعيد العدّ؛ throttle يُهمِل الأحداث داخل النافذة."
+#| fig-align: center
+
+direction: down
+
+delay: "delay:500ms" {
+  style.fill: "#fff9c4"
+  style.border-radius: 8
+  style.bold: true
+
+  d1: "حدث → عدّ 500ms"
+  d2: "حدث جديد → إعادة العدّ"
+  d3: "500ms هدوء → طلب"
+  d1 -> d2 -> d3
+}
+
+throttle: "throttle:500ms" {
+  style.fill: "#90caf9"
+  style.border-radius: 8
+  style.bold: true
+
+  t1: "حدث → بدء نافذة 500ms"
+  t2: "أحداث إضافية → تُهمَل"
+  t3: "نهاية النافذة → طلب واحد"
+  t1 -> t2 -> t3
+}
+```
+
+## بحث فعّال (Active Search)
+
+```{.html}
+<input type="text"
+       name="q"
+       placeholder="Search..."
+       hx-get="/search"
+       hx-trigger="input delay:500ms, keyup[key=='Enter']"
+       hx-target="#search-results">
+<div id="search-results"></div>
+```
+
+::: {.fragment}
+طلب بعد **500ms** من `input` ([`hx-trigger`](https://four.htmx.org/reference/attributes/hx-trigger))، أو عند **Enter**، والنتائج في `#search-results` ([`hx-target`](https://four.htmx.org/reference/attributes/hx-target)).
+:::
+
+::: {.notes}
+مثال حي: [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) — مسار `/search`.
+:::
+
+## مرشّحات المحفّز (Trigger Filters)
+
+الأقواس `[...]` بعد اسم الحدث تسمى **مرشّح محفّز (Trigger Filter)** — تعبير JavaScript؛ إن لم يُرجع `true` لا يُطلق الطلب.
+
+### Shift-Click
+
+```{.html}
+<div hx-get="/shift_clicked" hx-trigger="click[shiftKey]">
+    Shift Click Me
+</div>
+```
+
+::: {.fragment}
+خصائص مثل `shiftKey` تُحلّ من الحدث أولًا، ثم من النطاق العام. الرمز `this` = العنصر الحالي.
+:::
+
+## أحداث خاصة (Special Events)
+
+في **[`hx-trigger`](https://four.htmx.org/reference/attributes/hx-trigger)**:
+
+::: {.incremental}
+- `load` — مرة عند تحميل العنصر
+- `revealed` — مرة عند ظهور العنصر في نافذة العرض
+- `intersect` — مرة عند تقاطع العنصر مع نافذة العرض، مع:
+  - `root:<محدّد>` — عنصر الجذر للتقاطع
+  - `threshold:<float>` — نسبة التقاطع (0.0–1.0)
+:::
+
+::: {.fragment}
+يمكن أيضًا استخدام **أحداث مخصّصة (Custom Events)** لإطلاق الطلبات.
+:::
+
+## الاستطلاع الدوري (Polling)
+
+تقنية بسيطة: الصفحة تطلب من الخادم دوريًا للتحقّق من التحديثات. ليست الأكثر احترامًا في دوائر تطوير الويب، لكنها بسيطة، وخفيفة نسبيًا (لا اتصال دائم)، وتتحمّل انقطاع الشبكة.
+
+```{.html}
+<div hx-get="/news" hx-trigger="every 2s"></div>
+```
+
+::: {.fragment}
+> كل **ثانيتين** ([`hx-trigger`](https://four.htmx.org/reference/attributes/hx-trigger))، [`hx-get`](https://four.htmx.org/reference/attributes/hx-get) إلى `/news` وحمّل الجواب داخل `div`.
+:::
+
+::: {.notes}
+مثال حي: [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) — عرض استطلاع دوري.
+:::
+
+## استطلاع التحميل (Load Polling)
+
+`load` ([`hx-trigger`](https://four.htmx.org/reference/attributes/hx-trigger)) مع `delay`، و[`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap)=`outerHTML` — العنصر يستبدل نفسه بالجواب:
+
+```{.html}
+<div hx-get="/messages"
+     hx-trigger="load delay:1s"
+     hx-swap="outerHTML">
+</div>
+```
+
+::: {.fragment}
+إن كان `/messages` يعيد `div` بنفس الإعداد، يستمر **الاستطلاع** كل ثانية.
+:::
+
+::: {.fragment}
+مفيد عندما للاستطلاع **نهاية** — مثل شريط تقدّم.
+:::
+
+## مؤشرات الطلب (Request Indicators)
+
+أثناء طلب AJAX لا يعطي المتصفح ملاحظات؛ استخدم صنف **`htmx-indicator`**.
+
+::: {.incremental}
+- `htmx-indicator`: الشفافية `0` افتراضيًا — مخفي لكن موجود
+- عند الطلب: htmx يضيف **`htmx-request`** على عنصر (الطالب أو آخر إن حُدّد)
+- `htmx-request` يُظهر ابنًا بـ `htmx-indicator` (شفافية `1`)
+:::
+
+```{.html}
+<button hx-get="/click">
+    Click Me!
+    <img class="htmx-indicator" src="/spinner.gif" alt="Loading...">
+</button>
+```
+
+::: {.fragment}
+عند النقر يُضاف `htmx-request` للزر فيظهر المؤشر.
+:::
+
+## CSS مخصّص للمؤشر
+
+```{.css}
+.htmx-indicator {
+    display: none;
+}
+
+.htmx-request .htmx-indicator {
+    display: inline;
+}
+
+.htmx-request.htmx-indicator {
+    display: inline;
+}
+```
+
+## مؤشر على عنصر آخر
+
+**[`hx-indicator`](https://four.htmx.org/reference/attributes/hx-indicator)** يحدّد أين يظهر مؤشر التحميل:
+
+```{.html}
+<div>
+    <button hx-get="/click" hx-indicator="#indicator">
+        Click Me!
+    </button>
+    <img id="indicator" class="htmx-indicator" src="/spinner.gif" alt="Loading..."/>
+</div>
+```
+
+::: {.fragment}
+يمكن وضع الصنف على **`div`** الأب لنفس التأثير.
+:::
+
+::: {.fragment}
+**[`hx-disable`](https://four.htmx.org/reference/attributes/hx-disable)**: يضيف `disabled` للعناصر طوال مدة الطلب.
+:::
+
+---
+
+## الأهداف (Targets)
+
+::: {.fragment}
+افتراضيًا: الجواب **يستبدل** العنصر الذي أرسل الطلب.
+:::
+
+### [`hx-target`](https://four.htmx.org/reference/attributes/hx-target)
+
+```{.html}
+<button hx-get="..."
+        hx-target="#results">
+  Load Results
+</button>
+
+<div id="results">
+    <!-- Response goes here -->
+</div>
+```
+
+::: {.incremental}
+- الزر يرسل الطلب
+- الجواب يُحمَّل في `#results`
+- الزر **يبقى** كما هو
+:::
+
+## محدّدات موسّعة (Extended Selectors)
+
+أهداف مرنة بخلاف محدّدات CSS العادية:
+
+::: {.incremental}
+- `this` — العنصر نفسه
+- `closest <selector>` — أقرب سلف
+- `find <selector>` — أول ابن
+- `next` — الأخ التالي
+- `next <selector>` — أخ تالي يطابق المحدّد
+- `previous` — الأخ السابق
+- `previous <selector>` — أخ سابق يطابق المحدّد
+- والمزيد…
+:::
+
+::: {.fragment}
+راجع دليل **[المحدّدات الموسّعة](https://four.htmx.org/docs#extended-selectors)** للخيارات والأمثلة الكاملة — HTML أنظف دون `id` في كل مكان.
+:::
+
+---
+
+## التبديل (Swaps)
+
+طرق متعددة لإدراج HTML المُعاد في **DOM**. افتراضيًا: **`innerHTML`** — يستبدل `innerHTML` للهدف.
+
+::: {.fragment}
+مشابه لـ `target` في الروابط والاستمارات داخل iframe.
+:::
+
+### [`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap)
+
+| الاسم | الوصف |
+|:------|:------|
+| `innerHTML` | الافتراضي — المحتوى داخل الهدف |
+| `outerHTML` | يستبدل عنصر الهدف كاملًا |
+| `beforebegin` (أو `before`) | قبل الهدف في الأب |
+| `afterbegin` (أو `prepend`) | قبل أول ابن داخل الهدف |
+| `beforeend` (أو `append`) | بعد آخر ابن داخل الهدف |
+| `afterend` (أو `after`) | بعد الهدف في الأب |
+| `delete` | يحذف الهدف بغضّ النظر عن الجواب |
+| `none` | لا يُلحق المحتوى ([`hx-swap-oob`](https://four.htmx.org/reference/attributes/hx-swap-oob) والرؤوس تُعالَج) |
+| `innerMorph` | يدمج الأبناء مع الحفاظ على DOM قدر الإمكان |
+| `outerMorph` | يدمج عنصر الهدف نفسه |
+| `textContent` | نص فقط (بدون تحليل HTML) |
+
+## تبديل Morph (Morph Swaps)
+
+**`innerMorph`** و**`outerMorph`** يدمجان المحتوى الجديد في DOM بدل الاستبدال البسيط — يحافظان على **التركيز (Focus)** وحالة الفيديو وغيرها بتعديل العقد في مكانها، بتكلفة CPU أعلى.
+
+```{.html}
+<div id="video-elt">
+    <h1>Title</h1>
+    <iframe id="video" width="791" height="445" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+</div>
+<button hx-get="/swap"
+        hx-target="#video-elt"
+        hx-swap="outerMorph">
+    Swap Header To Bottom
+</button>
+```
+
+### الجواب
+
+```{.html}
+<div id="video-elt">
+    <iframe id="video" width="791" height="445" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+    <h1>Title</h1>
+</div>
+```
+
+::: {.fragment}
+htmx **يُدمِج (morph)** البنية: `h1` انتقل تحت الفيديو. مع `outerHTML` يتوقف الفيديو؛ **Morph** يحافظ على عنصر الفيديو بـ `id` ويستمر التشغيل.
+:::
+
+::: {.fragment}
+تأثير مشابه بـ **[`hx-preserve`](https://four.htmx.org/reference/attributes/hx-preserve)** (لاحقًا).
+:::
+
+## استثناء عناصر من Morph
+
+في قوالب الخادم:
+
+::: {.incremental}
+- **`hx-morph-skip`** — تخطّي morph كامل (الخصائص والأبناء مجمّدة)
+- **`hx-morph-skip-children`** — تحديث الخصائص مع الحفاظ على الأبناء
+:::
+
+### إعداد عام
+
+```{.javascript}
+htmx.config.morphSkip         = 'custom-widget, .frozen';
+htmx.config.morphSkipChildren = 'lit-component, .sortable';
+```
+
+::: {.fragment}
+لودجات طرف ثالث، **Web Components**، أو رسوم متحركة نشطة.
+:::
+
+## انتقالات العرض (View Transitions)
+
+**View Transitions API** — انتقال متحرّك بين حالات DOM.
+
+::: {.incremental}
+- [`htmx.config.transitions`](https://four.htmx.org/reference/config/htmx-config-transitions) = `true` — عالميًا
+- لكل تبديل: [`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap)="outerHTML transition:true"
+- للعناصر المعزّزة: [`hx-boost`](https://four.htmx.org/reference/attributes/hx-boost)="transition:true"
+:::
+
+## خيارات التبديل (Swap Options)
+
+**[`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap)** يدعم مُعدِّلات HCON. مثلًا **`ignoreTitle:true`** يمنع تحديث عنوان المستند من `<title>` في المحتوى الجديد:
+
+```{.html}
+<button hx-post="/like" hx-swap="outerHTML ignoreTitle:true">Like</button>
+```
+
+| الخيار | الوصف |
+|:-------|:------|
+| `swap` | فترة تأخير التبديل (مثل `100ms`، `1s`) |
+| `transition` | `true`/`false` — View Transitions API |
+| `ignoreTitle` | `true` — تجاهل `<title>` في المحتوى الجديد |
+| `strip` | `true`/`false` — إزالة العنصر الخارجي عند التبديل |
+| `focusScroll` | `true`/`false` — تمرير العنصر المركّز إلى العرض |
+| `swapEmpty` | `true`/`false` — التبديل عند جسم جواب فارغ (افتراضي من [`htmx.config.defaultSwapEmpty`](https://four.htmx.org/reference/config/htmx-config-defaultSwapEmpty)) |
+| `scroll` | `top`/`bottom` — تمرير الهدف لأعلاه/أسفله |
+| `show` | `top`/`bottom` — إظهار أعلى/أسفل الهدف في العرض |
+| `target` | محدّد لإعادة توجيه التبديل لعنصر آخر |
+
+::: {.fragment}
+المُعدِّلات بعد أسلوب التبديل، مفصولة بنقطتين. راجع توثيق **[`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap)** للتفاصيل.
+:::
+
+---
+
+## المُعامِلات (Parameters)
+
+::: {.incremental}
+- العنصر الطالب يُضمّن **`value`** إن وُجد
+- إن كان **استمارة**: قيم كل المدخلات داخلها
+- **`name`** على المدخل = اسم المعامل في الطلب (كالاستمارات HTML)
+- لطلب غير **`GET`**: قيم مدخلات الاستمارة المرتبطة (الأقرب عادة، أو `<button form="...">`)
+:::
+
+### [`hx-include`](https://four.htmx.org/reference/attributes/hx-include)
+
+محدّد CSS لعناصر تُضمَّن **قيمها** في الطلب.
+
+::: {.fragment}
+لتعديل المعاملات برمجيًا: حدث **[`htmx:config:request`](https://four.htmx.org/reference/events/htmx-config-request)**.
+:::
+
+## رفع الملفات (File Upload)
+
+**[`hx-encoding`](https://four.htmx.org/reference/attributes/hx-encoding)="multipart/form-data"** — يستخدم **`FormData`** لإرسال الملف ضمن الطلب.
+
+::: {.fragment}
+حسب تقنية الخادم قد تحتاج معالجة مختلفة لجسم الطلب من هذا النوع.
+:::
+
+---
+
+## أمثلة htmx
+
+المشروع يتضمن [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx):
+
+::: {.incremental}
+- **`/messages`** — [`hx-get`](https://four.htmx.org/reference/attributes/hx-get) وتبديل المحتوى
+- **`/contact`** — إرسال استمارة بـ [`hx-post`](https://four.htmx.org/reference/attributes/hx-post)
+- **`/search`** — بحث فعّال مع `delay` و[`hx-target`](https://four.htmx.org/reference/attributes/hx-target)
+- **استطلاع دوري** — `every` وload polling
+:::

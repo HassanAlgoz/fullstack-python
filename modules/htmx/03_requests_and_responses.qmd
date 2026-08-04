@@ -1,0 +1,203 @@
+---
+title: "الطلبات والأجوبة"
+subtitle: "htmx"
+author: "حسان بن أنس القوز"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+# الطلبات والأجوبة
+
+## الطلبات والأجوبة
+
+**htmx** يتوقع أن تكون أجوبة طلبات **AJAX** التي يرسلها **HTML** — غالبًا **أجزاء HTML (HTML fragments)** (ويمكن أن يكون مستند HTML كاملًا مع [`hx-select`](https://four.htmx.org/reference/attributes/hx-select)).
+
+ثم يستبدل **htmx** الـ HTML المُرجَع في المستند عند **الهدف (target)** المحدد وباستراتيجية **الاستبدال (swap)** المحددة.
+
+## 204 — بلا محتوى
+
+أحيانًا لا تريد أي استبدال، لكن ربما تريد إطلاق **حدث (event)** في المتصفح.
+
+في هذه الحالة، افتراضيًا يمكنك إرجاع **204 — بلا محتوى (No Content)**، وسيتجاهل **htmx** محتوى الجواب.
+
+## حدث الخطأ
+
+عند **خطأ في الاتصال (connection error)** يُطلَق حدث [`htmx:error`](https://four.htmx.org/reference/events/htmx-error).
+
+# ضبط معالجة الجواب
+
+## السلوك الافتراضي
+
+افتراضيًا، يستبدل **htmx** المحتوى لجميع أجوبة HTTP ما عدا **204** و**304**.
+
+يشمل ذلك أجوبة الخطأ (**4xx**، **5xx**).
+
+يمكنك تخصيص هذا السلوك بـ:
+
+- نمط السمة [`hx-status`](https://four.htmx.org/reference/attributes/hx-status)`:XXX`
+- أو ضبط [`htmx.config.noSwap`](https://four.htmx.org/reference/config/htmx-config-noSwap)
+
+## الاستبدال الشرطي حسب رمز الحالة
+
+تسمح سمة [`hx-status`](https://four.htmx.org/reference/attributes/hx-status)`:XXX` بتحديد سلوك استبدال مختلف حسب **رمز حالة HTTP** للجواب — تحكم دقيق في معالجة كل حالة.
+
+```html
+<button hx-get="/data"
+        hx-status:404="none"
+        hx-status:500="target:#error-container">
+    Load Data
+</button>
+```
+
+## مثال: استمارة مع أهداف متعددة
+
+```html
+<form hx-post="/submit"
+      hx-target="#result"
+      hx-status:422="target:#validation-errors"
+      hx-status:500="target:#server-error"
+      hx-status:503="none">
+    <input name="email">
+    <button type="submit">Submit</button>
+</form>
+
+<div id="result"></div>
+<div id="validation-errors"></div>
+<div id="server-error"></div>
+```
+
+## ماذا يحدث في المثال؟
+
+::: {.incremental}
+
+- أجوبة **2xx** تُستبدَل في **`#result`** (السلوك الافتراضي)
+- **422** تُستبدَل في **`#validation-errors`**
+- **500** تُستبدَل في **`#server-error`**
+- **503** لا يحدث استبدال
+
+:::
+
+## تفرّع الأهداف حسب رمز الحالة
+
+```d2
+#| label: fig-hx-status-fanout
+#| fig-cap: "رمز الحالة يحدد الهدف أو يمنع الاستبدال."
+#| fig-align: center
+
+direction: right
+
+trigger: "عنصر محفّز\n(hx-post / hx-get)" {
+  style.bold: true
+  style.border-radius: 10
+  style.fill: "#e3f2fd"
+}
+
+server: "الخادم" {
+  style.bold: true
+  style.border-radius: 10
+  style.fill: "#fff9c4"
+
+  s2xx: "2xx" {
+    style.fill: "#c8e6c9"
+    style.border-radius: 6
+  }
+  s422: "422" {
+    style.fill: "#ffe0b2"
+    style.border-radius: 6
+  }
+  s500: "500" {
+    style.fill: "#ffcdd2"
+    style.border-radius: 6
+  }
+  s503: "503" {
+    style.fill: "#e1bee7"
+    style.border-radius: 6
+  }
+}
+
+targets: "أهداف الاستبدال" {
+  style.bold: true
+  style.border-radius: 10
+  style.fill: "#f3e5f5"
+
+  result: "#result" {
+    style.border-radius: 6
+  }
+  validation: "#validation-errors" {
+    style.border-radius: 6
+  }
+  error: "#server-error" {
+    style.border-radius: 6
+  }
+  none: "none\n(لا استبدال)" {
+    style.border-radius: 6
+    style.fill: "#eceff1"
+  }
+}
+
+trigger -> server: "طلب"
+server.s2xx -> targets.result
+server.s422 -> targets.validation
+server.s500 -> targets.error
+server.s503 -> targets.none
+```
+
+# رؤوس HTTP
+
+## رؤوس الطلب
+
+يضمّ **htmx** رؤوسًا في الطلبات التي يرسلها:
+
+| الرأس | الوصف |
+| :--- | :--- |
+| [HX-Boosted](https://four.htmx.org/reference/headers/HX-Boosted) | يدلّ على أن الطلب عبر عنصر يستخدم [hx-boost](https://four.htmx.org/reference/attributes/hx-boost) |
+| [HX-Current-URL](https://four.htmx.org/reference/headers/HX-Current-URL) | عنوان URL الحالي في المتصفّح |
+| [HX-Request](https://four.htmx.org/reference/headers/HX-Request) | دائمًا `"true"` |
+| [HX-Request-Type](https://four.htmx.org/reference/headers/HX-Request-Type) | `"partial"` للاستبدالات المستهدفة، `"full"` لطلبات مستوى `<body>` أو مع [hx-select](https://four.htmx.org/reference/attributes/hx-select) |
+| [HX-Source](https://four.htmx.org/reference/headers/HX-Source) | العنصر المصدر بصيغة `tag#id` (مثل `button#submit`) |
+| [HX-Target](https://four.htmx.org/reference/headers/HX-Target) | العنصر الهدف بصيغة `tag#id` (مثل `div#results`) |
+
+## رؤوس الجواب
+
+يدعم **htmx** رؤوس جواب خاصة به:
+
+| الرأس | الوصف |
+| :--- | :--- |
+| [HX-Location](https://four.htmx.org/reference/headers/HX-Location) | إعادة توجيه من جهة العميل دون إعادة تحميل الصفحة كاملة |
+| [HX-Push-Url](https://four.htmx.org/reference/headers/HX-Push-Url) | يدفع عنوانًا جديدًا إلى مكدس السجل |
+| [HX-Redirect](https://four.htmx.org/reference/headers/HX-Redirect) | إعادة توجيه من جهة العميل إلى موقع جديد |
+| [HX-Refresh](https://four.htmx.org/reference/headers/HX-Refresh) | إذا `"true"` يعيد المتصفّح تحميل الصفحة كاملة |
+| [HX-Replace-Url](https://four.htmx.org/reference/headers/HX-Replace-Url) | يستبدل عنوان URL الحالي في شريط الموقع |
+| [HX-Reswap](https://four.htmx.org/reference/headers/HX-Reswap) | يحدّد كيفية الاستبدال؛ انظر [hx-swap](https://four.htmx.org/reference/attributes/hx-swap) |
+| [HX-Retarget](https://four.htmx.org/reference/headers/HX-Retarget) | محدّد CSS يغيّر الهدف إلى عنصر آخر في الصفحة |
+| [HX-Reselect](https://four.htmx.org/reference/headers/HX-Reselect) | محدّد CSS يختار أي جزء من الجواب يُستبدَل؛ يتجاوز [hx-select](https://four.htmx.org/reference/attributes/hx-select) على العنصر المحفّز |
+| [HX-Trigger](https://four.htmx.org/reference/headers/HX-Trigger) | يطلق أحداثًا من جهة العميل |
+
+## HX-Trigger
+
+لمزيد عن [HX-Trigger](https://four.htmx.org/reference/headers/HX-Trigger)، راجع [HX-Trigger Response Headers](https://four.htmx.org/reference/headers/HX-Trigger).
+
+# Post/Redirect/Get وبديل htmx
+
+## بدون إعادة توجيه بعد POST
+
+إرسال استمارة عبر **htmx** يعني أنك لم تعد تحتاج نمط **Post/Redirect/Get**.
+
+بعد معالجة **POST** بنجاح على الخادم، لا يلزم إرجاع **302 (Redirect)** — يمكنك إرجاع **جزء HTML** مباشرة.
+
+## رؤوس HX-* و 3xx
+
+رؤوس الجواب أعلاه **لا تُمرَّر إلى htmx** عند أجوبة **3xx** مثل **302 (Redirect)**.
+
+المتصفّح يعترض إعادة التوجيه داخليًا ويعيد رؤوس وجواب عنوان URL المُوجََّه إليه.
+
+**يفضَّل** استخدام رموز بديلة مثل **200** حيثما أمكن، حتى تتمكن من إرجاع رؤوس **HX-***.
+
+## تجربة عملية
+
+جرِّب أمثلة **رموز الحالة** في مجلد [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) — صفحة **`/demos/status`**.
+
+من ذلك المجلد شغِّل الخادم:
+
+`uvicorn main:app --reload`

@@ -1,0 +1,235 @@
+---
+title: "البرمجة من جهة العميل"
+subtitle: "htmx"
+author: "حسان بن أنس القوز"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+# البرمجة من جهة العميل
+
+## التغييرات في htmx 4.0
+
+**htmx 4.0** غيّر أسماء الأحداث بشكل كبير مقارنةً بـ **htmx 2.0**، وجعلها أكثر توحيدًا.
+
+راجع **خريطة الأحداث الكاملة** في وثيقة *التغييرات في htmx 4.0* (Changes in htmx 4.0).
+
+::: {style="border-right: 8px solid #1565c0; background: #e3f2fd; padding: 0.8em 1em;"}
+
+**ملاحظة:** جميع الأحداث الآن توفّر كائن **`ctx`** متسقًا يحمل معلومات الطلب والجواب.
+
+:::
+
+## نهج البرمجة المتوافق مع الوسائط التشعبية
+
+**htmx** يشجّع بناء التطبيقات بمنهج **الوسائط التشعبية (Hypermedia)**، لكنه يوفّر خيارات كثيرة للبرمجة من جهة العميل.
+
+البرمجة جزء من وصف **REST** للويب — انظر **Code-On-Demand** (الكود عند الطلب).
+
+::: {.incremental}
+
+- **احترم HATEOAS**
+- **استخدم الأحداث** للتواصل بين المكوّنات
+- **استخدم الجزر (Islands)** لعزل المكوّنات غير التشعبية عن بقية التطبيق
+- **فكّر في البرمجة المضمّنة (Inline scripting)**
+
+:::
+
+## نقطة التكامل: الأحداث
+
+نقطة التكامل الأساسية بين **htmx** وحلول البرمجة هي **الأحداث (Events)** التي يرسلها htmx ويمكن الاستجابة لها.
+
+# الأحداث (Events)
+
+## آلية الأحداث في htmx
+
+**htmx** لديه آلية أحداث واسعة، تُستخدم أيضًا كنظام **تسجيل (logging)**.
+
+للاستماع إلى حدث htmx معيّن:
+
+```javascript
+document.body.addEventListener('htmx:after:init', function (evt) {
+    myJavascriptLib.init(evt.detail.elt);
+});
+```
+
+---
+
+أو عبر مساعد htmx:
+
+```javascript
+htmx.on("htmx:after:init", function (evt) {
+    myJavascriptLib.init(evt.detail.elt);
+});
+```
+
+## حدث [`htmx:after:process`](https://four.htmx.org/reference/events/htmx-after-process)
+
+يُطلَق [`htmx:after:process`](https://four.htmx.org/reference/events/htmx-after-process) في كل مرة يُعالَج فيها عنصر بواسطة htmx — وهو بمثابة ما يقابل حدث **`load`** العادي.
+
+### تهيئة مكتبة JavaScript طرف ثالث
+
+استخدام [`htmx:after:process`](https://four.htmx.org/reference/events/htmx-after-process) للتهيئة شائع جدًا؛ لذلك يوفّر htmx دالة مساعدة:
+
+```javascript
+htmx.onLoad(function (target) {
+    myJavascriptLib.init(target);
+});
+```
+
+نفس الفكرة كالأمثلة السابقة، لكن بصيغة أوضح.
+
+### ضبط الطلب قبل الإرسال
+
+يمكن معالجة حدث [`htmx:config:request`](https://four.htmx.org/reference/events/htmx-config-request) لتعديل طلب **AJAX** قبل إرساله:
+
+```javascript
+document.body.addEventListener('htmx:config:request', function (evt) {
+    evt.detail.ctx.request.body.set('auth_token', getAuthToken()); // add a new parameter into the request
+    evt.detail.ctx.request.headers['Authentication-Token'] = getAuthToken(); // add a new header into the request
+});
+```
+
+::: {style="margin-top: 0.6em; font-size: 0.9em;"}
+
+هنا نضيف **معاملًا** و**ترويسة (header)** إلى الطلب قبل إرساله.
+
+:::
+
+# سمات [`hx-on:*`](https://four.htmx.org/reference/attributes/hx-on)
+
+## البرمجة المضمّنة في HTML
+
+HTML يسمح بتضمين نصوص برمجية عبر خصائص **`on*`**، مثل **`onClick`**:
+
+```html
+<button onclick="alert('You clicked me!')">
+    Click Me!
+</button>
+```
+
+هذا يجعل منطق البرمجة **بجانب** عناصر HTML التي ينطبق عليها — أي **قرب السلوك (Locality of Behaviour / LoB)**.
+
+## قصور HTML و[`hx-on`](https://four.htmx.org/reference/attributes/hx-on)
+
+HTML يسمح بـ **`on*`** لعدد محدود من أحداث **DOM** فقط (مثل **`onclick`**)، ولا يوفّر آلية عامة للاستجابة لأي حدث.
+
+**htmx** يقدّم سمات [`hx-on:*`](https://four.htmx.org/reference/attributes/hx-on) لسدّ هذا الفراغ.
+
+## صيغة [`hx-on`](https://four.htmx.org/reference/attributes/hx-on)
+
+```html
+<button hx-on:click="alert('You clicked me!')">
+    Click Me!
+</button>
+```
+
+الصيغة: [`hx-on`](https://four.htmx.org/reference/attributes/hx-on) ثم **`:`** (أو **`-`**) ثم اسم الحدث.
+
+### واجهة البرمجة (Scripting API)
+
+**htmx** يوفّر دوال مساعدة على المستوى الأعلى داخل معالجات [`hx-on`](https://four.htmx.org/reference/attributes/hx-on) لتسهيل البرمجة **غير المتزامنة (async)**:
+
+| الدالة | الوصف |
+|:-------|:------|
+| **`find()`** | يجد محتوى نسبيًا للعنصر الحالي (مثلًا `find('next div')` يجد أول **`div`** بعد العنصر الحالي) |
+| **`findAll()`** | يجد عدة عناصر نسبيًا للعنصر الحالي |
+| **`timeout()`** | ينتظر مدة زمنية (مثلًا `await timeout(100)` قبل المتابعة) |
+
+### أمثلة البرمجة
+
+**إضافة معامل إلى طلب htmx:**
+
+```html
+<button hx-post="/example"
+        hx-on:htmx:config:request="ctx.request.body.set('example', 'Hello Scripting!')">
+    Post Me!
+</button>
+```
+
+::: {style="margin-top: 0.6em; font-size: 0.9em;"}
+
+يُضاف المعامل **`example`** إلى طلب **`POST`** قبل إرساله، بالقيمة `'Hello Scripting!'`.
+
+:::
+
+---
+
+**إعادة ضبط إدخال المستخدم بعد طلب ناجح** (باستخدام حدث [`htmx:after:swap`](https://four.htmx.org/reference/events/htmx-after-swap)):
+
+```html
+<button hx-post="/example"
+        hx-on:htmx:after:request="find('closest form').reset()">
+    Post Me!
+</button>
+```
+
+# JavaScript طرف ثالث
+
+## التكامل عبر أحداث DOM
+
+**htmx** يتكامل جيدًا مع مكتبات JavaScript طرف ثالث.
+
+إذا كانت المكتبة تطلق أحداثًا على **DOM**، يمكن استخدامها لتشغيل طلبات htmx.
+
+## مثال SortableJS — HTML
+
+```html
+<form class="sortable" hx-post="/items" hx-trigger="end">
+    <div class="htmx-indicator">Updating...</div>
+    <div><input type='hidden' name='item' value='1'/>Item 1</div>
+    <div><input type='hidden' name='item' value='2'/>Item 2</div>
+    <div><input type='hidden' name='item' value='2'/>Item 3</div>
+</form>
+```
+
+## مثال SortableJS — التهيئة
+
+مع **Sortable** — كما مع معظم مكتبات JavaScript — يلزم **تهيئة المحتوى** في مرحلة ما.
+
+في htmx، الطريقة الأنظف **`htmx.onLoad()`** لتسجيل callback:
+
+```javascript
+htmx.onLoad((content) => {
+    var sortables = content.querySelectorAll(".sortable");
+    for (var i = 0; i < sortables.length; i++) {
+        var sortable = sortables[i];
+        new Sortable(sortable, {
+            animation: 150,
+            ghostClass: 'blue-background-class'
+        });
+    }
+})
+```
+
+::: {style="border-right: 8px solid #2e7d32; background: #e8f5e9; padding: 0.8em 1em;"}
+
+بهذا تُهيَّأ عناصر **Sortable** تلقائيًا كلما أضاف htmx محتوى جديدًا إلى **DOM**.
+
+:::
+
+# تجربة عملية
+
+## أمثلة في المستودع
+
+جرِّب أمثلة جاهزة في مجلد [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) داخل المستودع:
+
+::: {.incremental}
+
+- **`/demos/sortable`** — قائمة قابلة للسحب مع **SortableJS**
+- **`/demos/hx-on`** — أمثلة على سمات [`hx-on`](https://four.htmx.org/reference/attributes/hx-on)
+
+:::
+
+من ذلك المجلد شغِّل الخادم:
+
+`uvicorn main:app --reload`
+
+# انظر أيضًا
+
+## مراجع
+
+- [`hx-on`](https://four.htmx.org/reference/attributes/hx-on)
+- [مقالة: البرمجة المتوافقة مع الوسائط التشعبية (Hypermedia-Friendly Scripting)](https://htmx.org/essays/hypermedia-friendly-scripting/)
+- [مقالة: قرب السلوك (Locality of Behaviour)](https://htmx.org/essays/locality-of-behaviour/)

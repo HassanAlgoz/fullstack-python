@@ -1,0 +1,258 @@
+---
+title: "النموذج الذهني"
+subtitle: "htmx"
+author: "حسان بن أنس القوز"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+# النموذج الذهني
+
+## htmx وعناصر التحكم التشعبية
+
+**htmx** يوسّع فكرة **عناصر التحكم التشعبية (Hypermedia Controls)** المدمجة في HTML.
+
+ولفهم htmx، ينبغي أولًا فهم ما هي هذه العناصر.
+
+# عناصر التحكم الأصلية في HTML
+
+## عناصر التحكم الأصلية في HTML
+
+HTML فيه عنصران رئيسيان يصدران طلبات HTTP استجابةً لإجراءات المستخدم:
+
+- **`<a>`** — الرابط (Anchor / Link)
+- **`<form>`** — الاستمارة (Form)
+
+## عنصر الرابط `<a>` (The Anchor Tag)
+
+```html
+<a href="/blog">Blog</a>
+```
+
+عندما ينقر المستخدم هذا الرابط، يصدر المتصفح طلب HTTP من نوع **`GET`** إلى `/blog`، ثم يحمّل جواب HTML في نافذة المتصفح.
+
+## عنصر الاستمارة `<form>` (The Form Tag)
+
+```html
+<form method="post" action="/register">
+    <label>Email: <input type="email"></label>
+    <button type="submit">Submit</button>
+</form>
+```
+
+عندما يُرسِل المستخدم هذه الاستمارة (مثلًا بالنقر على زر **Submit**)، يصدر المتصفح طلب HTTP من نوع **`POST`** إلى `/register`، ثم يحمّل جواب HTML في نافذة المتصفح.
+
+## الفكرة الأساسية
+
+هذان العنصران يجسّدان الفكرة الجوهرية لعناصر التحكم التشعبية:
+
+::: {style="border-right: 8px solid #1565c0; background: #e3f2fd; padding: 0.8em 1em;"}
+
+استجابةً لإجراء المستخدم → يُرسَل طلب → يُحمَّل محتوى جديد في العميل (Client).
+
+:::
+
+```d2
+#| label: fig-native-hypermedia
+#| fig-cap: "دورة التحكم التشعبي الأصلية: إجراء المستخدم → طلب HTTP → HTML → النافذة."
+#| fig-align: center
+
+direction: right
+
+user: "المستخدم\n(User)" {
+  style.border-radius: 8
+}
+
+action: "إجراء\n(click / submit)" {
+  style.border-radius: 8
+  style.fill: "#fff9c4"
+}
+
+request: "طلب HTTP\n(GET / POST)" {
+  style.border-radius: 8
+  style.fill: "#e3f2fd"
+}
+
+server: "الخادم\n(Server)" {
+  style.border-radius: 8
+  style.fill: "#f3e5f5"
+}
+
+html: "جواب HTML" {
+  style.border-radius: 8
+  style.fill: "#c8e6c9"
+}
+
+window: "نافذة المتصفح\n(whole window)" {
+  style.border-radius: 8
+  style.fill: "#ffe0b2"
+}
+
+user -> action -> request -> server -> html -> window
+```
+
+# التضمين (Transclusion)
+
+## خاصية `target`
+
+كلا العنصرين `<a>` و`<form>` يدعمان خاصية **`target`** — نادرًا ما تُستخدم، لكنها موجودة.
+
+بها يمكن وضع الجواب داخل **iframe** بدل استبدال محتوى النافذة بالكامل:
+
+```html
+<form method="post" action="/register" target="iframe1">
+    <label>Email: <input type="email"></label>
+    <button type="submit">Submit</button>
+</form>
+<iframe name="iframe1">
+    <!-- Response appears here -->
+</iframe>
+```
+
+## التضمين (Transclusion)
+
+هذا هو **التضمين (Transclusion)**: تضمين مستند HTML داخل مستند HTML آخر.
+
+# كيف يوسّع htmx هذه الفكرة
+
+## تعميم المفهوم
+
+**htmx** يعمّم هذه المفاهيم:
+
+::: {.incremental}
+
+- **أي عنصر** يمكنه إرسال **أي نوع** من طلبات HTTP إلى **أي URL**
+- **أي حدث (Event)** يمكن أن يطلق الطلب
+- جواب HTML يُوضَع **في أي مكان** داخل **DOM**
+
+:::
+
+## مثال: زر مع [`hx-post`](https://four.htmx.org/reference/attributes/hx-post)
+
+```html
+<button hx-post="/clicked"
+        hx-trigger="click"
+        hx-target="#output"
+        hx-swap="outerHTML">
+    Click Me
+</button>
+<output id="output"></output>
+```
+
+::: {style="margin-top: 0.6em; font-size: 0.85em;"}
+
+يمكن تجربة المسار في [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) — صفحة **`/demos/mental-model`** (ومسار **`POST /clicked`**).
+
+:::
+
+## ماذا تعني السمات `hx-`؟
+
+::: {style="border-right: 8px solid #6a1b9a; background: #f3e5f5; padding: 0.8em 1em;"}
+
+عندما ينقر المستخدم هذا الزر:
+
+1. يُرسَل طلب **`POST`** إلى `/clicked` عبر [`hx-post`](https://four.htmx.org/reference/attributes/hx-post)
+2. يُحفَّز الطلب عند [`hx-trigger`](https://four.htmx.org/reference/attributes/hx-trigger)`="click"`
+3. يُوجَّه الجواب إلى [`hx-target`](https://four.htmx.org/reference/attributes/hx-target)`="#output"`
+4. يُستبدل العنصر بـ [`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap)`="outerHTML"`
+
+:::
+
+## htmx مقابل JSON + القوالب
+
+مثل `<a>` و`<form>`، htmx **يتوقّع جواب HTML** من الخادم.
+
+::: {style="border-right: 8px solid #c62828; background: #ffebee; padding: 0.8em 1em;"}
+
+هذا يختلف عن كثير من مكتبات وإطارات الواجهة الأمامية اليوم التي تتوقّع **JSON** وتستخدم **قوالبًا على العميل (Client-side templating)** لتحويل JSON إلى HTML.
+
+:::
+
+```d2
+#| label: fig-htmx-vs-native
+#| fig-cap: "htmx: أي عنصر، أي طريقة، أي هدف في DOM — مع جواب HTML من الخادم."
+#| fig-align: center
+
+direction: down
+
+native: "HTML الأصلي" {
+  style.bold: true
+  style.border-radius: 10
+  style.fill: "#e3f2fd"
+
+  a: "<a> → GET → نافذة"
+  f: "<form> → POST → نافذة"
+  t: "target → iframe"
+}
+
+htmx: "htmx" {
+  style.bold: true
+  style.border-radius: 10
+  style.fill: "#f3e5f5"
+
+  any_el: "أي عنصر\n(hx-post, hx-get, …)"
+  any_ev: "أي حدث\n(hx-trigger)"
+  any_tgt: "أي هدف\n(hx-target + hx-swap)"
+}
+
+native -> htmx: "تعميم"
+```
+
+# فلسفة htmx
+
+## Hypertext As The Engine Of Application State (HATEOAS)
+
+لأن htmx يعمل بمصطلحات HTML، فهو يتبع **نموذج البرمجة الأصلي للويب**:
+
+::: {.incremental}
+
+- **الخادم** يتحكّم بما يراه المستخدم بإرسال HTML
+- المستخدم يختار إجراءات من ذلك HTML
+- **الخادم** يردّ بمزيد من HTML (أي **hypertext**)
+
+:::
+
+## الحلقة التشعبية
+
+::: {style="border-right: 8px solid #2e7d32; background: #e8f5e9; padding: 0.8em 1em;"}
+
+**Hypertext As The Engine Of Application State (HATEOAS)** — **النص التشعبي هو محرّك حالة التطبيق**.
+
+إذن **الوسائط التشعبية (Hypermedia)** نفسها هي التي تقود التطبيق.
+
+:::
+
+```d2
+#| label: fig-hateoas-loop
+#| fig-cap: "حلقة HATEOAS: الخادم يرسل HTML؛ المستخدم يختار إجراءً؛ الخادم يردّ بHTML جديد."
+#| fig-align: center
+
+direction: right
+
+server: "الخادم\n(Server)" {
+  style.border-radius: 8
+  style.fill: "#f3e5f5"
+}
+
+html: "HTML\n(حالة + إجراءات)" {
+  style.border-radius: 8
+  style.fill: "#c8e6c9"
+}
+
+user: "المستخدم\n(User)" {
+  style.border-radius: 8
+}
+
+action: "اختيار إجراء\n(link / button / form)" {
+  style.border-radius: 8
+  style.fill: "#fff9c4"
+}
+
+request: "طلب HTTP" {
+  style.border-radius: 8
+  style.fill: "#e3f2fd"
+}
+
+server -> html -> user -> action -> request -> server: "HATEOAS"
+```

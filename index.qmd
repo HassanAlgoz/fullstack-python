@@ -34,10 +34,19 @@ dir: rtl
 6. [إعادة الهيكلة](modules/web_server/06_refactor.qmd)
 7. [التوثيق](modules/web_server/07_doctests.qmd)
 8. [اختبار الوحدة](modules/web_server/08_unit_testing.qmd)
-   1. [تمرين: قاعدة معرفة للبحث في العلماء](modules/web_server/exercise_kb.qmd)
+   1. [تمرين: قاعدة معرفة](modules/web_server/exercise_kb.qmd)
 9. [رفع الملفات](modules/web_server/09_file_upload.qmd)
 10. [بروتوكول HTTP](modules/web_server/10_http_methods_and_codes.qmd)
-11. [مستكشف الملفات](modules/web_server/11_file_upload_2.qmd)
+
+## إطار (htmx)
+
+1. [تثبيت htmx](modules/htmx/00_installation.qmd)
+2. [النموذج الذهني](modules/htmx/01_mental_model.qmd)
+3. [عناصر التحكم](modules/htmx/02_hypermedia_controls.qmd)
+4. [الطلبات والأجوبة](modules/htmx/03_requests_and_responses.qmd)
+5. [البرمجة من جهة العميل](modules/htmx/04_client-side_scripting.qmd)
+6. [تحديث أهداف متعددة](modules/htmx/05_multi-target_updates.qmd)
+7. [HCON](modules/htmx/06_hcon.qmd)
 
 ## مخطط البيانات ولغة الاستعلام (SQL)
 

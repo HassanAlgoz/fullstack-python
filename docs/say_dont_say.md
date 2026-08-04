@@ -14,3 +14,5 @@ Consult the following table when reviewing terminologies and translations of the
 | تحكم بالإصدارات للمحتوى بمعنى Git فقط | التحكم بالإصدارات (حفظ نسخ التعديلات) |
 | ويزيويغ / ما تراه ما تحصل | محرر مرئي (WYSIWYG) |
 | غير متراكم الأثر / أثر لا تراكمي / عديم الأثر عند التكرار | أثر واحد (Idempotent) |
+| تبديل خارج النطاق بمعنى unrelated UI | تبديل خارج النطاق (Out-of-Band) لتحديث عنصر بـ id خارج الهدف الرئيسي |
+| ترميز إعدادات htmx بصيغة JSON فقط | HCON أو JSON حسب السياق (كلاهما مقبول في السمات) |

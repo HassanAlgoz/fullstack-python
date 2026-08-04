@@ -164,13 +164,16 @@
 | **Link**: Clickable address | **الرابط**: عنوان قابل للنقر |
 | **Domain**: Server location name | **النطاق**: اسم موضع الخادم |
 | **Path**: Address part after the domain | **المسار**: جزء العنوان بعد النطاق |
+| **HTTP Message**: Request or response exchanged over HTTP | **رسالة HTTP**: طلب أو جواب يُتبادل عبر HTTP |
+| **Request**: Message from client to server | **الطلب**: رسالة من العميل إلى الخادم |
+| **Response**: Message from server to client | **الجواب**: رسالة من الخادم إلى العميل |
 | **HTTP method**: Verb that says what to do with the resource (e.g. GET, POST) | **طريقة HTTP**: فعل يحدد المطلوب من المورد (مثل GET وPOST) |
 | **GET**: Retrieve a single resource from its URI | **GET**: جلب مورد واحد من عنوانه |
 | **POST**: Create a new resource in an existing collection | **POST**: إنشاء مورد جديد داخل مجموعة موجودة |
 | **PUT**: Replace a resource entirely (full replacement) | **PUT**: استبدال المورد كاملًا |
 | **PATCH**: Update fields on a resource (partial update; preferred over PUT) | **PATCH**: تحديث حقول في المورد (تحديث جزئي؛ مفضّل على PUT) |
 | **DELETE**: Delete a resource at its URI | **DELETE**: حذف المورد من عنوانه |
-| **Idempotent**: Repeating an action has the same effect as doing it once | **أثر لا تراكمي**: تكرار الإجراء يعطي نفس أثر تشغيله مرة واحدة |
+| **Idempotent**: Repeating an action has the same effect as doing it once | **أثر واحد**: تكرار الإجراء يعطي نفس أثر تشغيله مرة واحدة |
 | **HTTP status code**: Numeric code in the response that classifies the outcome | **رمز حالة HTTP**: رقم في الجواب يصنّف نتيجة الطلب |
 | **2xx Success**: Request succeeded | **2xx نجاح**: الطلب نجح |
 | **200 OK**: Content is ready | **200 حسنًا**: المحتوى جاهز |
@@ -219,6 +222,26 @@
 | **File explorer**: UI to browse, filter, and manage files | **مستكشف الملفات**: واجهة لاستعراض الملفات وإدارتها |
 | **Select all**: Control that selects or clears every visible row | **تحديد الكل**: عنصر يحدد كل الصفوف الظاهرة أو يلغيها |
 | **Drag and drop**: Pointing-device gesture to move or drop items | **السحب والإفلات**: سحب عنصر وإفلاته بمؤشر الإدخال |
+
+---
+
+## htmx والوسائط الفائقة
+
+| English | Arabic |
+| :--- | ---: |
+| **htmx**: Library that extends HTML with attributes for AJAX requests and DOM swaps | **htmx**: مكتبة توسّع HTML بسمات لطلبات AJAX وتبديل أجزاء الصفحة |
+| **Hypermedia Controls**: Links, forms, and media that drive HTTP | **عناصر التحكم**: روابط واستمارات وصور تتفاعل مع HTTP |
+| **Transclusion**: Including one document (or fragment) inside another | **التضمين**: إدراج مستند أو جزء منه داخل مستند آخر |
+| **HATEOAS (Hypertext As The Engine Of Application State)**: Server drives the UI by sending hypertext with available actions | **النص التشعبي محرّك حالة التطبيق**: الخادم يوجّه الواجهة بإرسال نص تشعبي يتضمن الإجراءات المتاحة |
+| **Trigger**: Event that causes an htmx request | **المحفّز**: الحدث الذي يطلق طلب htmx |
+| **Target**: Element that receives the swapped response | **الهدف**: العنصر الذي يستقبل جواب التبديل |
+| **Swap**: How response HTML is placed into the DOM | **التبديل**: كيفية وضع HTML الجواب في شجرة الصفحة |
+| **Morph swap**: Merge new HTML into existing DOM nodes to preserve state | **التبديل بالدمج**: دمج HTML الجديد في العقد الحالية للحفاظ على الحالة |
+| **Out-of-Band (OOB) swap**: Update an element matched by `id` outside the main target | **تبديل خارج النطاق**: تحديث عنصر يُطابق بـ `id` خارج الهدف الرئيسي |
+| **Partial (`<hx-partial>`)**: Response fragment with an explicit target for multi-updates | **الجزء الجزئي**: جزء جواب يحدّد هدفًا صريحًا لتحديثات متعددة |
+| **Request indicator**: UI cue shown while an htmx request is in flight | **مؤشر الطلب**: إشارة للمستخدم أثناء انتظار جواب htmx |
+| **HCON (htmx Configuration Object Notation)**: Mini config language for structured htmx attributes | **ترميز كائن إعدادات htmx**: لغة إعدادات مصغّرة لسمات htmx المنظمة |
+| **CDN (Content Delivery Network)**: Hosted copy of assets served from edge servers | **شبكة توصيل المحتوى**: نسخة مستضافة من الملفات تُقدَّم من خوادم طرفية |
 
 ---
 
