@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Active Search — htmx{% endblock %}
+
+{% block content %}
+<h1>بحث فعّال</h1>
+
+<input type="text"
+       name="q"
+       placeholder="Search..."
+       hx-get="/search"
+       hx-trigger="input delay:500ms, keyup[key=='Enter']"
+       hx-target="#search-results">
+<div id="search-results"></div>
+{% endblock %}

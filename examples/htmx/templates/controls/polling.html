@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Polling — htmx{% endblock %}
+
+{% block content %}
+<h1>الاستطلاع الدوري</h1>
+
+<section class="demo-section">
+  <h2>every 2s</h2>
+  <div class="news-box" hx-get="/news" hx-trigger="every 2s"></div>
+</section>
+
+<section class="demo-section">
+  <h2>Load polling (progress → done)</h2>
+  <div class="poll-box"
+       hx-get="/messages-poll"
+       hx-trigger="load"
+       hx-swap="outerHTML">
+  </div>
+</section>
+{% endblock %}

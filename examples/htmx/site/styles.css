@@ -1,0 +1,190 @@
+body {
+  direction: rtl;
+  font-family: "Noto Naskh Arabic", "Amiri", Georgia, serif;
+  max-width: 42rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  line-height: 1.7;
+  color: #1a1a1a;
+  background: #f6f7f9;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+nav a {
+  color: #1d4f91;
+  font-weight: 600;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.demo-section {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e8eaed;
+}
+
+.demo-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  margin-top: 0.25rem;
+}
+
+button {
+  margin-top: 0.75rem;
+  margin-inline-end: 0.5rem;
+  cursor: pointer;
+}
+
+.error {
+  color: #9b1c1c;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.run-hint {
+  background: #eef2f7;
+  border: 1px solid #c5cdd8;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  direction: ltr;
+  text-align: left;
+}
+
+.lesson-group {
+  margin-top: 1.5rem;
+}
+
+.lesson-group h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.lesson-group ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.lesson-group li {
+  margin-bottom: 0.35rem;
+}
+
+.badge {
+  display: inline-block;
+  background: #1d4f91;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.85rem;
+}
+
+.message {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.messages-box,
+.notifications-box {
+  min-height: 2rem;
+  padding: 0.5rem;
+  border: 1 dashed #c5cdd8;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.poll-box,
+.news-box {
+  padding: 0.5rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+  min-height: 2rem;
+}
+
+.poll-done {
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+.htmx-indicator {
+  display: none;
+}
+
+.htmx-request .htmx-indicator {
+  display: inline;
+}
+
+.htmx-request.htmx-indicator {
+  display: inline;
+}
+
+.spinner {
+  color: #1d4f91;
+  font-size: 0.85rem;
+  margin-inline-start: 0.5rem;
+}
+
+iframe.demo-frame {
+  width: 100%;
+  min-height: 6rem;
+  border: 1px solid #d0d5dd;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+#video-elt iframe {
+  max-width: 100%;
+}
+
+.sortable-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.sortable-list li {
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 0.35rem;
+  background: #eef2f7;
+  border: 1px solid #c5cdd8;
+  border-radius: 4px;
+  cursor: grab;
+}
+
+.counter-display {
+  font-size: 1.5rem;
+  font-weight: 700;
+}

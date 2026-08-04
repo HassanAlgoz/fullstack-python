@@ -1,0 +1,51 @@
+---
+title: "تثبيت htmx"
+subtitle: "htmx"
+author: "حسان بن أنس القوز"
+lang: ar
+dir: rtl
+format: revealjs
+---
+
+# التثبيت
+
+## التثبيت
+
+**htmx** ملف **JavaScript** واحد بلا تبعيات. لا يلزم **خطوة بناء (build step)** لاستخدامه.
+
+### حمل من شبكة التوزيع
+
+أضِف هذا داخل وسم `<head>`:
+
+```html
+<script
+    src="https://cdn.jsdelivr.net/npm/htmx.org@4.0.0-beta6"
+    integrity="sha384-6lyVbhrs13b9z7mLOpt/N6R76rtkEBWgCjAXRs/DSWyi2AMnQSs10ijWk+PI8n7W"
+    crossorigin="anonymous">
+</script>
+```
+
+## تجربة عملية
+
+جرِّب أمثلة جاهزة في مجلد [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) داخل المستودع.
+
+من ذلك المجلد شغِّل الخادم:
+
+```bash
+uvicorn main:app --reload
+```
+
+# دعم المحرر
+
+## VS Code
+
+[مقبس **HTMX Toolkit**](https://marketplace.visualstudio.com/items?itemName=atoolz.htmx-vscode-toolkit) يضيف دعم **htmx** إلى **Visual Studio Code**.
+
+<br/>
+
+### الميزات
+
+- **إكمال تلقائي** لجميع سمات htmx ([`hx-get`](https://four.htmx.org/reference/attributes/hx-get)، [`hx-post`](https://four.htmx.org/reference/attributes/hx-post)، [`hx-target`](https://four.htmx.org/reference/attributes/hx-target)، وغيرها)
+- **توثيق عند التمرير** مع روابط إلى الوثائق الرسمية
+- [ **قوالب** لأنماط htmx الشائعة](https://four.htmx.org/patterns/)
+- دعم **htmx 2.x** و**4.x**

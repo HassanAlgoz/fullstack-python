@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}Partials — htmx{% endblock %}
+
+{% block content %}
+<h1>hx-partial</h1>
+
+<div id="notifications" class="notifications-box">
+  <span class="badge">0</span>
+</div>
+<div id="messages" class="messages-box"></div>
+
+<form id="my-form"
+      hx-post="/submit-partials"
+      hx-target="#my-form"
+      hx-swap="outerHTML">
+  <label>Message: <input name="message" value="New message"></label>
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}
