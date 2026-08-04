@@ -153,15 +153,6 @@ app = Starlette(debug=True, routes=routes)
 
 نضيف `enctype="multipart/form-data"`. بدونها لن يُرسل المتصفّح محتوى الملف.
 
-## لماذا multipart؟
-
-الترميز الافتراضي للاستمارات هو `application/x-www-form-urlencoded` — مناسب للحقول النصية.
-
-أما الملفات فتحتاج **استمارة متعددة الأجزاء** (`multipart/form-data`): أجزاء للنصوص وأجزاء للملفات الثنائية.
-
-الخاصية المسؤولة في HTML هي **ترميز الإرسال** (`enctype`).
-
-
 ## الاستيرادات
 
 ```{.python filename="main.py"}
@@ -230,7 +221,37 @@ async def handle_upload(request: Request, redirect_to: str = "/"):
 
 بعد الحفظ لا نعرض صفحة من جواب الـ`POST` مباشرة. نرجع `RedirectResponse` برمز `303` (See Other) إلى `redirect_to` (الافتراضي `/`): فيتبع المتصفّح الوجهة بطلب `GET` جديد.
 
-الفائدة: إن حدّث المستخدم الصفحة بعد الرفع، يُعاد الـ`GET` فقط — لا يُرسل الملف مرة ثانية. هذا نمط يسمى: `Post -> Redirect -> Get`.
+الفائدة: إن حدّث المستخدم الصفحة بعد الرفع، يُعاد الـ`GET` فقط — لا يُرسل الملف مرة ثانية. هذا نمط يسمى: **PRG** (`Post -> Redirect -> Get`).
+
+## تسلسل PRG
+
+```{mermaid}
+%%| label: fig-prg-sequence
+%%| fig-cap: "تسلسل PRG ابتداءً من رفع الملف."
+%%| fig-align: center
+
+sequenceDiagram
+    participant Browser as المتصفح
+    participant Server as الخادم
+    participant Disk as uploads/
+
+    rect rgb(255, 249, 196)
+    Note over Browser,Disk: ① Post
+    Browser->>Server: POST /upload
+    Server->>Disk: حفظ الملف
+    end
+
+    rect rgb(248, 187, 208)
+    Note over Browser,Server: ② Redirect
+    Server-->>Browser: 303 See Other → /
+    end
+
+    rect rgb(200, 230, 201)
+    Note over Browser,Server: ③ Get
+    Browser->>Server: GET /
+    Server-->>Browser: 200 OK (home.html)
+    end
+```
 
 ## صفحة الرفع {auto-animate=true}
 
