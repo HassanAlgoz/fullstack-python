@@ -1,7 +1,6 @@
 ---
 title: "الواجهات البرمجية في المتصفح"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

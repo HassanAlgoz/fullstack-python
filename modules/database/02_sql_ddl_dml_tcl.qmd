@@ -1,8 +1,7 @@
 ---
 title: "لغة البيانات SQL"
 subtitle: "ورشة بايثون الشاملة"
-lang: ar
-dir: rtl
+
 format: revealjs
 ---
 

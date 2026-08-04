@@ -1,8 +1,7 @@
 ---
 title: "تخطيط البيانات"
 subtitle: "المخطط والعلاقات والصفات"
-lang: ar
-dir: rtl
+
 format: revealjs
 ---
 

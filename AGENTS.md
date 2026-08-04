@@ -60,6 +60,30 @@ Frontend.Client -> Backend.Server: HTTP
 
 Useful options: `fig-cap`, `fig-align`, `label` (e.g. `fig-fullstack`). Engine-specific: `#| opt-layout: elk` (or `dagre`). See [pandoc-ext/diagram](https://github.com/pandoc-ext/diagram) and [D2 docs](https://d2lang.com/).
 
+### Sequence diagrams for interaction flows
+
+For **request/response or multi-actor timelines** (user click → HTTP → server → DOM swap, form submit, polling, etc.), prefer a D2 **sequence diagram** (`shape: sequence_diagram`) over a left-to-right boxes-and-arrows chain. Actors are the participants (e.g. User, Browser/htmx, Server); messages are the steps.
+
+````markdown
+```d2
+#| fig-cap: "Click → GET → HTML → swap."
+#| fig-align: center
+
+shape: sequence_diagram
+
+user: "User"
+browser: "Browser + htmx"
+server: "Server"
+
+user -> browser: click
+browser -> server: GET /messages
+server -> browser: HTML
+browser -> browser: swap into target
+```
+````
+
+Use ordinary directed graphs (`direction: right` / containers) for **structure or comparison** diagrams (architecture layers, concept maps, before/after groupings)—not for timed interaction flows.
+
 ### Screenshots and other images
 
 ```markdown

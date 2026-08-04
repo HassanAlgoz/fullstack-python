@@ -1,7 +1,6 @@
 ---
 title: "رفع الملفات"
-lang: ar
-dir: rtl
+
 format: revealjs
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: "لغة التصفيف"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

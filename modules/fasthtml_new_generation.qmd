@@ -1,7 +1,6 @@
 ---
 title: "جيل جديد من المبرمجين"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

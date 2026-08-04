@@ -1,73 +1,87 @@
 ---
-title: "المطور الشامل"
-format: html
-dir: rtl
+title: "المهندس الشامل (Fullstack Engineer)"
+format:
+  html:
+    css: index.css
+toc: false
 ---
 
-# المحاور
+```d2
+#| label: fig-sequence
+#| fig-cap: "مكونات البرمجيات بالنسبة للمهندس الشامل"
+#| fig-align: center
 
-## المقدمة
+direction: right
 
-1. [المقدمة](modules/intro/01_intro.qmd)
+User.shape: person
 
-## واجهة المستخدم
+Frontend: {
+  UI: User Interface
+  Client
+  UI -> Client
+}
 
-1. [واجهة المستخدم](modules/frontend/02_websites.qmd)
-2. [لغة المحتوى (HTML)](modules/frontend/03_html.qmd)
-3. [لغة التصفيف (CSS)](modules/frontend/04_css.qmd)
-   1. [تمرين: مقالة HTML مع CSS](modules/frontend/exercise.qmd)
-4. [اللغة الإجرائية (JavaScript)](modules/frontend/05_js.qmd)
-5. [الأحداث في جافاسكريبت](modules/frontend/06_js_events.qmd)
-6. [نموذج الأمان في جافاسكريبت](modules/frontend/07_js_io.qmd)
-7. [الواجهة البرمجية في المتصفح (Web APIs)](modules/frontend/08_js_libs.qmd)
+Backend: {
+  Server
+  Database.shape: cylinder
+  Server -> Database: Reads/Writes
+}
 
-## خادم الويب
+User -> Frontend.UI: Interaction
+Frontend.Client -> Backend.Server: HTTP
+```
 
-1. [خادم الويب](modules/web_server/01_web_server.qmd)
-2. [القوالب](modules/web_server/02_templates.qmd)
-   1. [تمرين: الموسوعة](modules/web_server/exercise_wiki.qmd)
-   2. [تمرين: نظام إدارة محتوى للموسوعة](modules/web_server/exercise_wiki_cms.qmd)
-3. [عناصر الإدخال](modules/web_server/03_html_inputs.qmd)
-4. [قوالب الإدخال](modules/web_server/04_jinja_inputs.qmd)
-   1. [تمرين: واجهات 7GUIs](modules/web_server/exercise_guis.qmd)
-5. [البحث](modules/web_server/05_search.qmd)
-6. [إعادة الهيكلة](modules/web_server/06_refactor.qmd)
-7. [التوثيق](modules/web_server/07_doctests.qmd)
-8. [اختبار الوحدة](modules/web_server/08_unit_testing.qmd)
-   1. [تمرين: قاعدة معرفة](modules/web_server/exercise_kb.qmd)
-9. [رفع الملفات](modules/web_server/09_file_upload.qmd)
-10. [بروتوكول HTTP](modules/web_server/10_http_methods_and_codes.qmd)
+**أبدأ هنا**: [مقدمة عن هندسة البرمجيات](modules/intro/01_intro.qmd).
 
-## إطار (htmx)
+## 1. برمجة الصفحة
 
-1. [تثبيت htmx](modules/htmx/00_installation.qmd)
-2. [النموذج الذهني](modules/htmx/01_mental_model.qmd)
-3. [عناصر التحكم](modules/htmx/02_hypermedia_controls.qmd)
-4. [البرمجة من جهة العميل](modules/htmx/03_client-side_scripting.qmd)
+كل موقع يبدأ في [المتصفح](modules/web_page/02_websites.qmd): بدون فهم النطاق والصفحات والروابط لن تعرف أين يذهب الزائر وماذا يرى.
 
-## مخطط البيانات ولغة الاستعلام (SQL)
+المحتوى نفسه يُكتب بـ[HTML](modules/web_page/03_html.qmd) حتى يعرف المتصفح العناوين والفقرات والروابط، لا مجرد نص مسطح.
 
-1. [مخطط البيانات العلائقية](modules/database/02_relational_data_schema.qmd)
-2. [لغة SQL](modules/database/03_sql_ddl_dml_tcl.qmd)
-3. [الاستعلام](modules/database/04_sql_query.qmd)
+ثم يأتي [CSS](modules/web_page/04_css.qmd) لأن المظهر المنظم (ألوان وخطوط وترتيب) يجعل الصفحة قابلة للقراءة والاستخدام. طبّق الاثنين في **[مقالة HTML مع CSS](modules/web_page/exercise_html_css.qmd)**.
 
-## تشغيل قاعدة البيانات
+## 2. برمجة الموقع
 
-1. [الحوسبة السحابية](modules/database/05_cloud_computing.qmd)
-2. [الواجهة الرسومية (GUI)](modules/database/06_db_connect_GUI.qmd)
-3. [واجهة سطر الأوامر (CLI)](modules/database/07_db_connect_CLI.qmd)
-4. [واجهة برمجة التطبيقات (DB-API)](modules/database/08_db_connect_DB-API.qmd)
-5. [SQLAlchemy: تعريف المخطط](modules/database/09_sql_alchemy.qmd)
-6. [SQLAlchemy: إدارة البيانات](modules/database/10_sql_alchemy.qmd)
-7. [SQLAlchemy: أوامر الاستعلام](modules/database/11_sql_alchemy.qmd)
-8. [متابعة تطورات المخطط](modules/database/12_migrations.qmd)
-9. [إنشاء مخطط البيانات ليعكس الواقع](modules/database/13_schema_design.qmd)
+الصفحة الثابتة وحدها لا تكفي لتطبيق حي؛ [خادم الويب](modules/web_server/01_web_server.qmd) هو برنامج بايثون يستقبل الطلبات ويردّ بالصفحات.
 
-## تعدد المستخدمين
+بدل تكرار HTML داخل الكود، [القوالب](modules/web_server/02_templates.qmd) تفصل الشكل عن البيانات حتى تتغيّر الصفحة حسب الطلب. ابنِ بذلك **[موسوعة بصفحات مترابطة](modules/web_server/exercise_wiki.qmd)**.
 
-1. [الجلسة (Cookies and Sessions)](modules/multi-user/09_session.qmd)
-2. [اللاتزامن (Async I/O)](modules/multi-user/10_async.qmd)
-3. Performance Profiling: pyinstrument
+ليتحدّث الزائر مع الخادم نحتاج [الاستمارات](modules/web_server/03_html_inputs.qmd)، و[تعبئتها من القالب](modules/web_server/04_jinja_inputs.qmd) حتى لا تضيع المدخلات بعد الإرسال. تمرّن بـ**[عدّاد وحرارة وعملات على الخادم](modules/web_server/exercise_guis.qmd)**.
+
+ميزة واقعية تجمع ما سبق: [بحث مع ترقيم الصفحات](modules/web_server/05_search.qmd). ومع نمو الكود [نعيد هيكلته](modules/web_server/06_refactor.qmd) ليبقى واضحًا، ونوثّقه بـ[أمثلة في التوثيق](modules/web_server/07_doctests.qmd) ونحميه بـ[اختبارات الوحدة](modules/web_server/08_unit_testing.qmd) حتى لا نكسر السلوك دون قصد. طبّق المسار في **[قاعدة معرفة عن العلماء](modules/web_server/exercise_kb.qmd)**.
+
+الزائر يرسل صورًا وملفات أيضًا، فنتعلّم [رفع الملفات](modules/web_server/09_file_upload.qmd). وكل ذلك يجري عبر [HTTP](modules/web_server/10_http_methods_and_codes.qmd): لغة الطلبات والردود بين المتصفح والخادم.
+
+## 3. برمجة العميل
+
+عندما لا يكفي النقر على رابط، نحتاج [JavaScript](modules/web_client/01_js.qmd) لنجعل الصفحة تتصرّف، و[الأحداث](modules/web_client/02_js_events.qmd) لتربط ذلك بضغطات المستخدم وحركاته. نطبّق ذلك في **[عدّاد ومحوّل حرارة وعملات](modules/web_client/03_exercise_guis.qmd)**.
+
+ولأن أي صفحة قد تشغّل كودًا على جهاز الزائر، لا بد من فهم [حدود الأمان والجلب](modules/web_client/04_js_io.qmd): ما يُسمح به وما يُمنع. ثم **[حجز رحلة بـ Fetch](modules/web_client/05_flight_booker.qmd)** يجلب الخيارات من الخادم ويفرض قيود الواجهة. وبعدها [واجهات المتصفح الجاهزة](modules/web_client/06_js_libs.qmd) توفّر الرسم والصوت والفيديو دون إعادة اختراع العجلة.
+
+إعادة تحميل الصفحة كاملة عند كل تفاعل بطيئة ومزعجة. [htmx](modules/web_client/07_installation.qmd) يوسّع الروابط والاستمارات لتحديث جزء من الصفحة فقط.
+
+نبدأ بـ[النموذج الذهني](modules/web_client/08_mental_model.qmd) حتى نفهم الفكرة قبل السمات، ثم [عناصر التحكم](modules/web_client/09_hypermedia_controls.qmd) للبحث أثناء الكتابة ومؤشرات التحميل دون كتابة جافاسكريبت طويل.
+
+## 4. برمجة قاعدة البيانات
+
+التطبيق يحتاج أن يتذكّر؛ نبدأ بـ[مخطط الجداول والعلاقات](modules/database/01_relational_data_schema.qmd) لننظّم البيانات قبل تخزينها.
+
+[SQL](modules/database/02_sql_ddl_dml_tcl.qmd) هي لغة إنشاء الجداول وملئها وتعديلها، و[الاستعلام](modules/database/03_sql_query.qmd) يستخرج منها ما نحتاج. و[تصميم المخطط ليعكس الواقع](modules/database/04_schema_design.qmd) يمنع جداول عشوائية يصعب السؤال عنها لاحقًا.
+
+ثم [نشغّل قاعدة البيانات محليًا أو في السحابة](modules/database/05_cloud_computing.qmd)، ونتصل بها عبر [واجهة رسومية](modules/database/06_db_connect_GUI.qmd) للاستكشاف، و[سطر الأوامر](modules/database/07_db_connect_CLI.qmd) للأتمتة، و[بايثون](modules/database/08_db_connect_DB-API.qmd) لربطها بالخادم.
+
+فوق SQL الخام، SQLAlchemy يسهّل [تعريف المخطط](modules/database/09_sql_alchemy.qmd) و[إدارة البيانات](modules/database/10_sql_alchemy.qmd) و[الاستعلامات](modules/database/11_sql_alchemy.qmd) من بايثون. و[ترحيلات المخطط](modules/database/12_migrations.qmd) تحفظ تطوّر الجداول بأمان بين الأجهزة والإنتاج.
+
+## 5. التوسع (لم يتم بعد)
+
+Scaling.
+
+كل طلب HTTP مستقل؛ [الجلسة](modules/multi-user/09_session.qmd) تجعل المتصفح يعيد معلومات صغيرة مع كل طلب حتى يتذكّر الخادم تفضيلات الزائر.
+
+ومع كثرة الزوار، [اللاتزامن](modules/multi-user/10_async.qmd) يبقى الخادم مستجيبًا بينما ينتظر قاعدة البيانات بدل تجميد طلب واحد الجميع. قياس الأداء لم يُكتب بعد.
+
+---
 
 ## تنزيل الشرائح كملف (PDF)
 

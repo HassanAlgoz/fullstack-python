@@ -1,7 +1,6 @@
 ---
 title: "وصل برمجيتك بقاعدة البيانات"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

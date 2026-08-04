@@ -1,7 +1,6 @@
 ---
 title: "تمرين: مقالة HTML مع CSS"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

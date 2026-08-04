@@ -1,9 +1,6 @@
 ---
 title: "تثبيت htmx"
 subtitle: "htmx"
-author: "حسان بن أنس القوز"
-lang: ar
-dir: rtl
 format: revealjs
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: "الأحداث في جافاسكريبت"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

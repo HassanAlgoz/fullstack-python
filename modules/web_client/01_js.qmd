@@ -1,7 +1,6 @@
 ---
 title: "اللغة الإجرائية (JavaScript)"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

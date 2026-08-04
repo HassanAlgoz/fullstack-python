@@ -1,7 +1,6 @@
 ---
 title: "إعادة الهيكلة"
-lang: ar
-dir: rtl
+
 format: revealjs
 ---
 

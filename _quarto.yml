@@ -7,10 +7,9 @@ project:
     # Modules
     - modules/intro/**/*.qmd
     - modules/database/**/*.qmd
-    - modules/frontend/**/*.qmd
-    - modules/javascript/**/*.qmd
+    - modules/web_page/**/*.qmd
     - modules/web_server/**/*.qmd
-    - modules/htmx/**/*.qmd
+    - modules/web_client/**/*.qmd
 
   preview:
     port: 4200

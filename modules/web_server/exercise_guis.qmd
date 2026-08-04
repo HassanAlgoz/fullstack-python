@@ -1,7 +1,6 @@
 ---
 title: "تمرين: واجهات 7GUIs"
-lang: ar
-dir: rtl
+
 format: html
 ---
 
@@ -25,4 +24,4 @@ format: html
 ## خارج النطاق
 
 - لا تسجيل دخول ولا إدارة مستخدمين.
-- مهمة حجز الطيران من 7GUIs مؤجلة لمحور قواعد البيانات.
+- مهمة حجز الطيران من 7GUIs على جانب العميل مع Fetch: [`examples/flights/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/flights) ودرس [حجز رحلة](../web_client/05_flight_booker.qmd).

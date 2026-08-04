@@ -1,7 +1,6 @@
 ---
 title: "فتح قاعدة البيانات وإدارتها"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

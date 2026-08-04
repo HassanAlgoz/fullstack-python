@@ -1,7 +1,6 @@
 ---
 title: "لغة المحتوى"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

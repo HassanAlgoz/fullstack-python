@@ -1,7 +1,6 @@
 ---
 title: "ملحق: كتابة أوامر الاستعلام إطار SQLAlchemy"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

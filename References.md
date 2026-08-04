@@ -13,3 +13,7 @@
   - [Codebase Design Terms](https://github.com/mattpocock/skills/blob/main/skills/engineering/codebase-design/SKILL.md)
 - OOP
   - [Software Design and Architecture Specialization](https://www.coursera.org/specializations/software-design-architecture)
+
+
+- https://google.aip.dev/
+- https://www.allthingsdistributed.com/2026/06/return-to-two-pizza-culture.html

@@ -1,9 +1,6 @@
 ---
 title: "الواجهة الأمامية"
 subtitle: "Frontend"
-author: "حسان بن أنس القوز"
-lang: ar
-dir: rtl
 format: revealjs
 ---
 

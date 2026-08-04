@@ -1,7 +1,6 @@
 ---
 title: "نموذج الأمان في جافاسكريبت"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

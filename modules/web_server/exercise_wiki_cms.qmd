@@ -1,7 +1,6 @@
 ---
 title: "تمرين: نظام إدارة محتوى للموسوعة"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

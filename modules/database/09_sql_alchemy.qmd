@@ -1,7 +1,6 @@
 ---
 title: "إطار عمل SQLAlchemy: تعريف قاعدة البيانات وإنشاء المخطط"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

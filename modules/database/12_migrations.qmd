@@ -1,7 +1,6 @@
 ---
 title: "متابعة تطورات المخطط"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

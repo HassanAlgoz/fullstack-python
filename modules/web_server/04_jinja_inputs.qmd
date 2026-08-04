@@ -1,7 +1,6 @@
 ---
 title: "تعبئة عناصر الإدخال"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

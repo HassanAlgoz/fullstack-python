@@ -1,7 +1,6 @@
 ---
 title: "البحث"
-lang: ar
-dir: rtl
+
 format: revealjs
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: "إدارة البيانات عن طريق إطار عمل SQL Alchemy"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

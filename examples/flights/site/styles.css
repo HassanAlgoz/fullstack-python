@@ -1,0 +1,65 @@
+body {
+  direction: rtl;
+  font-family: "Noto Naskh Arabic", "Amiri", Georgia, serif;
+  max-width: 36rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  line-height: 1.7;
+  color: #1a1a1a;
+  background: #f6f7f9;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d0d5dd;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.hint {
+  color: #444;
+  font-size: 0.95rem;
+}
+
+label {
+  display: block;
+  margin-top: 0.75rem;
+}
+
+input,
+select,
+button {
+  font: inherit;
+  margin-top: 0.25rem;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.5rem;
+}
+
+button {
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.7;
+}
+
+.error {
+  color: #9b1c1c;
+  margin-top: 1rem;
+}
+
+.result {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #14532d;
+}

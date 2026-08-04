@@ -1,0 +1,251 @@
+---
+title: "واجهات تفاعلية بـ JavaScript"
+subtitle: "7GUIs"
+
+format: revealjs
+---
+
+# واجهات تفاعلية
+
+## بعد الأحداث
+
+تعلّمنا `addEventListener` لربط فعل المستخدم بكود جافاسكريبت.
+
+الخطوة التالية: **تحديث الصفحة دون إعادة تحميلها** — بلا استمارة وبلا طلب للخادم.
+
+## 7GUIs
+
+ثلاث واجهات صغيرة مستوحاة من [مهام 7GUIs](https://eugenkiss.github.io/7guis/tasks):
+
+1. **العدّاد** — `click`
+2. **تحويل الحرارة** — `input` باتجاهين
+3. **تحويل العملات** — قائمتان + جدول أسعار ثابت
+
+::: {.fragment}
+حجز الرحلات يأتي **بعد** درس الجلب (`Fetch`).
+:::
+
+# العدّاد
+
+## الفكرة
+
+عرض رقم وزر يزيده عند النقر.
+
+التحدي: أبسط واجهة — فهم الربط بين العنصر والحدث وتحديث النص.
+
+## الكود والتشغيل
+
+:::: {.columns}
+
+::: {.column width="55%"}
+```js
+let count = 0;
+const out = document.querySelector("#c-out");
+const btn = document.querySelector("#c-btn");
+
+btn.addEventListener("click", () => {
+  count += 1;
+  out.textContent = String(count);
+});
+```
+:::
+
+::: {.column width="45%"}
+```{=html}
+<div class="gui-demo" dir="rtl">
+  <p id="c-out" style="font-size:2.2em;font-weight:700;margin:0.2em 0">0</p>
+  <button id="c-btn" type="button" style="font:inherit;padding:0.4em 1em;cursor:pointer">زيادة</button>
+</div>
+<script>
+(function () {
+  let count = 0;
+  const out = document.getElementById("c-out");
+  const btn = document.getElementById("c-btn");
+  if (!btn || btn.dataset.bound) return;
+  btn.dataset.bound = "1";
+  btn.addEventListener("click", function () {
+    count += 1;
+    out.textContent = String(count);
+  });
+})();
+</script>
+```
+:::
+
+::::
+
+# تحويل الحرارة
+
+## الفكرة
+
+حقلان: مئوية وفهرنهايت.
+
+عند كتابة رقم صالح في أحدهما يُحدَّث الآخر. النص غير الرقمي **لا** يحدّث الجانب المقابل.
+
+$$F = C \times \frac{9}{5} + 32 \quad;\quad C = (F - 32) \times \frac{5}{9}$$
+
+## دوال نقية ثم الربط
+
+```js
+function cToF(c) { return c * 9 / 5 + 32; }
+function fToC(f) { return (f - 32) * 5 / 9; }
+```
+
+::: {.fragment}
+افصل **حساب التحويل** عن قراءة عناصر الصفحة وكتابتها.
+:::
+
+## الكود والتشغيل
+
+:::: {.columns}
+
+::: {.column width="52%"}
+```js
+cEl.addEventListener("input", () => {
+  const n = Number(cEl.value);
+  if (cEl.value.trim() === "" || Number.isNaN(n)) return;
+  fEl.value = cToF(n).toFixed(2);
+});
+```
+:::
+
+::: {.column width="48%"}
+```{=html}
+<div class="gui-demo" dir="rtl" style="display:flex;flex-direction:column;gap:0.6em">
+  <label>مئوية (°C)
+    <input id="t-c" type="text" inputmode="decimal" style="font:inherit;width:100%;box-sizing:border-box;padding:0.35em" />
+  </label>
+  <label>فهرنهايت (°F)
+    <input id="t-f" type="text" inputmode="decimal" style="font:inherit;width:100%;box-sizing:border-box;padding:0.35em" />
+  </label>
+</div>
+<script>
+(function () {
+  const cEl = document.getElementById("t-c");
+  const fEl = document.getElementById("t-f");
+  if (!cEl || cEl.dataset.bound) return;
+  cEl.dataset.bound = "1";
+  function cToF(c) { return c * 9 / 5 + 32; }
+  function fToC(f) { return (f - 32) * 5 / 9; }
+  cEl.addEventListener("input", function () {
+    const n = Number(cEl.value);
+    if (cEl.value.trim() === "" || Number.isNaN(n)) return;
+    fEl.value = cToF(n).toFixed(2);
+  });
+  fEl.addEventListener("input", function () {
+    const n = Number(fEl.value);
+    if (fEl.value.trim() === "" || Number.isNaN(n)) return;
+    cEl.value = fToC(n).toFixed(2);
+  });
+})();
+</script>
+```
+:::
+
+::::
+
+# تحويل العملات
+
+## الفكرة
+
+مثل الحرارة: مبلغ + عملتان في `<select>`.
+
+جدول أسعار **ثابت في الكود** (بدون `Fetch` وبدون أسعار حية).
+
+## جدول الأسعار
+
+```js
+const RATES_TO_USD = {
+  USD: 1.0,
+  EUR: 1.08,
+  SAR: 0.2667,
+  EGP: 0.0205,
+};
+
+function convert(amount, from, to) {
+  const usd = amount * RATES_TO_USD[from];
+  return usd / RATES_TO_USD[to];
+}
+```
+
+## الكود والتشغيل
+
+:::: {.columns}
+
+::: {.column width="48%"}
+```js
+function refresh() {
+  const amount = Number(amountEl.value);
+  if (Number.isNaN(amount)) {
+    out.textContent = "";
+    return;
+  }
+  const v = convert(amount, fromEl.value, toEl.value);
+  out.textContent = v.toFixed(4);
+}
+amountEl.addEventListener("input", refresh);
+fromEl.addEventListener("change", refresh);
+toEl.addEventListener("change", refresh);
+```
+:::
+
+::: {.column width="52%"}
+```{=html}
+<div class="gui-demo" dir="rtl" style="display:flex;flex-direction:column;gap:0.5em;font-size:0.85em">
+  <label>المبلغ
+    <input id="fx-amount" type="text" value="1" inputmode="decimal" style="font:inherit;width:100%;box-sizing:border-box;padding:0.3em" />
+  </label>
+  <label>من
+    <select id="fx-from" style="font:inherit;width:100%;padding:0.3em">
+      <option>USD</option><option>EUR</option><option selected>SAR</option><option>EGP</option>
+    </select>
+  </label>
+  <label>إلى
+    <select id="fx-to" style="font:inherit;width:100%;padding:0.3em">
+      <option>USD</option><option>EUR</option><option selected>SAR</option><option>EGP</option>
+    </select>
+  </label>
+  <p id="fx-out" style="font-weight:700;margin:0.4em 0 0"></p>
+</div>
+<script>
+(function () {
+  const RATES_TO_USD = { USD: 1.0, EUR: 1.08, SAR: 0.2667, EGP: 0.0205 };
+  function convert(amount, from, to) {
+    return (amount * RATES_TO_USD[from]) / RATES_TO_USD[to];
+  }
+  const amountEl = document.getElementById("fx-amount");
+  const fromEl = document.getElementById("fx-from");
+  const toEl = document.getElementById("fx-to");
+  const out = document.getElementById("fx-out");
+  if (!amountEl || amountEl.dataset.bound) return;
+  amountEl.dataset.bound = "1";
+  function refresh() {
+    const amount = Number(amountEl.value);
+    if (amountEl.value.trim() === "" || Number.isNaN(amount)) {
+      out.textContent = "";
+      return;
+    }
+    out.textContent = convert(amount, fromEl.value, toEl.value).toFixed(4);
+  }
+  amountEl.addEventListener("input", refresh);
+  fromEl.addEventListener("change", refresh);
+  toEl.addEventListener("change", refresh);
+  refresh();
+})();
+</script>
+```
+:::
+
+::::
+
+# خلاصة
+
+## ما فعلناه هنا
+
+- أحداث المستخدم → تعديل الـ DOM مباشرة
+- دوال تحويل **نقية** منفصلة عن الواجهة
+- **بدون** `Fetch` وبدون مكتبات خارجية
+
+::: {.fragment}
+الخطوة التالية: نموذج الأمان وواجهة الجلب، ثم **[حجز رحلة](05_flight_booker.qmd)** مع بيانات من الخادم.
+:::

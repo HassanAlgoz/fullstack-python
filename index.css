@@ -1,0 +1,17 @@
+/* Page-local styles for index.qmd only */
+a {
+  text-decoration: none;
+  border-radius: 0.2em;
+  transition:
+    background-color 0.12s ease,
+    box-shadow 0.12s ease,
+    text-decoration-color 0.12s ease;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+  box-shadow: 0 0 0 0.2em color-mix(in srgb, currentColor 14%, transparent);
+}

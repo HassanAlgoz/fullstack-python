@@ -1,7 +1,6 @@
 ---
 title: "واجهة سطر الأوامر"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

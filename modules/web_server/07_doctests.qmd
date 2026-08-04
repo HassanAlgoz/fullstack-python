@@ -1,7 +1,6 @@
 ---
 title: "التوثيق"
-lang: ar
-dir: rtl
+
 format: revealjs
 ---
 

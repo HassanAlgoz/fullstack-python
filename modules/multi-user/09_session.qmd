@@ -1,7 +1,6 @@
 ---
 title: "الجلسة"
-lang: ar
-dir: rtl
+
 format: revealjs
 ---
 

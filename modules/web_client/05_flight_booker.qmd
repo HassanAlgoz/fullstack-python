@@ -1,0 +1,133 @@
+---
+title: "حجز رحلة + Fetch"
+subtitle: "7GUIs Flight Booker"
+
+format: revealjs
+---
+
+# حجز رحلة
+
+## بعد واجهة الجلب
+
+في [نموذج الأمان](04_js_io.qmd) رأينا أن **Fetch** يسمح بطلب بيانات من عنوان URL — ضمن حدود المتصفح.
+
+هنا نطبّق ذلك على مهمة [Flight Booker](https://eugenkiss.github.io/7guis/tasks#flight) من 7GUIs.
+
+## المثال الكامل
+
+[`examples/flights/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/flights)
+
+```bash
+cd examples/flights
+uvicorn main:app --reload
+```
+
+ثم افتح `http://127.0.0.1:8000`.
+
+# القيود (Constraints)
+
+## المطلوب
+
+- قائمة: **ذهاب فقط** / **ذهاب وعودة**
+- موعد ذهاب وموعد عودة عبر `<input type="datetime-local">`
+- حقل العودة مفعّل فقط عند «ذهاب وعودة»
+- زر الحجز يُعطَّل إن كان الموعد فارغًا أو العودة قبل الذهاب
+
+::: {.fragment}
+التحدي التعليمي: جعل القيود **صريحة** في الكود، لا مخفية في فوضى الواجهة.
+:::
+
+# من الخادم
+
+## مسارات الواجهة البرمجية
+
+| المسار | الدور |
+| --- | --- |
+| `GET /api/options` | أنواع الرحلات + تواريخ افتراضية |
+| `POST /api/book` | التحقق ثم رسالة تأكيد |
+| `GET /` | الصفحة مع `flight.js` |
+
+::: {.fragment}
+الصفحة **تجلب** الخيارات عند التحميل؛ لا تُكتب الأنواع يدويًا في HTML.
+:::
+
+## شكل الجواب
+
+```json
+{
+  "flightTypes": [
+    {"id": "one-way", "label": "ذهاب فقط"},
+    {"id": "return", "label": "ذهاب وعودة"}
+  ],
+  "defaultType": "one-way",
+  "defaultStart": "2026-08-04T09:30",
+  "defaultReturn": "2026-08-04T09:30"
+}
+```
+
+قيمة `<input type="datetime-local">` كما يرسلها المتصفح: `YYYY-MM-DDTHH:MM`.
+
+## الجلب في العميل
+
+```js
+const res = await fetch("/api/options");
+const data = await res.json();
+
+for (const t of data.flightTypes) {
+  const opt = document.createElement("option");
+  opt.value = t.id;
+  opt.textContent = t.label;
+  typeEl.appendChild(opt);
+}
+startEl.value = data.defaultStart;
+```
+
+# القيود في جافاسكريبت
+
+## تفعيل العودة والتحقق
+
+```js
+function refreshConstraints() {
+  const isReturn = typeEl.value === "return";
+  returnEl.disabled = !isReturn;
+
+  const startOk = startEl.value !== "";
+  // … عطّل الزر إن فارغ أو return < start
+  bookBtn.disabled = !enabled;
+}
+```
+
+::: {.fragment}
+المتصفح يقدّم منتقي التاريخ والوقت؛ لا نكتب الصيغة يدويًا في `<input type="text">`.
+:::
+
+## الحجز عبر POST
+
+```js
+const res = await fetch("/api/book", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({
+    type: typeEl.value,
+    start: startEl.value, // مثل: "2026-08-04T09:30"
+    return: typeEl.value === "return" ? returnEl.value : "",
+  }),
+});
+const data = await res.json();
+```
+
+الخادم يعيد التحقق بنفس قواعد [`utils.py`](https://github.com/HassanAlgoz/fullstack-python/blob/main/examples/flights/utils.py).
+
+# خلاصة
+
+## مقارنة المسارين
+
+| الواجهات الثلاث | حجز الرحلة |
+| --- | --- |
+| منطق في المتصفح فقط | خيارات وحجز عبر HTTP |
+| بلا شبكة | `GET` ثم `POST` |
+| بعد درس الأحداث | بعد درس `Fetch` |
+
+::: {.fragment}
+القيود تُفحص في العميل للواجهة، ويُعاد التحقق على الخادم قبل التأكيد.
+:::

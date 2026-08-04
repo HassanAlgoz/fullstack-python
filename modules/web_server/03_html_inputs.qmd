@@ -1,7 +1,6 @@
 ---
 title: "الاستمارة وعناصر الإدخال في HTML"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

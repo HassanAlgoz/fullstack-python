@@ -1,7 +1,6 @@
 ---
 title: "تمرين: الموسوعة"
-lang: ar
-dir: rtl
+
 format: html
 ---
 

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>حجز رحلة</title>
+    <link rel="stylesheet" href="/site/styles.css" />
+  </head>
+  <body>
+    <main class="panel">
+      <h1>حجز رحلة</h1>
+      <p class="hint">
+        مستوحى من
+        <a href="https://eugenkiss.github.io/7guis/tasks#flight">7GUIs — Flight Booker</a>.
+        الخيارات تُجلب بـ <code>Fetch</code> من الخادم.
+      </p>
+
+      <label>
+        نوع الرحلة
+        <select id="flight-type" disabled></select>
+      </label>
+
+      <label>
+        موعد الذهاب
+        <input id="start-date" type="datetime-local" disabled />
+      </label>
+
+      <label>
+        موعد العودة
+        <input id="return-date" type="datetime-local" disabled />
+      </label>
+
+      <button id="book-btn" type="button" disabled>احجز</button>
+
+      <p id="message" class="result" hidden></p>
+      <p id="error" class="error" hidden></p>
+    </main>
+    <script src="/site/flight.js"></script>
+  </body>
+</html>
