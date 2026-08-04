@@ -101,6 +101,13 @@ div.sourceCode,
   text-align: start;
 }
 
+/* Paragraph breaks need more than wrapped-line spacing (Reveal's
+   --r-block-margin is only 12px, which reads like line-height). */
+.reveal p {
+  margin-top: 0;
+  margin-bottom: 0.9em;
+}
+
 /* Reveal nests lists with margin-left, which does not indent under RTL
    text-align:right — use the logical start edge instead. */
 .reveal ol,
