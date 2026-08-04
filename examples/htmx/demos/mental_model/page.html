@@ -1,0 +1,43 @@
+{% extends "shared/templates/base.html" %}
+
+{% block title %}النموذج الذهني — htmx{% endblock %}
+
+{% block content %}
+<h1>النموذج الذهني</h1>
+<p class="hint">أمثلة على عناصر التحكم التشعبية الأصلية مقابل htmx.</p>
+
+<section class="demo-section">
+  <h2>رابط أصلي (GET)</h2>
+  <a href="/blog">Blog</a>
+</section>
+
+<section class="demo-section">
+  <h2>استمارة أصلية (POST)</h2>
+  <form method="post" action="/register">
+    <label>Email: <input type="email" name="email"></label>
+    <button type="submit">Submit</button>
+  </form>
+</section>
+
+<section class="demo-section">
+  <h2>تضمين عبر iframe (target)</h2>
+  <form method="post" action="/register" target="iframe1">
+    <label>Email: <input type="email" name="email"></label>
+    <button type="submit">Submit</button>
+  </form>
+  <iframe name="iframe1" class="demo-frame">
+    <!-- Response appears here -->
+  </iframe>
+</section>
+
+<section class="demo-section">
+  <h2>htmx: hx-post + hx-target</h2>
+  <button hx-post="/clicked"
+          hx-trigger="click"
+          hx-target="#output"
+          hx-swap="outerHTML">
+    Click Me
+  </button>
+  <output id="output"></output>
+</section>
+{% endblock %}

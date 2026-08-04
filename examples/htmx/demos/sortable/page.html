@@ -1,0 +1,44 @@
+{% extends "shared/templates/base.html" %}
+
+{% block title %}Sortable — htmx{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<h1>SortableJS + htmx.onLoad</h1>
+<p class="hint">اسحب العناصر ثم احفظ الترتيب.</p>
+
+<form hx-post="/items" hx-target="#save-result">
+  <input type="hidden" name="order" id="order-input" value="alpha,beta,gamma">
+  <ul id="sortable" class="sortable-list">
+    <li data-id="alpha">Alpha</li>
+    <li data-id="beta">Beta</li>
+    <li data-id="gamma">Gamma</li>
+  </ul>
+  <button type="submit">Save Order</button>
+</form>
+<div id="save-result"></div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function initSortable() {
+    var list = document.getElementById("sortable");
+    if (!list || list.dataset.sortableInit) return;
+    list.dataset.sortableInit = "1";
+    Sortable.create(list, {
+      animation: 150,
+      onSort: function () {
+        var ids = Array.from(list.children).map(function (li) {
+          return li.dataset.id;
+        });
+        document.getElementById("order-input").value = ids.join(",");
+      },
+    });
+  }
+  htmx.onLoad(initSortable);
+  initSortable();
+</script>
+{% endblock %}

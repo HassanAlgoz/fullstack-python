@@ -1,0 +1,21 @@
+{% extends "shared/templates/base.html" %}
+
+{% block title %}hx-preserve — htmx{% endblock %}
+
+{% block content %}
+<h1>hx-preserve</h1>
+<p class="hint">الفيديو يبقى يعمل أثناء تحديث الحاوية.</p>
+
+<div id="preserve-container">
+  <p>Counter: <span id="counter-display" class="counter-display">0</span></p>
+  <video id="my-video" hx-preserve="true" width="320" height="180" controls>
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+  </video>
+</div>
+
+<button hx-get="/preserve-update"
+        hx-target="#preserve-container"
+        hx-swap="innerHTML">
+  Update container (video preserved)
+</button>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "shared/templates/base.html" %}
+
+{% block title %}htmx — الرئيسية{% endblock %}
+
+{% block content %}
+<h1>أمثلة htmx</h1>
+<p>كل مثال صار في مجلد مستقل تحت <code>demos/</code> حتى يسهل تتبّعه كوحدة واحدة.</p>
+<p class="run-hint">uvicorn main:app --reload</p>
+
+<section class="lesson-group">
+  <h2>استكشف الأمثلة</h2>
+  <ul>
+    <li><a href="/demos/mental-model">mental_model</a> — النموذج الذهني للروابط، الاستمارات، وhtmx</li>
+    <li><a href="/demos/messages">messages</a> — طلب GET وزر/استمارة POST</li>
+    <li><a href="/demos/methods">methods</a> — طرق HTTP المختلفة</li>
+    <li><a href="/demos/search">search</a> — البحث الفعّال</li>
+    <li><a href="/demos/polling">polling</a> — الاستطلاع الدوري وload polling</li>
+    <li><a href="/demos/indicators">indicators</a> — مؤشرات الطلب</li>
+    <li><a href="/demos/morph">morph</a> — التبديل بالدمج</li>
+    <li><a href="/demos/status">status</a> — التعامل مع رموز الحالة</li>
+    <li><a href="/demos/sortable">sortable</a> — SortableJS مع htmx</li>
+    <li><a href="/demos/hx-on">hx_on</a> — سمات hx-on:*</li>
+    <li><a href="/demos/oob">oob</a> — hx-swap-oob</li>
+    <li><a href="/demos/partials">partials</a> — hx-partial</li>
+    <li><a href="/demos/select-oob">select_oob</a> — hx-select-oob</li>
+    <li><a href="/demos/preserve">preserve</a> — hx-preserve</li>
+  </ul>
+</section>
+{% endblock %}

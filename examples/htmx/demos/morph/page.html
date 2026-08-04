@@ -1,0 +1,18 @@
+{% extends "shared/templates/base.html" %}
+
+{% block title %}Morph Swap — htmx{% endblock %}
+
+{% block content %}
+<h1>تبديل Morph</h1>
+<p class="hint">outerMorph يعيد ترتيب العناصر مع الحفاظ على iframe.</p>
+
+<div id="video-elt">
+  <h1>Title</h1>
+  <iframe id="video" width="791" height="445" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+</div>
+<button hx-get="/swap"
+        hx-target="#video-elt"
+        hx-swap="outerMorph">
+  Swap Header To Bottom
+</button>
+{% endblock %}
