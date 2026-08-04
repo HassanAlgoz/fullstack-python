@@ -41,6 +41,27 @@ format: revealjs
 
 الجواب **استبدل** محتوى الزر. لا حاجة لـ JavaScript.
 
+## الأهداف (Targets)
+
+افتراضيًا: الجواب **يستبدل** العنصر الذي أرسل الطلب.
+
+### [`hx-target`](https://four.htmx.org/reference/attributes/hx-target)
+
+```{.html}
+<button hx-get="..."
+        hx-target="#results">
+  Load Results
+</button>
+
+<div id="results">
+    <!-- Response goes here -->
+</div>
+```
+
+- الزر يرسل الطلب
+- الجواب يُحمَّل في `#results`
+- الزر **يبقى** كما هو
+
 ## الجواب بقطعة من HTML
 
 أجوبة طلبات **AJAX** من **htmx** هي **HTML** — غالبًا **جزء (fragment)** يُبدَّل عند **الهدف (target)**.
@@ -366,27 +387,6 @@ HTML فقط. لا حاجة لتحليل JSON، أو إطار واجهة أمام
 
 
 لمنع تكرار الفعل، استعمل **[`hx-disable`](https://four.htmx.org/reference/attributes/hx-disable)**حيث يضيف خاصية `disabled` للعناصر طوال مدة الطلب؛ فلا يستطيع المستخدم الضغط على الزر إلى أن يأتي الجواب.
-
-## الأهداف (Targets)
-
-افتراضيًا: الجواب **يستبدل** العنصر الذي أرسل الطلب.
-
-### [`hx-target`](https://four.htmx.org/reference/attributes/hx-target)
-
-```{.html}
-<button hx-get="..."
-        hx-target="#results">
-  Load Results
-</button>
-
-<div id="results">
-    <!-- Response goes here -->
-</div>
-```
-
-- الزر يرسل الطلب
-- الجواب يُحمَّل في `#results`
-- الزر **يبقى** كما هو
 
 ## محدّدات موسّعة (Extended Selectors)
 
