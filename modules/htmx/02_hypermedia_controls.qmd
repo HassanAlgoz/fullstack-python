@@ -11,7 +11,7 @@ format: revealjs
 
 ## إرسال الطلبات
 
-كلمة **AJAX** اختصار لـ(Asynchronous JavaScript And XML) وهو مصطلحح قديم اسمه أضغم من معناه. ومعناه أن يرسل المتصفح طلب HTTP **دون إعادة تحميل الصفحة كاملة**، ثم يحدّث جزءًا منها بالجواب.
+كلمة **AJAX** اختصار لـ(Asynchronous JavaScript And XML) وهو مصطلحح قديم اسمه أضخم من معناه. ومعناه أن يرسل المتصفح طلب HTTP **دون إعادة تحميل الصفحة كاملة**، ثم يحدّث جزءًا منها بالجواب.
 
 مع htmx لا تكتب أنت ذلك الـ JavaScript — سمات `hx-*` تتولى الطلب، والجواب المتوقع هنا **HTML** (الاسم يحمل XML تاريخيًا).
 
@@ -40,6 +40,46 @@ format: revealjs
 ```
 
 الجواب **استبدل** محتوى الزر. لا حاجة لـ JavaScript.
+
+## الجواب بقطعة من HTML
+
+أجوبة طلبات **AJAX** من **htmx** هي **HTML** — غالبًا **جزء (fragment)** يُبدَّل عند **الهدف (target)**.
+
+```html
+<!-- كامل الجواب -->
+<li>رسالة جديدة</li>
+```
+
+لكن أحيانًا تريد أن تختار من الرد جزءًا منه، لا أن تستبدل به كله الهدف.
+
+## اختيار الجزء ([`hx-select`](https://four.htmx.org/reference/attributes/hx-select))
+
+حين يكون الجواب **صفحة كاملة**:
+
+```{.html code-line-numbers="2-5"}
+<header>يُتجاهَل</header>
+<section id="info-detail">
+  <h2>Details</h2>
+  <p>هذا القسم فقط يُختار.</p>
+</section>
+<footer>يُتجاهَل أيضًا</footer>
+```
+
+::: {.fragment}
+
+نختار منه باستعمال [`hx-select`](https://four.htmx.org/reference/attributes/hx-select) الجزء المراد التبديل به:
+
+```{.html code-line-numbers="3"}
+<button hx-get="/info"
+        hx-target="#result"
+        hx-select="#info-detail">
+  Get Info
+</button>
+
+<div id="result"></div>
+```
+
+:::
 
 ## الآلية
 
@@ -394,46 +434,6 @@ HTML فقط. لا حاجة لتحليل JSON، أو إطار واجهة أمام
 
 يفيد هذا مع رسائل الحالة والعدّادات  والتنبيهات في شريط التنقل ليكون **جوابٌ واحدٌ** كافيًا لتحديث أكثر من موضع.
 
-
-## الجواب بقطعة من HTML
-
-أجوبة طلبات **AJAX** من **htmx** هي **HTML** — غالبًا **جزء (fragment)** يُبدَّل عند **الهدف (target)**.
-
-```html
-<!-- كامل الجواب -->
-<li>رسالة جديدة</li>
-```
-
-لكن أحيانًا تريد أن تختار من الرد جزءًا منه، لا أن تستبدل به كله الهدف.
-
-## اختيار الجزء ([`hx-select`](https://four.htmx.org/reference/attributes/hx-select))
-
-حين يكون الجواب **صفحة كاملة**:
-
-```{.html code-line-numbers="2-5"}
-<header>يُتجاهَل</header>
-<section id="info-detail">
-  <h2>Details</h2>
-  <p>هذا القسم فقط يُختار.</p>
-</section>
-<footer>يُتجاهَل أيضًا</footer>
-```
-
-::: {.fragment}
-
-نختار منه باستعمال [`hx-select`](https://four.htmx.org/reference/attributes/hx-select) الجزء المراد التبديل به:
-
-```{.html code-line-numbers="3"}
-<button hx-get="/info"
-        hx-target="#result"
-        hx-select="#info-detail">
-  Get Info
-</button>
-
-<div id="result"></div>
-```
-
-:::
 
 ## الجواب بلا محتوى
 
