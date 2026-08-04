@@ -16,3 +16,4 @@ Consult the following table when reviewing terminologies and translations of the
 | غير متراكم الأثر / أثر لا تراكمي / عديم الأثر عند التكرار | أثر واحد (Idempotent) |
 | تبديل خارج النطاق بمعنى unrelated UI | تبديل خارج النطاق (Out-of-Band) لتحديث عنصر بـ id خارج الهدف الرئيسي |
 | ترميز إعدادات htmx بصيغة JSON فقط | HCON أو JSON حسب السياق (كلاهما مقبول في السمات) |
+| تدفق / تدفّق (لوصف خطوات تفاعل أو طلب/جواب) | تسلسل |

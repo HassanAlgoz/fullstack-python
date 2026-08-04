@@ -229,6 +229,7 @@
 
 | English | Arabic |
 | :--- | ---: |
+| **AJAX (Asynchronous JavaScript And XML)**: Browser technique for HTTP requests without a full page reload; response often HTML or JSON today | **AJAX**: تقنية يرسل بها المتصفح طلبات HTTP دون إعادة تحميل الصفحة كاملة؛ الجواب اليوم غالبًا HTML أو JSON |
 | **htmx**: Library that extends HTML with attributes for AJAX requests and DOM swaps | **htmx**: مكتبة توسّع HTML بسمات لطلبات AJAX وتبديل أجزاء الصفحة |
 | **Hypermedia Controls**: Links, forms, and media that drive HTTP | **عناصر التحكم**: روابط واستمارات وصور تتفاعل مع HTTP |
 | **Transclusion**: Including one document (or fragment) inside another | **التضمين**: إدراج مستند أو جزء منه داخل مستند آخر |
