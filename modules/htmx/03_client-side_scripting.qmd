@@ -209,6 +209,255 @@ htmx.onLoad((content) => {
 
 :::
 
+# تحديث أهداف متعددة
+
+## المشكلة
+
+طلبات **htmx** عادةً تحدّث **هدفًا واحدًا (target)**. أحيانًا تحتاج تحديث **أجزاء متعددة** من الصفحة دفعة واحدة.
+
+**مثال:** بعد إرسال نموذج، تريد تحديث النموذج نفسه **و** عدّاد الإشعارات معًا.
+
+## الحل
+
+**htmx** يوفّر طريقتين لتحديث أهداف متعددة من **استجابة واحدة**:
+
+::: {.incremental}
+1. **Out-of-Band Swaps** — المطابقة بالسمة `id`
+2. **Partial Tags** — تحديد وجهة المحتوى صراحةً عبر [`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial)
+:::
+
+اختر الطريقة التي تناسب حالتك.
+
+## Out-of-Band Swaps
+
+استخدم **Out-of-Band Swaps** عندما تريد مطابقة العناصر بسمة **`id`** الخاصة بها.
+
+أضِف [`hx-swap-oob`](https://four.htmx.org/reference/attributes/hx-swap-oob)`="true"` إلى أي عنصر في الاستجابة. **htmx** يبحث عن العنصر ذي **`id`** المطابق في الصفحة ويستبدله.
+
+### استجابة الخادم
+
+```{.html}
+<div id="message" hx-swap-oob="true">
+    Form submitted successfully!
+</div>
+
+<form id="my-form">
+    <!-- Updated form content -->
+</form>
+```
+
+### النتيجة
+
+::: {.incremental}
+- `div#message` يُحدَّث أينما وُجد في الصفحة
+- النموذج يُحدَّث في **هدفه الاعتيادي (normal target)**
+:::
+
+## تخصيص الاستبدال (Swap)
+
+حدّد **أسلوب استبدال (swap style)** مختلفًا:
+
+```{.html}
+<div id="notifications" hx-swap-oob="beforeend">
+    <span>New notification</span>
+</div>
+```
+
+هذا **يُلحق (append)** المحتوى بـ `div#notifications` بدل استبداله.
+
+## استهداف عنصر مختلف
+
+تجاوز مطابقة **`id`** بتحديد **هدف مخصّص**:
+
+```{.html}
+<div hx-swap-oob="innerHTML:#status">
+    Processing...
+</div>
+```
+
+يستبدل المحتوى داخل العنصر المطابق لـ `#status`، بغضّ النظر عن **`id`** العنصر نفسه.
+
+## متى تستخدم Out-of-Band Swaps؟
+
+::: {.incremental}
+- العناصر لها سمات **`id`** ثابتة وفريدة
+- تريد تحديثات بسيطة قائمة على **`id`**
+- تُحدّث مناطق إشعارات أو عدّادات أو مؤشرات حالة
+:::
+
+## Partials ([`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial))
+
+استخدم **Partials** عندما تحتاج **تحكمًا صريحًا** في الاستهداف.
+
+لفّ المحتوى داخل [`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial). حدّد وجهته بـ [`hx-target`](https://four.htmx.org/reference/attributes/hx-target).
+
+### استجابة الخادم
+
+```{.html}
+<hx-partial hx-target="#messages" hx-swap="beforeend">
+    <div class="message">New message content</div>
+</hx-partial>
+
+<hx-partial hx-target="#notifications">
+    <span class="badge">5</span>
+</hx-partial>
+
+<form id="my-form">
+    <!-- Main form content -->
+</form>
+```
+
+### النتيجة
+
+::: {.incremental}
+- محتوى **Partial** الأول يُلحق بـ `#messages`
+- محتوى **Partial** الثاني يستبدل محتوى `#notifications`
+- النموذج يُحدَّث في **هدفه الاعتيادي**
+:::
+
+## سمات [`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial)
+
+كل [`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial) يقبل:
+
+::: {.incremental}
+- [`hx-target`](https://four.htmx.org/reference/attributes/hx-target) — **مُحدّد CSS (CSS selector)** لوجهة المحتوى
+- `id` — اختصار لـ [`hx-target`](https://four.htmx.org/reference/attributes/hx-target)؛ يستهدف العنصر ذا ذلك **`id`** (مثل [`<hx-partial id="messages">`](https://four.htmx.org/reference/tags/hx-partial) يستهدف `#messages`)
+- [`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap) — اختياري؛ أسلوب الاستبدال (الافتراضي: `innerHTML`)
+:::
+
+إما [`hx-target`](https://four.htmx.org/reference/attributes/hx-target) أو `id` **مطلوب**. إن وُجدا معًا، **[`hx-target`](https://four.htmx.org/reference/attributes/hx-target) له الأولوية**.
+
+## صيغة `<template>` البديلة
+
+لغات القوالب التي تزيل الوسوم غير المعروفة: يمكنك استخدام الصيغة المكافئة:
+
+```{.html}
+<template hx type="partial" hx-target="…" hx-swap="…">
+```
+
+**htmx** يحوّل [`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial) داخليًا إلى هذه الصيغة.
+
+## سلوك الاستجابة الفارغة
+
+عندما تحتوي الاستجابة على [`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial) **فقط** بلا محتوى رئيسي، **htmx** **لن** ينفّذ **الاستبدال الرئيسي (main swap)**.
+
+هذا عكس الافتراضي لـ [`hx-swap-oob`](https://four.htmx.org/reference/attributes/hx-swap-oob): مع **Partials**، استجابة كلها partials تُعلِن النية — الخادم يوجّه تحديثات متعددة صراحةً ولا محتوى رئيسي للاستبدال.
+
+```{.html}
+<!-- Server returns only partials — main target is left untouched -->
+<hx-partial hx-target="#notifications">
+    <span class="badge">5</span>
+</hx-partial>
+<hx-partial hx-target="#messages" hx-swap="beforeend">
+    <div class="message">New message</div>
+</hx-partial>
+```
+
+## مسح الهدف الرئيسي
+
+إن أردت أيضًا **مسح الهدف الرئيسي**، أضِف [`swapEmpty:true`](https://four.htmx.org/reference/attributes/hx-swap) إلى [`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap) على العنصر المُشغِّل:
+
+```{.html}
+<button hx-post="/submit" hx-swap="outerHTML swapEmpty:true">Submit</button>
+```
+
+أو اضبط الافتراضي العام عبر [`htmx.config.defaultSwapEmpty`](https://four.htmx.org/reference/config/htmx-config-defaultSwapEmpty).
+
+## متى تستخدم Partials؟
+
+::: {.incremental}
+- العناصر **بلا** سمة `id`
+- تحتاج الاستهداف بالصنف (class) أو **مُحدّدات أخرى**
+- تريد تحكمًا صريحًا في ما يذهب إلى أين
+- تبني **أنماط تحديث أكثر تعقيدًا**
+:::
+
+## OOB مقابل Partials
+
+```d2
+#| label: fig-oob-vs-partials
+#| fig-cap: "Out-of-Band Swaps يطابق بالـ id؛ Partials يوجّه صراحةً عبر hx-target."
+#| fig-align: center
+
+direction: right
+
+response: "استجابة الخادم" {
+  style.fill: "#e3f2fd"
+  style.border-radius: 10
+  style.bold: true
+}
+
+oob: "Out-of-Band Swaps" {
+  style.fill: "#fff9c4"
+  style.border-radius: 10
+  style.bold: true
+
+  match: "مطابقة بـ id\n(hx-swap-oob)" {
+    style.fill: "#fff59d"
+    style.border-radius: 6
+  }
+
+  find: "htmx يجد العنصر\nبنفس id في الصفحة" {
+    style.fill: "#fff59d"
+    style.border-radius: 6
+  }
+}
+
+partial: "Partials\n(<hx-partial>)" {
+  style.fill: "#c8e6c9"
+  style.border-radius: 10
+  style.bold: true
+
+  route: "توجيه صريح\n(hx-target / id)" {
+    style.fill: "#a5d6a7"
+    style.border-radius: 6
+  }
+
+  select: "أي مُحدّد CSS\n(class، id، …)" {
+    style.fill: "#a5d6a7"
+    style.border-radius: 6
+  }
+}
+
+response -> oob.match -> oob.find
+response -> partial.route -> partial.select
+```
+
+## الاختيار بينهما
+
+**الطريقتان تعملان معًا.** يمكنك استخدامهما في **نفس الاستجابة** إن لزم.
+
+::: {.incremental}
+- **[`hx-swap-oob`](https://four.htmx.org/reference/attributes/hx-swap-oob)** — للتحديثات البسيطة القائمة على **`id`**
+- **[`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial)** — لكل ما عدا ذلك
+:::
+
+## اختيار عناصر محددة لـ OOB
+
+استخدم [`hx-select-oob`](https://four.htmx.org/reference/attributes/hx-select-oob) على العنصر المُشغِّل لاستخراج عناصر محددة من الاستجابة لـ **Out-of-Band Swapping**:
+
+```{.html}
+<button hx-post="/submit"
+        hx-target="#form"
+        hx-select-oob="#message, #counter">
+    Submit
+</button>
+```
+
+يسحب `#message` و`#counter` من الاستجابة ويستبدلهما **خارج النطاق (out-of-band)**، حتى بلا سمة [`hx-swap-oob`](https://four.htmx.org/reference/attributes/hx-swap-oob).
+
+## الحفاظ على المحتوى أثناء الاستبدال
+
+أضِف [`hx-preserve`](https://four.htmx.org/reference/attributes/hx-preserve)`="true"` إلى العناصر التي تريد **الإبقاء عليها** عبر عمليات الاستبدال:
+
+```{.html}
+<video id="my-video" hx-preserve="true">
+    <source src="video.mp4">
+</video>
+```
+
+يبقي الفيديو **يعمل** حتى عند تحديث الحاوية الأب.
+
 # تجربة عملية
 
 ## أمثلة في المستودع
@@ -219,6 +468,10 @@ htmx.onLoad((content) => {
 
 - **`/demos/sortable`** — قائمة قابلة للسحب مع **SortableJS**
 - **`/demos/hx-on`** — أمثلة على سمات [`hx-on`](https://four.htmx.org/reference/attributes/hx-on)
+- **`/demos/oob`** — تبديل خارج النطاق
+- **`/demos/partials`** — أجزاء [`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial)
+- **`/demos/select-oob`** — [`hx-select-oob`](https://four.htmx.org/reference/attributes/hx-select-oob)
+- **`/demos/preserve`** — [`hx-preserve`](https://four.htmx.org/reference/attributes/hx-preserve)
 
 :::
 
@@ -231,5 +484,7 @@ htmx.onLoad((content) => {
 ## مراجع
 
 - [`hx-on`](https://four.htmx.org/reference/attributes/hx-on)
+- [`hx-swap-oob`](https://four.htmx.org/reference/attributes/hx-swap-oob)
+- [`<hx-partial>`](https://four.htmx.org/reference/tags/hx-partial)
 - [مقالة: البرمجة المتوافقة مع الوسائط التشعبية (Hypermedia-Friendly Scripting)](https://htmx.org/essays/hypermedia-friendly-scripting/)
 - [مقالة: قرب السلوك (Locality of Behaviour)](https://htmx.org/essays/locality-of-behaviour/)

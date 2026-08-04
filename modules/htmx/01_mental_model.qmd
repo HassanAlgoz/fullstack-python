@@ -124,10 +124,6 @@ browser -> browser: "استبدال النافذة كاملة\n(whole window)"
 <output id="output"></output>
 ```
 
-يمكن تجربة المسار في [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) — صفحة **`/demos/mental-model`** (ومسار **`POST /clicked`**).
-
-## ماذا تعني السمات `hx-`؟
-
 عندما ينقر المستخدم هذا الزر:
 
 1. يُرسَل طلب **`POST`** إلى `/clicked` عبر [`hx-post`](https://four.htmx.org/reference/attributes/hx-post)
@@ -135,42 +131,7 @@ browser -> browser: "استبدال النافذة كاملة\n(whole window)"
 3. يُوجَّه الجواب إلى [`hx-target`](https://four.htmx.org/reference/attributes/hx-target)`="#output"`
 4. يُستبدل العنصر بـ [`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap)`="outerHTML"`
 
-
-## صورة توضح فكرة التوسيع
-
-```d2
-#| label: fig-htmx-vs-native
-#| fig-cap: "htmx: أي عنصر، أي طريقة، أي هدف في DOM — مع جواب HTML من الخادم."
-#| fig-align: center
-
-direction: down
-
-native: "HTML الأصلي" {
-  style.bold: true
-  style.border-radius: 10
-  style.fill: "#e3f2fd"
-
-  a: "<a> → GET → نافذة"
-  f: "<form> → POST → نافذة"
-  t: "target → iframe"
-}
-
-htmx: "htmx" {
-  style.bold: true
-  style.border-radius: 10
-  style.fill: "#f3e5f5"
-
-  any_el: "أي عنصر\n(hx-post, hx-get, …)"
-  any_ev: "أي حدث\n(hx-trigger)"
-  any_tgt: "أي هدف\n(hx-target + hx-swap)"
-}
-
-native -> htmx: "تعميم"
-```
-
-##
-
-مثل `<a>` و`<form>`، htmx **يتوقّع جواب HTML** من الخادم.
+يمكن تجربة المسار في [`examples/htmx/`](https://github.com/HassanAlgoz/fullstack-python/tree/main/examples/htmx) — صفحة **`/demos/mental-model`** (ومسار **`POST /clicked`**).
 
 # فلسفة htmx
 

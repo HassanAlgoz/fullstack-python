@@ -44,8 +44,6 @@ dir: rtl
 2. [النموذج الذهني](modules/htmx/01_mental_model.qmd)
 3. [عناصر التحكم](modules/htmx/02_hypermedia_controls.qmd)
 4. [البرمجة من جهة العميل](modules/htmx/03_client-side_scripting.qmd)
-5. [تحديث أهداف متعددة](modules/htmx/04_multi-target_updates.qmd)
-6. [HCON](modules/htmx/05_hcon.qmd)
 
 ## مخطط البيانات ولغة الاستعلام (SQL)
 
