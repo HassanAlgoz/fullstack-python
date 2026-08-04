@@ -409,6 +409,19 @@ HTML فقط. لا حاجة لتحليل JSON، أو إطار واجهة أمام
 
 ---
 
+### مثال: تفريغ حقول الإدخال بعد الإرسال
+
+استخدام آخر لهذه الميزة هو [تفريغ حقول الإدخال](https://four.htmx.org/patterns/reset-on-submit) للمستخدم عند نجاح الطلب، وذلك باستعمال الحدث [`htmx:after:swap`](https://four.htmx.org/reference/events/htmx-after-swap):
+
+```html
+<button hx-post="/example"
+        hx-on:htmx:after:request="find('closest form').reset()">
+    Post Me!
+</button>
+```
+
+---
+
 ### التبديل (Swaps)
 
 #### [`hx-swap`](https://four.htmx.org/reference/attributes/hx-swap)
